@@ -51,7 +51,7 @@ Students will learn the steps in the creation of intelligent textbooks and the M
 Our book building tools depend on Claude Code Skills and the mkdocs build system.
 The following shows how these tools also depend on other systems.
 
-<iframe src="../../sims/install-book-env/main.html" width="100%" height="500px"></iframe>
+<iframe src="../sims/install-book-env/main.html" width="100%" height="500px"></iframe>
 [Fullscreen](../sims/install-book-env/main.html)
 
 - Verify Claude Code installation

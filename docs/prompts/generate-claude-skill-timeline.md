@@ -449,8 +449,7 @@ Sonnet 4.5 · Claude Pro
   ⎿  297:        fetch('timeline.json')
 
 ⏺ Bash(grep -n "index.md#references" docs/sims/claude-code-timeline/main.html)
-  ⎿ 276:                <a href="index.md#references" class="reference-link" id="referen
-    ceLink">View References →</a>
+  ⎿ `276:                <a href="index.md#references" class="reference-link" id="referenceLink">View References →</a>`
 
 
 ⏺ Bash(ls -la docs/sims/ 2>/dev/null | head -15)

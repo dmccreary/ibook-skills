@@ -1,9 +1,9 @@
 ---
-title: Worked Example: Determining Reading Level from Course Description
-description: Interactive p5.js MicroSim for worked example: determining reading level from course description.
-image: /sims/worked-example-determining-reading-level-from-course-description/worked-example-determining-reading-level-from-course-description.png
-og:image: /sims/worked-example-determining-reading-level-from-course-description/worked-example-determining-reading-level-from-course-description.png
-twitter:image: /sims/worked-example-determining-reading-level-from-course-description/worked-example-determining-reading-level-from-course-description.png
+title: "Worked Example: Determining Reading Level from Course Description"
+description: "Interactive p5.js MicroSim for worked example: determining reading level from course description."
+image: sims/worked-example-determining-reading-level-from-course-description/worked-example-determining-reading-level-from-course-description.png
+og:image: sims/worked-example-determining-reading-level-from-course-description/worked-example-determining-reading-level-from-course-description.png
+twitter:image: sims/worked-example-determining-reading-level-from-course-description/worked-example-determining-reading-level-from-course-description.png
 social:
    cards: false
 quality_score: 0

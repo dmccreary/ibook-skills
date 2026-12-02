@@ -1,8 +1,10 @@
 ---
-title: Evolution of AI: From Neural Networks to Claude Code
-description: Interactive HTML/CSS/JavaScript visualization showing evolution of ai: from neural networks to claude code
-image: /sims/claude-code-timeline/claude-code-timeline.png
-og:image: /sims/claude-code-timeline/claude-code-timeline.png
+title: "Evolution of AI: From Neural Networks to Claude Code"
+description: "Interactive HTML/CSS/JavaScript visualization showing evolution of ai: from neural networks to claude code"
+image: sims/claude-code-timeline/claude-code-timeline.png
+og:image: sims/claude-code-timeline/claude-code-timeline.png
+social:
+  cards: false
 quality_score: 75
 ---
 

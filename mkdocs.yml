@@ -228,7 +228,6 @@ nav:
     - Progress Report: learning-graph/progress.md
     - Usage Limits: claude-usage-limits.md
     - Book Metrics: learning-graph/book-metrics.md
-    - Metrics: learning-graph/chapter-metrics.md
     - Diagram Table: learning-graph/diagram-table.md
     - Diagram Details: learning-graph/diagram-details.md
     - MicroSim Quality Report: learning-graph/microsim-quality-report.md
@@ -303,6 +302,12 @@ nav:
 
 theme:
   name: material
+  # `variant: classic` tells Zensical to render the Material-for-MkDocs look;
+  # mkdocs-material itself ignores this key (harmless under the old builder).
+  variant: classic
+  # overrides/main.html extends base.html's extrahead block for the social
+  # preview meta tags described below.
+  custom_dir: overrides
   logo: img/mascot/welcome.png
   favicon: img/favicon.ico
   palette:
@@ -324,12 +329,34 @@ theme:
 plugins:
   - search
   - social
-  - glightbox:
-      skip_classes:
-        - mascot-admonition-img
+  # glightbox removed for Zensical compatibility: Zensical's bundled
+  # glightbox reimplementation crashes `zensical build` with a hard
+  # RuntimeError (TypeError in its TOC/raw-HTML-stash interaction) once
+  # enough pages with raw, unfenced HTML content are present (confirmed via
+  # bisection -- see docs/TODO.md for the root-cause writeup). Dropping a
+  # third-party plugin under Zensical is an accepted, non-blocking loss per
+  # house policy; removing it here (rather than leaving it MkDocs-only)
+  # keeps one shared config working on both builders.
 
+# Exclude prompt scratch files and TODOs from build/search/sitemap.
+exclude_docs: |
+  **/*image-prompt*.md
+  **/*image-prompts*.md
+  **/*cover-prompt.md
+  **/*cover-image-prompt.md
+  **/TODO.md
+
+# MkDocs-only guard: log a warning when someone previews this book with
+# `mkdocs serve`. MkDocs doesn't rewrite relative <iframe src> paths, so
+# MicroSims embedded from top-level pages show as broken frames there.
+# Zensical never loads `hooks:` entries, and the hook stays silent on
+# `mkdocs build`, so `mkdocs build --strict` is unaffected. Social preview
+# meta tags (og:image / twitter:image, driven by each page's `image:`
+# frontmatter) are implemented as the theme override in overrides/main.html,
+# NOT as a `hooks:` entry -- `hooks:` is unsupported under Zensical, but
+# template overrides are plain Jinja/MiniJinja and work on both builders.
 hooks:
-  - plugins/social_override.py
+  - hooks/mkdocs_serve_warning.py
 
 markdown_extensions:
   - md_in_html
