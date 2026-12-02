@@ -1,9 +1,9 @@
 ---
 title: Command-Line Interface Basics Interactive Infographic
 description: Interactive p5.js MicroSim for command-line interface basics interactive infographic.
-image: /sims/command-line-interface-basics-interactive-infographic/command-line-interface-basics-interactive-infographic.png
-og:image: /sims/command-line-interface-basics-interactive-infographic/command-line-interface-basics-interactive-infographic.png
-twitter:image: /sims/command-line-interface-basics-interactive-infographic/command-line-interface-basics-interactive-infographic.png
+image: sims/command-line-interface-basics-interactive-infographic/command-line-interface-basics-interactive-infographic.png
+og:image: sims/command-line-interface-basics-interactive-infographic/command-line-interface-basics-interactive-infographic.png
+twitter:image: sims/command-line-interface-basics-interactive-infographic/command-line-interface-basics-interactive-infographic.png
 social:
    cards: false
 quality_score: 0

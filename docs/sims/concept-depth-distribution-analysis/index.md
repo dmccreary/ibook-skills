@@ -1,9 +1,9 @@
 ---
 title: Concept Depth Distribution Analysis
 description: Interactive Chart.js MicroSim for concept depth distribution analysis.
-image: /sims/concept-depth-distribution-analysis/concept-depth-distribution-analysis.png
-og:image: /sims/concept-depth-distribution-analysis/concept-depth-distribution-analysis.png
-twitter:image: /sims/concept-depth-distribution-analysis/concept-depth-distribution-analysis.png
+image: sims/concept-depth-distribution-analysis/concept-depth-distribution-analysis.png
+og:image: sims/concept-depth-distribution-analysis/concept-depth-distribution-analysis.png
+twitter:image: sims/concept-depth-distribution-analysis/concept-depth-distribution-analysis.png
 social:
    cards: false
 quality_score: 0

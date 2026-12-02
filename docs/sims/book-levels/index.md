@@ -1,9 +1,12 @@
 ---
 title: Book Levels MicroSim
 description: Interactive p5.js visualization showing the five levels of intelligent textbooks
-image: /sims/book-levels/book-levels.png
-og:image: /sims/book-levels/book-levels.png
+image: sims/book-levels/book-levels.png
+og:image: sims/book-levels/book-levels.png
 quality_score: 80
+social:
+  cards: false
+
 ---
 
 # Book Levels MicroSim

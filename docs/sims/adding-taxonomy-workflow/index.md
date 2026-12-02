@@ -1,9 +1,12 @@
 ---
 title: Adding Taxonomy to CSV Workflow
 description: Interactive Mermaid visualization showing adding taxonomy to csv workflow
-image: /sims/adding-taxonomy-workflow/adding-taxonomy-workflow.png
-og:image: /sims/adding-taxonomy-workflow/adding-taxonomy-workflow.png
+image: sims/adding-taxonomy-workflow/adding-taxonomy-workflow.png
+og:image: sims/adding-taxonomy-workflow/adding-taxonomy-workflow.png
 quality_score: 80
+social:
+  cards: false
+
 ---
 # Adding Taxonomy to CSV Workflow
 

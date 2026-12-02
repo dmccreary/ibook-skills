@@ -1,9 +1,9 @@
 ---
 title: Concept Granularity Spectrum Visualization
 description: Interactive p5.js MicroSim for concept granularity spectrum visualization.
-image: /sims/concept-granularity-spectrum-visualization/concept-granularity-spectrum-visualization.png
-og:image: /sims/concept-granularity-spectrum-visualization/concept-granularity-spectrum-visualization.png
-twitter:image: /sims/concept-granularity-spectrum-visualization/concept-granularity-spectrum-visualization.png
+image: sims/concept-granularity-spectrum-visualization/concept-granularity-spectrum-visualization.png
+og:image: sims/concept-granularity-spectrum-visualization/concept-granularity-spectrum-visualization.png
+twitter:image: sims/concept-granularity-spectrum-visualization/concept-granularity-spectrum-visualization.png
 social:
    cards: false
 quality_score: 0

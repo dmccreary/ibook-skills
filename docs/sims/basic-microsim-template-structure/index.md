@@ -1,9 +1,9 @@
 ---
 title: Basic MicroSim Template Structure
 description: Interactive p5.js MicroSim for basic microsim template structure.
-image: /sims/basic-microsim-template-structure/basic-microsim-template-structure.png
-og:image: /sims/basic-microsim-template-structure/basic-microsim-template-structure.png
-twitter:image: /sims/basic-microsim-template-structure/basic-microsim-template-structure.png
+image: sims/basic-microsim-template-structure/basic-microsim-template-structure.png
+og:image: sims/basic-microsim-template-structure/basic-microsim-template-structure.png
+twitter:image: sims/basic-microsim-template-structure/basic-microsim-template-structure.png
 social:
    cards: false
 quality_score: 0

@@ -1,9 +1,9 @@
 ---
 title: The Eight-Phase Verified Infographic Pipeline
 description: Step-through flowchart of the eight ordered phases that separate claim verification from image rendering, showing which phases are text only, which single phase calls an image model, and which audit-trail files exist after each phase.
-image: /sims/verified-infographic-pipeline-phases/verified-infographic-pipeline-phases.png
-og:image: /sims/verified-infographic-pipeline-phases/verified-infographic-pipeline-phases.png
-twitter:image: /sims/verified-infographic-pipeline-phases/verified-infographic-pipeline-phases.png
+image: sims/verified-infographic-pipeline-phases/verified-infographic-pipeline-phases.png
+og:image: sims/verified-infographic-pipeline-phases/verified-infographic-pipeline-phases.png
+twitter:image: sims/verified-infographic-pipeline-phases/verified-infographic-pipeline-phases.png
 social:
    cards: false
 quality_score: 100

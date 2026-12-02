@@ -1,9 +1,9 @@
 ---
 title: ISO 11179 Principles Comparison Table Infographic
 description: Interactive p5.js MicroSim for iso 11179 principles comparison table infographic.
-image: /sims/iso-11179-principles-comparison-table-infographic/iso-11179-principles-comparison-table-infographic.png
-og:image: /sims/iso-11179-principles-comparison-table-infographic/iso-11179-principles-comparison-table-infographic.png
-twitter:image: /sims/iso-11179-principles-comparison-table-infographic/iso-11179-principles-comparison-table-infographic.png
+image: sims/iso-11179-principles-comparison-table-infographic/iso-11179-principles-comparison-table-infographic.png
+og:image: sims/iso-11179-principles-comparison-table-infographic/iso-11179-principles-comparison-table-infographic.png
+twitter:image: sims/iso-11179-principles-comparison-table-infographic/iso-11179-principles-comparison-table-infographic.png
 social:
    cards: false
 quality_score: 0

@@ -1,9 +1,9 @@
 ---
 title: Dublin Core Metadata Field Reference Card
 description: Interactive p5.js MicroSim for dublin core metadata field reference card.
-image: /sims/dublin-core-metadata-field-reference-card/dublin-core-metadata-field-reference-card.png
-og:image: /sims/dublin-core-metadata-field-reference-card/dublin-core-metadata-field-reference-card.png
-twitter:image: /sims/dublin-core-metadata-field-reference-card/dublin-core-metadata-field-reference-card.png
+image: sims/dublin-core-metadata-field-reference-card/dublin-core-metadata-field-reference-card.png
+og:image: sims/dublin-core-metadata-field-reference-card/dublin-core-metadata-field-reference-card.png
+twitter:image: sims/dublin-core-metadata-field-reference-card/dublin-core-metadata-field-reference-card.png
 social:
    cards: false
 quality_score: 0

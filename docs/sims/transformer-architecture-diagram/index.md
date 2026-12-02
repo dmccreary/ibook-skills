@@ -1,9 +1,9 @@
 ---
 title: Transformer Architecture Diagram
 description: Interactive Mermaid MicroSim for transformer architecture diagram.
-image: /sims/transformer-architecture-diagram/transformer-architecture-diagram.png
-og:image: /sims/transformer-architecture-diagram/transformer-architecture-diagram.png
-twitter:image: /sims/transformer-architecture-diagram/transformer-architecture-diagram.png
+image: sims/transformer-architecture-diagram/transformer-architecture-diagram.png
+og:image: sims/transformer-architecture-diagram/transformer-architecture-diagram.png
+twitter:image: sims/transformer-architecture-diagram/transformer-architecture-diagram.png
 social:
    cards: false
 quality_score: 0

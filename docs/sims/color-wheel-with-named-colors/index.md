@@ -1,9 +1,9 @@
 ---
 title: Color Wheel with Named Colors
 description: An interactive color wheel displaying web-safe named colors. Hover over any color dot to see the color name, RGB values, and hex code.
-image: /sims/color-wheel-with-named-colors/color-wheel-with-named-colors.png
-og:image: /sims/color-wheel-with-named-colors/color-wheel-with-named-colors.png
-twitter:image: /sims/color-wheel-with-named-colors/color-wheel-with-named-colors.png
+image: sims/color-wheel-with-named-colors/color-wheel-with-named-colors.png
+og:image: sims/color-wheel-with-named-colors/color-wheel-with-named-colors.png
+twitter:image: sims/color-wheel-with-named-colors/color-wheel-with-named-colors.png
 social:
    cards: false
 ---

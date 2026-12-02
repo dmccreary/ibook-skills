@@ -1,9 +1,12 @@
 ---
 title: Major World Cities
 description: Interactive Leaflet visualization showing major world cities
-image: /sims/test-world-cities/test-world-cities.png
-og:image: /sims/test-world-cities/test-world-cities.png
+image: sims/test-world-cities/test-world-cities.png
+og:image: sims/test-world-cities/test-world-cities.png
 quality_score: 100
+social:
+  cards: false
+
 ---
 
 

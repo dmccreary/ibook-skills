@@ -1,9 +1,9 @@
 ---
 title: VS Code Interface Layout for Textbook Development
 description: Interactive p5.js MicroSim for vs code interface layout for textbook development.
-image: /sims/vs-code-interface-layout-for-textbook-development/vs-code-interface-layout-for-textbook-development.png
-og:image: /sims/vs-code-interface-layout-for-textbook-development/vs-code-interface-layout-for-textbook-development.png
-twitter:image: /sims/vs-code-interface-layout-for-textbook-development/vs-code-interface-layout-for-textbook-development.png
+image: sims/vs-code-interface-layout-for-textbook-development/vs-code-interface-layout-for-textbook-development.png
+og:image: sims/vs-code-interface-layout-for-textbook-development/vs-code-interface-layout-for-textbook-development.png
+twitter:image: sims/vs-code-interface-layout-for-textbook-development/vs-code-interface-layout-for-textbook-development.png
 social:
    cards: false
 quality_score: 0

@@ -1,9 +1,9 @@
 ---
 title: Concept Label Quality Checklist
 description: Interactive p5.js MicroSim for concept label quality checklist.
-image: /sims/concept-label-quality-checklist/concept-label-quality-checklist.png
-og:image: /sims/concept-label-quality-checklist/concept-label-quality-checklist.png
-twitter:image: /sims/concept-label-quality-checklist/concept-label-quality-checklist.png
+image: sims/concept-label-quality-checklist/concept-label-quality-checklist.png
+og:image: sims/concept-label-quality-checklist/concept-label-quality-checklist.png
+twitter:image: sims/concept-label-quality-checklist/concept-label-quality-checklist.png
 social:
    cards: false
 quality_score: 0

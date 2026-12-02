@@ -1,9 +1,9 @@
 ---
 title: Admonition Types Interactive Reference
 description: Interactive p5.js MicroSim for admonition types interactive reference.
-image: /sims/admonition-types-interactive-reference/admonition-types-interactive-reference.png
-og:image: /sims/admonition-types-interactive-reference/admonition-types-interactive-reference.png
-twitter:image: /sims/admonition-types-interactive-reference/admonition-types-interactive-reference.png
+image: sims/admonition-types-interactive-reference/admonition-types-interactive-reference.png
+og:image: sims/admonition-types-interactive-reference/admonition-types-interactive-reference.png
+twitter:image: sims/admonition-types-interactive-reference/admonition-types-interactive-reference.png
 social:
    cards: false
 quality_score: 0

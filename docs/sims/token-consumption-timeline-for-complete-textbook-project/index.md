@@ -1,9 +1,9 @@
 ---
 title: Token Consumption Timeline for Complete Textbook Project
 description: Interactive vis-timeline MicroSim for token consumption timeline for complete textbook project.
-image: /sims/token-consumption-timeline-for-complete-textbook-project/token-consumption-timeline-for-complete-textbook-project.png
-og:image: /sims/token-consumption-timeline-for-complete-textbook-project/token-consumption-timeline-for-complete-textbook-project.png
-twitter:image: /sims/token-consumption-timeline-for-complete-textbook-project/token-consumption-timeline-for-complete-textbook-project.png
+image: sims/token-consumption-timeline-for-complete-textbook-project/token-consumption-timeline-for-complete-textbook-project.png
+og:image: sims/token-consumption-timeline-for-complete-textbook-project/token-consumption-timeline-for-complete-textbook-project.png
+twitter:image: sims/token-consumption-timeline-for-complete-textbook-project/token-consumption-timeline-for-complete-textbook-project.png
 social:
    cards: false
 quality_score: 0

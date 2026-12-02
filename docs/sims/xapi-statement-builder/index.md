@@ -1,9 +1,9 @@
 ---
 title: xAPI Statement Builder
 description: Build an Experience API statement from an actor, a verb, and an object, read it as a sentence and as JSON, and see which field turns an anonymous statement into per-student data.
-image: /sims/xapi-statement-builder/xapi-statement-builder.png
-og:image: /sims/xapi-statement-builder/xapi-statement-builder.png
-twitter:image: /sims/xapi-statement-builder/xapi-statement-builder.png
+image: sims/xapi-statement-builder/xapi-statement-builder.png
+og:image: sims/xapi-statement-builder/xapi-statement-builder.png
+twitter:image: sims/xapi-statement-builder/xapi-statement-builder.png
 social:
    cards: false
 quality_score: 100

@@ -1,9 +1,12 @@
 ---
 title: MicroSim File Relationship Diagram
 description: Interactive p5.js visualization showing microsim file relationship diagram
-image: /sims/microsim-file-relationship-diagram/microsim-file-relationship-diagram.png
-og:image: /sims/microsim-file-relationship-diagram/microsim-file-relationship-diagram.png
+image: sims/microsim-file-relationship-diagram/microsim-file-relationship-diagram.png
+og:image: sims/microsim-file-relationship-diagram/microsim-file-relationship-diagram.png
 quality_score: 100
+social:
+  cards: false
+
 ---
 
 

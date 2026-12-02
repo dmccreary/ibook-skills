@@ -1,9 +1,12 @@
 ---
 title: Terminal Workflow for Textbook Development
 description: Interactive Mermaid visualization showing terminal workflow for textbook development
-image: /sims/terminal-workflow-textbook/terminal-workflow-textbook.png
-og:image: /sims/terminal-workflow-textbook/terminal-workflow-textbook.png
+image: sims/terminal-workflow-textbook/terminal-workflow-textbook.png
+og:image: sims/terminal-workflow-textbook/terminal-workflow-textbook.png
 quality_score: 80
+social:
+  cards: false
+
 ---
 # Terminal Workflow for Textbook Development
 

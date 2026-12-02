@@ -1,9 +1,12 @@
 ---
 title: Learning Graph JSON Schema
 description: Interactive Mermaid visualization showing learning graph json schema
-image: /sims/learning-graph-json-schema/learning-graph-json-schema.png
-og:image: /sims/learning-graph-json-schema/learning-graph-json-schema.png
+image: sims/learning-graph-json-schema/learning-graph-json-schema.png
+og:image: sims/learning-graph-json-schema/learning-graph-json-schema.png
 quality_score: 80
+social:
+  cards: false
+
 ---
 
 

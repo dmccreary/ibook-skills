@@ -1,9 +1,12 @@
 ---
 title: FAQ Question Pattern Analysis Workflow
 description: Interactive Mermaid visualization showing faq question pattern analysis workflow
-image: /sims/faq-pattern-analysis/faq-pattern-analysis.png
-og:image: /sims/faq-pattern-analysis/faq-pattern-analysis.png
+image: sims/faq-pattern-analysis/faq-pattern-analysis.png
+og:image: sims/faq-pattern-analysis/faq-pattern-analysis.png
 quality_score: 80
+social:
+  cards: false
+
 ---
 
 

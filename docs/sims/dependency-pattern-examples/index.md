@@ -1,9 +1,9 @@
 ---
 title: Dependency Pattern Examples
 description: Interactive Mermaid MicroSim for dependency pattern examples.
-image: /sims/dependency-pattern-examples/dependency-pattern-examples.png
-og:image: /sims/dependency-pattern-examples/dependency-pattern-examples.png
-twitter:image: /sims/dependency-pattern-examples/dependency-pattern-examples.png
+image: sims/dependency-pattern-examples/dependency-pattern-examples.png
+og:image: sims/dependency-pattern-examples/dependency-pattern-examples.png
+twitter:image: sims/dependency-pattern-examples/dependency-pattern-examples.png
 social:
    cards: false
 quality_score: 0

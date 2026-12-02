@@ -1,9 +1,9 @@
 ---
 title: From Hook to Dashboard
 description: Step-through flowchart that follows one skill-run event from a hook, into an append-only JSONL log, through an analytics script, and out as a row of a token usage dashboard.
-image: /sims/hook-to-dashboard-pipeline/hook-to-dashboard-pipeline.png
-og:image: /sims/hook-to-dashboard-pipeline/hook-to-dashboard-pipeline.png
-twitter:image: /sims/hook-to-dashboard-pipeline/hook-to-dashboard-pipeline.png
+image: sims/hook-to-dashboard-pipeline/hook-to-dashboard-pipeline.png
+og:image: sims/hook-to-dashboard-pipeline/hook-to-dashboard-pipeline.png
+twitter:image: sims/hook-to-dashboard-pipeline/hook-to-dashboard-pipeline.png
 social:
    cards: false
 quality_score: 100

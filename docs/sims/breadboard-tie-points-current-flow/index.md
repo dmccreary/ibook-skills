@@ -1,9 +1,9 @@
 ---
 title: Breadboard Tie Points and Animated Current Flow
 description: Click any hole on a simplified solderless breadboard to see which holes share its internal strip, then complete a battery, resistor, and LED circuit and watch current flow around the closed loop.
-image: /sims/breadboard-tie-points-current-flow/breadboard-tie-points-current-flow.png
-og:image: /sims/breadboard-tie-points-current-flow/breadboard-tie-points-current-flow.png
-twitter:image: /sims/breadboard-tie-points-current-flow/breadboard-tie-points-current-flow.png
+image: sims/breadboard-tie-points-current-flow/breadboard-tie-points-current-flow.png
+og:image: sims/breadboard-tie-points-current-flow/breadboard-tie-points-current-flow.png
+twitter:image: sims/breadboard-tie-points-current-flow/breadboard-tie-points-current-flow.png
 social:
    cards: false
 quality_score: 100

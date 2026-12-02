@@ -1,9 +1,9 @@
 ---
 title: Lower-Order vs Higher-Order Thinking Skills
 description: Interactive p5.js MicroSim for lower-order vs higher-order thinking skills.
-image: /sims/lower-order-vs-higher-order-thinking-skills/lower-order-vs-higher-order-thinking-skills.png
-og:image: /sims/lower-order-vs-higher-order-thinking-skills/lower-order-vs-higher-order-thinking-skills.png
-twitter:image: /sims/lower-order-vs-higher-order-thinking-skills/lower-order-vs-higher-order-thinking-skills.png
+image: sims/lower-order-vs-higher-order-thinking-skills/lower-order-vs-higher-order-thinking-skills.png
+og:image: sims/lower-order-vs-higher-order-thinking-skills/lower-order-vs-higher-order-thinking-skills.png
+twitter:image: sims/lower-order-vs-higher-order-thinking-skills/lower-order-vs-higher-order-thinking-skills.png
 social:
    cards: false
 quality_score: 0

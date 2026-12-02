@@ -1,9 +1,9 @@
 ---
 title: Serial Versus Parallel Cost Calculator
 description: Use three sliders to calculate the total token cost of a task run by one agent versus one agent per sub-task, and see how startup overhead drives the difference.
-image: /sims/serial-versus-parallel-cost-calculator/serial-versus-parallel-cost-calculator.png
-og:image: /sims/serial-versus-parallel-cost-calculator/serial-versus-parallel-cost-calculator.png
-twitter:image: /sims/serial-versus-parallel-cost-calculator/serial-versus-parallel-cost-calculator.png
+image: sims/serial-versus-parallel-cost-calculator/serial-versus-parallel-cost-calculator.png
+og:image: sims/serial-versus-parallel-cost-calculator/serial-versus-parallel-cost-calculator.png
+twitter:image: sims/serial-versus-parallel-cost-calculator/serial-versus-parallel-cost-calculator.png
 social:
    cards: false
 quality_score: 100

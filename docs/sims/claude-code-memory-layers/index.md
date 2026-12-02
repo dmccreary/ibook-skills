@@ -1,9 +1,9 @@
 ---
 title: Claude Code Memory Layers
 description: An interactive infographic showing the five memory layers in Claude Code, how they load, and how higher-priority rules override lower-priority ones.
-image: /sims/claude-code-memory-layers/claude-code-memory-layers.png
-og:image: /sims/claude-code-memory-layers/claude-code-memory-layers.png
-twitter:image: /sims/claude-code-memory-layers/claude-code-memory-layers.png
+image: sims/claude-code-memory-layers/claude-code-memory-layers.png
+og:image: sims/claude-code-memory-layers/claude-code-memory-layers.png
+twitter:image: sims/claude-code-memory-layers/claude-code-memory-layers.png
 social:
    cards: false
 ---

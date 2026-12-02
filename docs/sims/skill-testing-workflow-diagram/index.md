@@ -1,9 +1,9 @@
 ---
 title: Skill Testing Workflow Diagram
 description: Interactive p5.js MicroSim for skill testing workflow diagram.
-image: /sims/skill-testing-workflow-diagram/skill-testing-workflow-diagram.png
-og:image: /sims/skill-testing-workflow-diagram/skill-testing-workflow-diagram.png
-twitter:image: /sims/skill-testing-workflow-diagram/skill-testing-workflow-diagram.png
+image: sims/skill-testing-workflow-diagram/skill-testing-workflow-diagram.png
+og:image: sims/skill-testing-workflow-diagram/skill-testing-workflow-diagram.png
+twitter:image: sims/skill-testing-workflow-diagram/skill-testing-workflow-diagram.png
 social:
    cards: false
 quality_score: 0

@@ -1,9 +1,9 @@
 ---
 title: Permission Bits Visual Infographic
 description: Interactive p5.js MicroSim for permission bits visual infographic.
-image: /sims/permission-bits-visual-infographic/permission-bits-visual-infographic.png
-og:image: /sims/permission-bits-visual-infographic/permission-bits-visual-infographic.png
-twitter:image: /sims/permission-bits-visual-infographic/permission-bits-visual-infographic.png
+image: sims/permission-bits-visual-infographic/permission-bits-visual-infographic.png
+og:image: sims/permission-bits-visual-infographic/permission-bits-visual-infographic.png
+twitter:image: sims/permission-bits-visual-infographic/permission-bits-visual-infographic.png
 social:
    cards: false
 quality_score: 0

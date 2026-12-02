@@ -1,9 +1,9 @@
 ---
 title: Algorithm Visualization with Step Controls MicroSim
 description: Interactive p5.js MicroSim for algorithm visualization with step controls microsim.
-image: /sims/algorithm-visualization-with-step-controls-microsim/algorithm-visualization-with-step-controls-microsim.png
-og:image: /sims/algorithm-visualization-with-step-controls-microsim/algorithm-visualization-with-step-controls-microsim.png
-twitter:image: /sims/algorithm-visualization-with-step-controls-microsim/algorithm-visualization-with-step-controls-microsim.png
+image: sims/algorithm-visualization-with-step-controls-microsim/algorithm-visualization-with-step-controls-microsim.png
+og:image: sims/algorithm-visualization-with-step-controls-microsim/algorithm-visualization-with-step-controls-microsim.png
+twitter:image: sims/algorithm-visualization-with-step-controls-microsim/algorithm-visualization-with-step-controls-microsim.png
 social:
    cards: false
 quality_score: 0

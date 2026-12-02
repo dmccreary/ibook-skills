@@ -1,9 +1,9 @@
 ---
 title: Color Accessibility Checker MicroSim
 description: Interactive p5.js MicroSim for color accessibility checker microsim.
-image: /sims/color-accessibility-checker-microsim/color-accessibility-checker-microsim.png
-og:image: /sims/color-accessibility-checker-microsim/color-accessibility-checker-microsim.png
-twitter:image: /sims/color-accessibility-checker-microsim/color-accessibility-checker-microsim.png
+image: sims/color-accessibility-checker-microsim/color-accessibility-checker-microsim.png
+og:image: sims/color-accessibility-checker-microsim/color-accessibility-checker-microsim.png
+twitter:image: sims/color-accessibility-checker-microsim/color-accessibility-checker-microsim.png
 social:
    cards: false
 quality_score: 0

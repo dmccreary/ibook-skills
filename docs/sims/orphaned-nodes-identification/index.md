@@ -1,9 +1,12 @@
 ---
 title: Terminal Nodes Identification Chart
 description: Interactive Chart.js visualization showing terminal nodes identification chart
-image: /sims/orphaned-nodes-identification/orphaned-nodes-identification.png
-og:image: /sims/orphaned-nodes-identification/orphaned-nodes-identification.png
+image: sims/orphaned-nodes-identification/orphaned-nodes-identification.png
+og:image: sims/orphaned-nodes-identification/orphaned-nodes-identification.png
 quality_score: 100
+social:
+  cards: false
+
 ---
 
 

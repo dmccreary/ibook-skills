@@ -1,9 +1,9 @@
 ---
 title: Bloom's Taxonomy 1956 vs 2001 Comparison
 description: Interactive p5.js MicroSim for bloom's taxonomy 1956 vs 2001 comparison.
-image: /sims/bloom-s-taxonomy-1956-vs-2001-comparison/bloom-s-taxonomy-1956-vs-2001-comparison.png
-og:image: /sims/bloom-s-taxonomy-1956-vs-2001-comparison/bloom-s-taxonomy-1956-vs-2001-comparison.png
-twitter:image: /sims/bloom-s-taxonomy-1956-vs-2001-comparison/bloom-s-taxonomy-1956-vs-2001-comparison.png
+image: sims/bloom-s-taxonomy-1956-vs-2001-comparison/bloom-s-taxonomy-1956-vs-2001-comparison.png
+og:image: sims/bloom-s-taxonomy-1956-vs-2001-comparison/bloom-s-taxonomy-1956-vs-2001-comparison.png
+twitter:image: sims/bloom-s-taxonomy-1956-vs-2001-comparison/bloom-s-taxonomy-1956-vs-2001-comparison.png
 social:
    cards: false
 quality_score: 0

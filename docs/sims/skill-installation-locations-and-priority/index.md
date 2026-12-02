@@ -1,9 +1,9 @@
 ---
 title: Skill Installation Locations and Priority
 description: Interactive Mermaid MicroSim for skill installation locations and priority.
-image: /sims/skill-installation-locations-and-priority/skill-installation-locations-and-priority.png
-og:image: /sims/skill-installation-locations-and-priority/skill-installation-locations-and-priority.png
-twitter:image: /sims/skill-installation-locations-and-priority/skill-installation-locations-and-priority.png
+image: sims/skill-installation-locations-and-priority/skill-installation-locations-and-priority.png
+og:image: sims/skill-installation-locations-and-priority/skill-installation-locations-and-priority.png
+twitter:image: sims/skill-installation-locations-and-priority/skill-installation-locations-and-priority.png
 social:
    cards: false
 quality_score: 0

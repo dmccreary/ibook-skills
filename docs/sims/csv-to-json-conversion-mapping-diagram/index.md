@@ -1,9 +1,9 @@
 ---
 title: CSV to JSON Conversion Mapping Diagram
 description: Interactive Mermaid MicroSim for csv to json conversion mapping diagram.
-image: /sims/csv-to-json-conversion-mapping-diagram/csv-to-json-conversion-mapping-diagram.png
-og:image: /sims/csv-to-json-conversion-mapping-diagram/csv-to-json-conversion-mapping-diagram.png
-twitter:image: /sims/csv-to-json-conversion-mapping-diagram/csv-to-json-conversion-mapping-diagram.png
+image: sims/csv-to-json-conversion-mapping-diagram/csv-to-json-conversion-mapping-diagram.png
+og:image: sims/csv-to-json-conversion-mapping-diagram/csv-to-json-conversion-mapping-diagram.png
+twitter:image: sims/csv-to-json-conversion-mapping-diagram/csv-to-json-conversion-mapping-diagram.png
 social:
    cards: false
 quality_score: 0

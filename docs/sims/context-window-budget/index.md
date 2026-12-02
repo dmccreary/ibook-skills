@@ -1,9 +1,9 @@
 ---
 title: Context Window Budget
 description: Check items on and off to spend an example 50,000-token context window, and watch what happens to content that lands past the limit.
-image: /sims/context-window-budget/context-window-budget.png
-og:image: /sims/context-window-budget/context-window-budget.png
-twitter:image: /sims/context-window-budget/context-window-budget.png
+image: sims/context-window-budget/context-window-budget.png
+og:image: sims/context-window-budget/context-window-budget.png
+twitter:image: sims/context-window-budget/context-window-budget.png
 social:
    cards: false
 quality_score: 100

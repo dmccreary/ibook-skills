@@ -1,9 +1,12 @@
 ---
 title: Skill Development Priority Matrix Visualization
 description: Interactive Chart.js visualization showing skill development priority matrix visualization
-image: /sims/skill-impact-chart/skill-impact-chart.png
-og:image: /sims/skill-impact-chart/skill-impact-chart.png
+image: sims/skill-impact-chart/skill-impact-chart.png
+og:image: sims/skill-impact-chart/skill-impact-chart.png
 quality_score: 70
+social:
+  cards: false
+
 ---
 
 

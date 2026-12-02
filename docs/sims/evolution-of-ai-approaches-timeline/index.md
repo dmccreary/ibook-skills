@@ -1,9 +1,9 @@
 ---
 title: Evolution of AI Approaches Timeline
 description: Interactive vis-timeline MicroSim for evolution of ai approaches timeline.
-image: /sims/evolution-of-ai-approaches-timeline/evolution-of-ai-approaches-timeline.png
-og:image: /sims/evolution-of-ai-approaches-timeline/evolution-of-ai-approaches-timeline.png
-twitter:image: /sims/evolution-of-ai-approaches-timeline/evolution-of-ai-approaches-timeline.png
+image: sims/evolution-of-ai-approaches-timeline/evolution-of-ai-approaches-timeline.png
+og:image: sims/evolution-of-ai-approaches-timeline/evolution-of-ai-approaches-timeline.png
+twitter:image: sims/evolution-of-ai-approaches-timeline/evolution-of-ai-approaches-timeline.png
 social:
    cards: false
 quality_score: 0

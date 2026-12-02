@@ -1,9 +1,9 @@
 ---
 title: Prompt Engineering Iterative Refinement Workflow
 description: Interactive Mermaid MicroSim for prompt engineering iterative refinement workflow.
-image: /sims/prompt-engineering-iterative-refinement-workflow/prompt-engineering-iterative-refinement-workflow.png
-og:image: /sims/prompt-engineering-iterative-refinement-workflow/prompt-engineering-iterative-refinement-workflow.png
-twitter:image: /sims/prompt-engineering-iterative-refinement-workflow/prompt-engineering-iterative-refinement-workflow.png
+image: sims/prompt-engineering-iterative-refinement-workflow/prompt-engineering-iterative-refinement-workflow.png
+og:image: sims/prompt-engineering-iterative-refinement-workflow/prompt-engineering-iterative-refinement-workflow.png
+twitter:image: sims/prompt-engineering-iterative-refinement-workflow/prompt-engineering-iterative-refinement-workflow.png
 social:
    cards: false
 quality_score: 0

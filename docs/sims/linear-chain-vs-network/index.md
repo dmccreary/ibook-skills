@@ -1,9 +1,12 @@
 ---
 title: Linear Chain vs Network Structure Comparison
 description: Interactive vis-network visualization showing linear chain vs network structure comparison
-image: /sims/linear-chain-vs-network/linear-chain-vs-network.png
-og:image: /sims/linear-chain-vs-network/linear-chain-vs-network.png
+image: sims/linear-chain-vs-network/linear-chain-vs-network.png
+og:image: sims/linear-chain-vs-network/linear-chain-vs-network.png
 quality_score: 80
+social:
+  cards: false
+
 ---
 
 

@@ -1,9 +1,9 @@
 ---
 title: Skill Package Contents Checklist
 description: Interactive p5.js MicroSim for skill package contents checklist.
-image: /sims/skill-package-contents-checklist/skill-package-contents-checklist.png
-og:image: /sims/skill-package-contents-checklist/skill-package-contents-checklist.png
-twitter:image: /sims/skill-package-contents-checklist/skill-package-contents-checklist.png
+image: sims/skill-package-contents-checklist/skill-package-contents-checklist.png
+og:image: sims/skill-package-contents-checklist/skill-package-contents-checklist.png
+twitter:image: sims/skill-package-contents-checklist/skill-package-contents-checklist.png
 social:
    cards: false
 quality_score: 0

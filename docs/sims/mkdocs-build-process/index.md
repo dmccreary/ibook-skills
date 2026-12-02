@@ -1,9 +1,12 @@
 ---
 title: MkDocs Build Process Workflow
 description: Interactive Mermaid visualization showing mkdocs build process workflow
-image: /sims/mkdocs-build-process/mkdocs-build-process.png
-og:image: /sims/mkdocs-build-process/mkdocs-build-process.png
+image: sims/mkdocs-build-process/mkdocs-build-process.png
+og:image: sims/mkdocs-build-process/mkdocs-build-process.png
 quality_score: 80
+social:
+  cards: false
+
 ---
 
 

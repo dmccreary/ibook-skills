@@ -1,9 +1,9 @@
 ---
 title: Skill Invocation and Execution Lifecycle
 description: Interactive Mermaid MicroSim for skill invocation and execution lifecycle.
-image: /sims/skill-invocation-and-execution-lifecycle/skill-invocation-and-execution-lifecycle.png
-og:image: /sims/skill-invocation-and-execution-lifecycle/skill-invocation-and-execution-lifecycle.png
-twitter:image: /sims/skill-invocation-and-execution-lifecycle/skill-invocation-and-execution-lifecycle.png
+image: sims/skill-invocation-and-execution-lifecycle/skill-invocation-and-execution-lifecycle.png
+og:image: sims/skill-invocation-and-execution-lifecycle/skill-invocation-and-execution-lifecycle.png
+twitter:image: sims/skill-invocation-and-execution-lifecycle/skill-invocation-and-execution-lifecycle.png
 social:
    cards: false
 quality_score: 0

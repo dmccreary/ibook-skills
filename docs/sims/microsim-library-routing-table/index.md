@@ -1,9 +1,9 @@
 ---
 title: MicroSim Library Routing Table
 description: Routing exercise in which the reader reads a request, finds its trigger keywords, and clicks the visualization library the MicroSim Generator should route it to.
-image: /sims/microsim-library-routing-table/microsim-library-routing-table.png
-og:image: /sims/microsim-library-routing-table/microsim-library-routing-table.png
-twitter:image: /sims/microsim-library-routing-table/microsim-library-routing-table.png
+image: sims/microsim-library-routing-table/microsim-library-routing-table.png
+og:image: sims/microsim-library-routing-table/microsim-library-routing-table.png
+twitter:image: sims/microsim-library-routing-table/microsim-library-routing-table.png
 social:
    cards: false
 quality_score: 100

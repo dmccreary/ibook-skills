@@ -1,9 +1,9 @@
 ---
 title: Idempotent Script Simulator
 description: Run an idempotent script and a non-idempotent script several times each and compare the end state of the two files they write to.
-image: /sims/idempotent-script-simulator/idempotent-script-simulator.png
-og:image: /sims/idempotent-script-simulator/idempotent-script-simulator.png
-twitter:image: /sims/idempotent-script-simulator/idempotent-script-simulator.png
+image: sims/idempotent-script-simulator/idempotent-script-simulator.png
+og:image: sims/idempotent-script-simulator/idempotent-script-simulator.png
+twitter:image: sims/idempotent-script-simulator/idempotent-script-simulator.png
 social:
    cards: false
 quality_score: 100

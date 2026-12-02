@@ -1,9 +1,12 @@
 ---
 title: Taxonomy Distribution Pie Chart
 description: Interactive Chart.js visualization showing taxonomy distribution pie chart
-image: /sims/taxonomy-distribution-pie/taxonomy-distribution-pie.png
-og:image: /sims/taxonomy-distribution-pie/taxonomy-distribution-pie.png
+image: sims/taxonomy-distribution-pie/taxonomy-distribution-pie.png
+og:image: sims/taxonomy-distribution-pie/taxonomy-distribution-pie.png
 quality_score: 100
+social:
+  cards: false
+
 ---
 # Taxonomy Distribution Pie Chart
 

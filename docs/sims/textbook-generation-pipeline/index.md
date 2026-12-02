@@ -1,9 +1,9 @@
 ---
 title: Textbook Generation Pipeline
 description: Step through the ordered stages that turn a course description into a published textbook, and see where the two quality gates send work back.
-image: /sims/textbook-generation-pipeline/textbook-generation-pipeline.png
-og:image: /sims/textbook-generation-pipeline/textbook-generation-pipeline.png
-twitter:image: /sims/textbook-generation-pipeline/textbook-generation-pipeline.png
+image: sims/textbook-generation-pipeline/textbook-generation-pipeline.png
+og:image: sims/textbook-generation-pipeline/textbook-generation-pipeline.png
+twitter:image: sims/textbook-generation-pipeline/textbook-generation-pipeline.png
 social:
    cards: false
 quality_score: 100

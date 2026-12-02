@@ -1,9 +1,9 @@
 ---
 title: Learning Graph Quality Score Calculator MicroSim
 description: Interactive p5.js MicroSim for learning graph quality score calculator microsim.
-image: /sims/learning-graph-quality-score-calculator-microsim/learning-graph-quality-score-calculator-microsim.png
-og:image: /sims/learning-graph-quality-score-calculator-microsim/learning-graph-quality-score-calculator-microsim.png
-twitter:image: /sims/learning-graph-quality-score-calculator-microsim/learning-graph-quality-score-calculator-microsim.png
+image: sims/learning-graph-quality-score-calculator-microsim/learning-graph-quality-score-calculator-microsim.png
+og:image: sims/learning-graph-quality-score-calculator-microsim/learning-graph-quality-score-calculator-microsim.png
+twitter:image: sims/learning-graph-quality-score-calculator-microsim/learning-graph-quality-score-calculator-microsim.png
 social:
    cards: false
 quality_score: 0

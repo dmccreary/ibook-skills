@@ -1,9 +1,9 @@
 ---
 title: Topic-to-Concept Expansion Process
 description: Interactive Mermaid MicroSim for topic-to-concept expansion process.
-image: /sims/topic-to-concept-expansion-process/topic-to-concept-expansion-process.png
-og:image: /sims/topic-to-concept-expansion-process/topic-to-concept-expansion-process.png
-twitter:image: /sims/topic-to-concept-expansion-process/topic-to-concept-expansion-process.png
+image: sims/topic-to-concept-expansion-process/topic-to-concept-expansion-process.png
+og:image: sims/topic-to-concept-expansion-process/topic-to-concept-expansion-process.png
+twitter:image: sims/topic-to-concept-expansion-process/topic-to-concept-expansion-process.png
 social:
    cards: false
 quality_score: 0

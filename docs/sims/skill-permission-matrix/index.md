@@ -1,9 +1,9 @@
 ---
 title: Skill Permission Matrix
 description: Interactive p5.js MicroSim for skill permission matrix.
-image: /sims/skill-permission-matrix/skill-permission-matrix.png
-og:image: /sims/skill-permission-matrix/skill-permission-matrix.png
-twitter:image: /sims/skill-permission-matrix/skill-permission-matrix.png
+image: sims/skill-permission-matrix/skill-permission-matrix.png
+og:image: sims/skill-permission-matrix/skill-permission-matrix.png
+twitter:image: sims/skill-permission-matrix/skill-permission-matrix.png
 social:
    cards: false
 quality_score: 0

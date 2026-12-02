@@ -1,9 +1,12 @@
 ---
 title: Skill Directory Structure
 description: Interactive Mermaid visualization showing skill directory structure
-image: /sims/skill-directory-structure/skill-directory-structure.png
-og:image: /sims/skill-directory-structure/skill-directory-structure.png
+image: sims/skill-directory-structure/skill-directory-structure.png
+og:image: sims/skill-directory-structure/skill-directory-structure.png
 quality_score: 80
+social:
+  cards: false
+
 ---
 
 

@@ -1,9 +1,9 @@
 ---
 title: Learning Graph Structure Visualization
 description: Interactive vis-network MicroSim for learning graph structure visualization.
-image: /sims/learning-graph-structure-visualization/learning-graph-structure-visualization.png
-og:image: /sims/learning-graph-structure-visualization/learning-graph-structure-visualization.png
-twitter:image: /sims/learning-graph-structure-visualization/learning-graph-structure-visualization.png
+image: sims/learning-graph-structure-visualization/learning-graph-structure-visualization.png
+og:image: sims/learning-graph-structure-visualization/learning-graph-structure-visualization.png
+twitter:image: sims/learning-graph-structure-visualization/learning-graph-structure-visualization.png
 social:
    cards: false
 quality_score: 0

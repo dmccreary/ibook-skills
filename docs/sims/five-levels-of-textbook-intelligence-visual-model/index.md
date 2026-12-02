@@ -1,9 +1,9 @@
 ---
 title: Five Levels of Textbook Intelligence Visual Model
 description: Interactive p5.js MicroSim for five levels of textbook intelligence visual model.
-image: /sims/five-levels-of-textbook-intelligence-visual-model/five-levels-of-textbook-intelligence-visual-model.png
-og:image: /sims/five-levels-of-textbook-intelligence-visual-model/five-levels-of-textbook-intelligence-visual-model.png
-twitter:image: /sims/five-levels-of-textbook-intelligence-visual-model/five-levels-of-textbook-intelligence-visual-model.png
+image: sims/five-levels-of-textbook-intelligence-visual-model/five-levels-of-textbook-intelligence-visual-model.png
+og:image: sims/five-levels-of-textbook-intelligence-visual-model/five-levels-of-textbook-intelligence-visual-model.png
+twitter:image: sims/five-levels-of-textbook-intelligence-visual-model/five-levels-of-textbook-intelligence-visual-model.png
 social:
    cards: false
 quality_score: 0

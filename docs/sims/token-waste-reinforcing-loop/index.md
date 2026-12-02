@@ -1,9 +1,9 @@
 ---
 title: Token Waste Reinforcing Loop
 description: Interactive causal loop diagram that contrasts a reinforcing loop (unchecked token waste) with the balancing loop that counteracts it (chapter token budgeting), with a traced change and a minus-sign count for each loop.
-image: /sims/token-waste-reinforcing-loop/token-waste-reinforcing-loop.png
-og:image: /sims/token-waste-reinforcing-loop/token-waste-reinforcing-loop.png
-twitter:image: /sims/token-waste-reinforcing-loop/token-waste-reinforcing-loop.png
+image: sims/token-waste-reinforcing-loop/token-waste-reinforcing-loop.png
+og:image: sims/token-waste-reinforcing-loop/token-waste-reinforcing-loop.png
+twitter:image: sims/token-waste-reinforcing-loop/token-waste-reinforcing-loop.png
 social:
    cards: false
 quality_score: 100

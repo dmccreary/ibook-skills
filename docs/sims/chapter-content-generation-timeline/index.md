@@ -1,9 +1,12 @@
 ---
 title: Chapter Content Generation Workflow Timeline
 description: Interactive timeline showing the 8 sequential stages of chapter content generation
-image: /sims/chapter-content-generation-timeline/chapter-content-generation-timeline.png
-og:image: /sims/chapter-content-generation-timeline/chapter-content-generation-timeline.png
+image: sims/chapter-content-generation-timeline/chapter-content-generation-timeline.png
+og:image: sims/chapter-content-generation-timeline/chapter-content-generation-timeline.png
 quality_score: 100
+social:
+  cards: false
+
 ---
 # Chapter Content Generation Workflow Timeline
 

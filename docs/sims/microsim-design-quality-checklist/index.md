@@ -1,9 +1,9 @@
 ---
 title: MicroSim Design Quality Checklist
 description: Interactive p5.js MicroSim for microsim design quality checklist.
-image: /sims/microsim-design-quality-checklist/microsim-design-quality-checklist.png
-og:image: /sims/microsim-design-quality-checklist/microsim-design-quality-checklist.png
-twitter:image: /sims/microsim-design-quality-checklist/microsim-design-quality-checklist.png
+image: sims/microsim-design-quality-checklist/microsim-design-quality-checklist.png
+og:image: sims/microsim-design-quality-checklist/microsim-design-quality-checklist.png
+twitter:image: sims/microsim-design-quality-checklist/microsim-design-quality-checklist.png
 social:
    cards: false
 quality_score: 0

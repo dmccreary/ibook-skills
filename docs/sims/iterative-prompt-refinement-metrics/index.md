@@ -1,9 +1,9 @@
 ---
 title: Iterative Prompt Refinement Metrics
 description: Interactive Chart.js MicroSim for iterative prompt refinement metrics.
-image: /sims/iterative-prompt-refinement-metrics/iterative-prompt-refinement-metrics.png
-og:image: /sims/iterative-prompt-refinement-metrics/iterative-prompt-refinement-metrics.png
-twitter:image: /sims/iterative-prompt-refinement-metrics/iterative-prompt-refinement-metrics.png
+image: sims/iterative-prompt-refinement-metrics/iterative-prompt-refinement-metrics.png
+og:image: sims/iterative-prompt-refinement-metrics/iterative-prompt-refinement-metrics.png
+twitter:image: sims/iterative-prompt-refinement-metrics/iterative-prompt-refinement-metrics.png
 social:
    cards: false
 quality_score: 0

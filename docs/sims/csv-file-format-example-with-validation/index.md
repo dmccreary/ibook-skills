@@ -1,9 +1,9 @@
 ---
 title: CSV File Format Example with Validation
 description: Interactive p5.js MicroSim for csv file format example with validation.
-image: /sims/csv-file-format-example-with-validation/csv-file-format-example-with-validation.png
-og:image: /sims/csv-file-format-example-with-validation/csv-file-format-example-with-validation.png
-twitter:image: /sims/csv-file-format-example-with-validation/csv-file-format-example-with-validation.png
+image: sims/csv-file-format-example-with-validation/csv-file-format-example-with-validation.png
+og:image: sims/csv-file-format-example-with-validation/csv-file-format-example-with-validation.png
+twitter:image: sims/csv-file-format-example-with-validation/csv-file-format-example-with-validation.png
 social:
    cards: false
 quality_score: 0

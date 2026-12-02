@@ -1,9 +1,9 @@
 ---
 title: ConceptID vs ConceptLabel Comparison
 description: Interactive p5.js MicroSim for conceptid vs conceptlabel comparison.
-image: /sims/conceptid-vs-conceptlabel-comparison/conceptid-vs-conceptlabel-comparison.png
-og:image: /sims/conceptid-vs-conceptlabel-comparison/conceptid-vs-conceptlabel-comparison.png
-twitter:image: /sims/conceptid-vs-conceptlabel-comparison/conceptid-vs-conceptlabel-comparison.png
+image: sims/conceptid-vs-conceptlabel-comparison/conceptid-vs-conceptlabel-comparison.png
+og:image: sims/conceptid-vs-conceptlabel-comparison/conceptid-vs-conceptlabel-comparison.png
+twitter:image: sims/conceptid-vs-conceptlabel-comparison/conceptid-vs-conceptlabel-comparison.png
 social:
    cards: false
 quality_score: 0

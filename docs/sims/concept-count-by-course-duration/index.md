@@ -1,9 +1,9 @@
 ---
 title: Concept Count by Course Duration
 description: Interactive Chart.js MicroSim for concept count by course duration.
-image: /sims/concept-count-by-course-duration/concept-count-by-course-duration.png
-og:image: /sims/concept-count-by-course-duration/concept-count-by-course-duration.png
-twitter:image: /sims/concept-count-by-course-duration/concept-count-by-course-duration.png
+image: sims/concept-count-by-course-duration/concept-count-by-course-duration.png
+og:image: sims/concept-count-by-course-duration/concept-count-by-course-duration.png
+twitter:image: sims/concept-count-by-course-duration/concept-count-by-course-duration.png
 social:
    cards: false
 quality_score: 0

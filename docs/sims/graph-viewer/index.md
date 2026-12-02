@@ -1,9 +1,12 @@
 ---
 title: Learning Graph Viewer
 description: Interactive vis-network visualization showing learning graph viewer
-image: /sims/graph-viewer/graph-viewer.png
-og:image: /sims/graph-viewer/graph-viewer.png
+image: sims/graph-viewer/graph-viewer.png
+og:image: sims/graph-viewer/graph-viewer.png
 quality_score: 80
+social:
+  cards: false
+
 ---
 
 

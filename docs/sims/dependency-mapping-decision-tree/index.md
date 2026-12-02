@@ -1,9 +1,9 @@
 ---
 title: Dependency Mapping Decision Tree
 description: Interactive Mermaid MicroSim for dependency mapping decision tree.
-image: /sims/dependency-mapping-decision-tree/dependency-mapping-decision-tree.png
-og:image: /sims/dependency-mapping-decision-tree/dependency-mapping-decision-tree.png
-twitter:image: /sims/dependency-mapping-decision-tree/dependency-mapping-decision-tree.png
+image: sims/dependency-mapping-decision-tree/dependency-mapping-decision-tree.png
+og:image: sims/dependency-mapping-decision-tree/dependency-mapping-decision-tree.png
+twitter:image: sims/dependency-mapping-decision-tree/dependency-mapping-decision-tree.png
 social:
    cards: false
 quality_score: 0

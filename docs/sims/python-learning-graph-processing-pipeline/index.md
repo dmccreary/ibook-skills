@@ -1,9 +1,9 @@
 ---
 title: Python Learning Graph Processing Pipeline
 description: Interactive p5.js MicroSim for python learning graph processing pipeline.
-image: /sims/python-learning-graph-processing-pipeline/python-learning-graph-processing-pipeline.png
-og:image: /sims/python-learning-graph-processing-pipeline/python-learning-graph-processing-pipeline.png
-twitter:image: /sims/python-learning-graph-processing-pipeline/python-learning-graph-processing-pipeline.png
+image: sims/python-learning-graph-processing-pipeline/python-learning-graph-processing-pipeline.png
+og:image: sims/python-learning-graph-processing-pipeline/python-learning-graph-processing-pipeline.png
+twitter:image: sims/python-learning-graph-processing-pipeline/python-learning-graph-processing-pipeline.png
 social:
    cards: false
 quality_score: 0

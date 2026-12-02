@@ -1,9 +1,9 @@
 ---
 title: Interactive Quiz Question Constructor MicroSim
 description: Interactive p5.js MicroSim for interactive quiz question constructor microsim.
-image: /sims/interactive-quiz-question-constructor-microsim/interactive-quiz-question-constructor-microsim.png
-og:image: /sims/interactive-quiz-question-constructor-microsim/interactive-quiz-question-constructor-microsim.png
-twitter:image: /sims/interactive-quiz-question-constructor-microsim/interactive-quiz-question-constructor-microsim.png
+image: sims/interactive-quiz-question-constructor-microsim/interactive-quiz-question-constructor-microsim.png
+og:image: sims/interactive-quiz-question-constructor-microsim/interactive-quiz-question-constructor-microsim.png
+twitter:image: sims/interactive-quiz-question-constructor-microsim/interactive-quiz-question-constructor-microsim.png
 social:
    cards: false
 quality_score: 0

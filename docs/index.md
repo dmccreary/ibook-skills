@@ -1,11 +1,14 @@
 ---
 title: Agent Skills for Intelligent Textbooks
 description: A course on using portable AI agent skills to create intelligent textbooks
-image: /img/cover.png
-og:image: /img/cover.png
-twitter:image: /img/cover.png
+image: img/cover.png
+og:image: img/cover.png
+twitter:image: img/cover.png
 hide:
     toc
+social:
+  cards: false
+
 ---
 <style>
 .md-content__inner h1 {display: none !important;}

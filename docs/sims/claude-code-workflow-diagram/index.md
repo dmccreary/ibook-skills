@@ -1,9 +1,9 @@
 ---
 title: Claude Code Workflow Diagram
 description: Interactive Mermaid MicroSim for claude code workflow diagram.
-image: /sims/claude-code-workflow-diagram/claude-code-workflow-diagram.png
-og:image: /sims/claude-code-workflow-diagram/claude-code-workflow-diagram.png
-twitter:image: /sims/claude-code-workflow-diagram/claude-code-workflow-diagram.png
+image: sims/claude-code-workflow-diagram/claude-code-workflow-diagram.png
+og:image: sims/claude-code-workflow-diagram/claude-code-workflow-diagram.png
+twitter:image: sims/claude-code-workflow-diagram/claude-code-workflow-diagram.png
 social:
    cards: false
 quality_score: 0

@@ -1,9 +1,9 @@
 ---
 title: Meta-Skill Routing Table
 description: Type a request and watch the microsim-generator meta-skill match its trigger keywords to exactly one on-demand guide.
-image: /sims/meta-skill-routing-table/meta-skill-routing-table.png
-og:image: /sims/meta-skill-routing-table/meta-skill-routing-table.png
-twitter:image: /sims/meta-skill-routing-table/meta-skill-routing-table.png
+image: sims/meta-skill-routing-table/meta-skill-routing-table.png
+og:image: sims/meta-skill-routing-table/meta-skill-routing-table.png
+twitter:image: sims/meta-skill-routing-table/meta-skill-routing-table.png
 social:
    cards: false
 quality_score: 100

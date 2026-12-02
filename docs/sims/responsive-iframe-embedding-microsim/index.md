@@ -1,9 +1,9 @@
 ---
 title: Responsive Iframe Embedding MicroSim
 description: Interactive p5.js MicroSim for responsive iframe embedding microsim.
-image: /sims/responsive-iframe-embedding-microsim/responsive-iframe-embedding-microsim.png
-og:image: /sims/responsive-iframe-embedding-microsim/responsive-iframe-embedding-microsim.png
-twitter:image: /sims/responsive-iframe-embedding-microsim/responsive-iframe-embedding-microsim.png
+image: sims/responsive-iframe-embedding-microsim/responsive-iframe-embedding-microsim.png
+og:image: sims/responsive-iframe-embedding-microsim/responsive-iframe-embedding-microsim.png
+twitter:image: sims/responsive-iframe-embedding-microsim/responsive-iframe-embedding-microsim.png
 social:
    cards: false
 quality_score: 0

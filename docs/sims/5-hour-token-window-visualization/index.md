@@ -1,9 +1,9 @@
 ---
 title: 5-Hour Token Window Visualization
 description: Interactive vis-timeline MicroSim for 5-hour token window visualization.
-image: /sims/5-hour-token-window-visualization/5-hour-token-window-visualization.png
-og:image: /sims/5-hour-token-window-visualization/5-hour-token-window-visualization.png
-twitter:image: /sims/5-hour-token-window-visualization/5-hour-token-window-visualization.png
+image: sims/5-hour-token-window-visualization/5-hour-token-window-visualization.png
+og:image: sims/5-hour-token-window-visualization/5-hour-token-window-visualization.png
+twitter:image: sims/5-hour-token-window-visualization/5-hour-token-window-visualization.png
 social:
    cards: false
 quality_score: 0

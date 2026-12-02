@@ -1,9 +1,9 @@
 ---
 title: DAG vs Cyclic Graph Comparison
 description: Interactive Mermaid MicroSim for dag vs cyclic graph comparison.
-image: /sims/dag-vs-cyclic-graph-comparison/dag-vs-cyclic-graph-comparison.png
-og:image: /sims/dag-vs-cyclic-graph-comparison/dag-vs-cyclic-graph-comparison.png
-twitter:image: /sims/dag-vs-cyclic-graph-comparison/dag-vs-cyclic-graph-comparison.png
+image: sims/dag-vs-cyclic-graph-comparison/dag-vs-cyclic-graph-comparison.png
+og:image: sims/dag-vs-cyclic-graph-comparison/dag-vs-cyclic-graph-comparison.png
+twitter:image: sims/dag-vs-cyclic-graph-comparison/dag-vs-cyclic-graph-comparison.png
 social:
    cards: false
 quality_score: 0

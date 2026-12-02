@@ -1,9 +1,9 @@
 ---
 title: Topic-to-Concept Expansion Example
 description: Interactive vis-network MicroSim for topic-to-concept expansion example.
-image: /sims/topic-to-concept-expansion-example/topic-to-concept-expansion-example.png
-og:image: /sims/topic-to-concept-expansion-example/topic-to-concept-expansion-example.png
-twitter:image: /sims/topic-to-concept-expansion-example/topic-to-concept-expansion-example.png
+image: sims/topic-to-concept-expansion-example/topic-to-concept-expansion-example.png
+og:image: sims/topic-to-concept-expansion-example/topic-to-concept-expansion-example.png
+twitter:image: sims/topic-to-concept-expansion-example/topic-to-concept-expansion-example.png
 social:
    cards: false
 quality_score: 0

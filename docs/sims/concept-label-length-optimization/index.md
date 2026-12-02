@@ -1,9 +1,9 @@
 ---
 title: Concept Label Length Optimization
 description: Interactive p5.js MicroSim for concept label length optimization.
-image: /sims/concept-label-length-optimization/concept-label-length-optimization.png
-og:image: /sims/concept-label-length-optimization/concept-label-length-optimization.png
-twitter:image: /sims/concept-label-length-optimization/concept-label-length-optimization.png
+image: sims/concept-label-length-optimization/concept-label-length-optimization.png
+og:image: sims/concept-label-length-optimization/concept-label-length-optimization.png
+twitter:image: sims/concept-label-length-optimization/concept-label-length-optimization.png
 social:
    cards: false
 quality_score: 0

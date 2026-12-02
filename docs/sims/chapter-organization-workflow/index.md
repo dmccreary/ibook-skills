@@ -2,9 +2,9 @@
 title: Chapter Organization Workflow Diagram
 description: Mermaid workflow for chapter content organization decisions with interactive hover details
 quality_score: 92
-image: /sims/chapter-organization-workflow/chapter-organization-workflow.png
-og:image: /sims/chapter-organization-workflow/chapter-organization-workflow.png
-twitter:image: /sims/chapter-organization-workflow/chapter-organization-workflow.png
+image: sims/chapter-organization-workflow/chapter-organization-workflow.png
+og:image: sims/chapter-organization-workflow/chapter-organization-workflow.png
+twitter:image: sims/chapter-organization-workflow/chapter-organization-workflow.png
 social:
    cards: false
 ---

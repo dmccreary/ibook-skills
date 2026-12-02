@@ -1,9 +1,12 @@
 ---
 title: Git Workflow for Skill Development
 description: Interactive Mermaid visualization showing git workflow for skill development
-image: /sims/git-workflow-skill-development/git-workflow-skill-development.png
-og:image: /sims/git-workflow-skill-development/git-workflow-skill-development.png
+image: sims/git-workflow-skill-development/git-workflow-skill-development.png
+og:image: sims/git-workflow-skill-development/git-workflow-skill-development.png
 quality_score: 80
+social:
+  cards: false
+
 ---
 
 

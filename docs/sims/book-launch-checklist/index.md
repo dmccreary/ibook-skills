@@ -1,9 +1,9 @@
 ---
 title: Book Launch Checklist
 description: Work down the seven-step launch checklist in order and, for each step, choose the reason it has to pass before the next one, with feedback when a reason is unsound or a step is taken too soon.
-image: /sims/book-launch-checklist/book-launch-checklist.png
-og:image: /sims/book-launch-checklist/book-launch-checklist.png
-twitter:image: /sims/book-launch-checklist/book-launch-checklist.png
+image: sims/book-launch-checklist/book-launch-checklist.png
+og:image: sims/book-launch-checklist/book-launch-checklist.png
+twitter:image: sims/book-launch-checklist/book-launch-checklist.png
 social:
    cards: false
 quality_score: 100

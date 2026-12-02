@@ -1,9 +1,9 @@
 ---
 title: Bloom's Taxonomy Distribution Analyzer Chart
 description: Interactive Chart.js MicroSim for bloom's taxonomy distribution analyzer chart.
-image: /sims/bloom-s-taxonomy-distribution-analyzer-chart/bloom-s-taxonomy-distribution-analyzer-chart.png
-og:image: /sims/bloom-s-taxonomy-distribution-analyzer-chart/bloom-s-taxonomy-distribution-analyzer-chart.png
-twitter:image: /sims/bloom-s-taxonomy-distribution-analyzer-chart/bloom-s-taxonomy-distribution-analyzer-chart.png
+image: sims/bloom-s-taxonomy-distribution-analyzer-chart/bloom-s-taxonomy-distribution-analyzer-chart.png
+og:image: sims/bloom-s-taxonomy-distribution-analyzer-chart/bloom-s-taxonomy-distribution-analyzer-chart.png
+twitter:image: sims/bloom-s-taxonomy-distribution-analyzer-chart/bloom-s-taxonomy-distribution-analyzer-chart.png
 social:
    cards: false
 quality_score: 0

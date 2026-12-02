@@ -1,9 +1,12 @@
 ---
 title: Chapter Index File Structure
 description: Interactive Mermaid visualization showing chapter index file structure
-image: /sims/chapter-index-structure/chapter-index-structure.png
-og:image: /sims/chapter-index-structure/chapter-index-structure.png
+image: sims/chapter-index-structure/chapter-index-structure.png
+og:image: sims/chapter-index-structure/chapter-index-structure.png
 quality_score: 80
+social:
+  cards: false
+
 ---
 
 

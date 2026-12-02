@@ -1,9 +1,9 @@
 ---
 title: Bloom's Taxonomy Application Distribution in Quality Courses
 description: Interactive Chart.js MicroSim for bloom's taxonomy application distribution in quality courses.
-image: /sims/bloom-s-taxonomy-application-distribution-in-quality-courses/bloom-s-taxonomy-application-distribution-in-quality-courses.png
-og:image: /sims/bloom-s-taxonomy-application-distribution-in-quality-courses/bloom-s-taxonomy-application-distribution-in-quality-courses.png
-twitter:image: /sims/bloom-s-taxonomy-application-distribution-in-quality-courses/bloom-s-taxonomy-application-distribution-in-quality-courses.png
+image: sims/bloom-s-taxonomy-application-distribution-in-quality-courses/bloom-s-taxonomy-application-distribution-in-quality-courses.png
+og:image: sims/bloom-s-taxonomy-application-distribution-in-quality-courses/bloom-s-taxonomy-application-distribution-in-quality-courses.png
+twitter:image: sims/bloom-s-taxonomy-application-distribution-in-quality-courses/bloom-s-taxonomy-application-distribution-in-quality-courses.png
 social:
    cards: false
 quality_score: 0

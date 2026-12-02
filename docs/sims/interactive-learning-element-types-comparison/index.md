@@ -1,9 +1,9 @@
 ---
 title: Interactive Learning Element Types Comparison
 description: Interactive Chart.js MicroSim for interactive learning element types comparison.
-image: /sims/interactive-learning-element-types-comparison/interactive-learning-element-types-comparison.png
-og:image: /sims/interactive-learning-element-types-comparison/interactive-learning-element-types-comparison.png
-twitter:image: /sims/interactive-learning-element-types-comparison/interactive-learning-element-types-comparison.png
+image: sims/interactive-learning-element-types-comparison/interactive-learning-element-types-comparison.png
+og:image: sims/interactive-learning-element-types-comparison/interactive-learning-element-types-comparison.png
+twitter:image: sims/interactive-learning-element-types-comparison/interactive-learning-element-types-comparison.png
 social:
    cards: false
 quality_score: 0

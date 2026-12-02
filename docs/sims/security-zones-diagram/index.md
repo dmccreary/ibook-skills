@@ -1,9 +1,12 @@
 ---
 title: Security Zones Diagram
 description: Interactive Mermaid visualization showing security zones diagram
-image: /sims/security-zones-diagram/security-zones-diagram.png
-og:image: /sims/security-zones-diagram/security-zones-diagram.png
+image: sims/security-zones-diagram/security-zones-diagram.png
+og:image: sims/security-zones-diagram/security-zones-diagram.png
 quality_score: 80
+social:
+  cards: false
+
 ---
 
 

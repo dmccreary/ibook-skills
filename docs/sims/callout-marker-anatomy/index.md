@@ -1,9 +1,9 @@
 ---
 title: Callout Marker Anatomy
 description: Drag numbered markers on an annotation-free illustration and watch each marker's stored x and y coordinate change in a table, with leader lines that can be turned on and off.
-image: /sims/callout-marker-anatomy/callout-marker-anatomy.png
-og:image: /sims/callout-marker-anatomy/callout-marker-anatomy.png
-twitter:image: /sims/callout-marker-anatomy/callout-marker-anatomy.png
+image: sims/callout-marker-anatomy/callout-marker-anatomy.png
+og:image: sims/callout-marker-anatomy/callout-marker-anatomy.png
+twitter:image: sims/callout-marker-anatomy/callout-marker-anatomy.png
 social:
    cards: false
 quality_score: 100

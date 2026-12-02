@@ -1,9 +1,9 @@
 ---
 title: Tokenization Visualizer
 description: Type a sentence and compare how a person splits it into words with how a language model splits it into tokens, using an illustrative rule-based tokenizer.
-image: /sims/tokenization-visualizer/tokenization-visualizer.png
-og:image: /sims/tokenization-visualizer/tokenization-visualizer.png
-twitter:image: /sims/tokenization-visualizer/tokenization-visualizer.png
+image: sims/tokenization-visualizer/tokenization-visualizer.png
+og:image: sims/tokenization-visualizer/tokenization-visualizer.png
+twitter:image: sims/tokenization-visualizer/tokenization-visualizer.png
 social:
    cards: false
 quality_score: 100

@@ -1,9 +1,9 @@
 ---
 title: Skill File Anatomy Diagram
 description: Interactive p5.js MicroSim for skill file anatomy diagram.
-image: /sims/skill-file-anatomy-diagram/skill-file-anatomy-diagram.png
-og:image: /sims/skill-file-anatomy-diagram/skill-file-anatomy-diagram.png
-twitter:image: /sims/skill-file-anatomy-diagram/skill-file-anatomy-diagram.png
+image: sims/skill-file-anatomy-diagram/skill-file-anatomy-diagram.png
+og:image: sims/skill-file-anatomy-diagram/skill-file-anatomy-diagram.png
+twitter:image: sims/skill-file-anatomy-diagram/skill-file-anatomy-diagram.png
 social:
    cards: false
 quality_score: 0

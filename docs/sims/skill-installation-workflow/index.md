@@ -1,9 +1,12 @@
 ---
 title: Skill Installation Workflow
 description: Interactive HTML/CSS/JavaScript visualization showing skill installation workflow
-image: /sims/skill-installation-workflow/skill-installation-workflow.png
-og:image: /sims/skill-installation-workflow/skill-installation-workflow.png
+image: sims/skill-installation-workflow/skill-installation-workflow.png
+og:image: sims/skill-installation-workflow/skill-installation-workflow.png
 quality_score: 80
+social:
+  cards: false
+
 ---
 
 

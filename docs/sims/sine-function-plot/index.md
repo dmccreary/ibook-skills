@@ -2,8 +2,11 @@
 title: Sine Function Visualization
 description: Interactive plot of the sine function with slider control to explore points along the curve
 quality_score: 100
-image: /sims/sine-function-plot/sine-function-plot.png
-og:image: /sims/sine-function-plot/sine-function-plot.png
+image: sims/sine-function-plot/sine-function-plot.png
+og:image: sims/sine-function-plot/sine-function-plot.png
+social:
+  cards: false
+
 ---
 # Sine Function Visualization
 

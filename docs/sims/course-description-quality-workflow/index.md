@@ -1,9 +1,12 @@
 ---
 title: Course Description Quality Impact on Workflow
 description: Interactive p5.js workflow diagram showing exponential quality impacts
-image: /sims/course-description-quality-workflow/course-description-quality-workflow.png
-og:image: /sims/course-description-quality-workflow/course-description-quality-workflow.png
+image: sims/course-description-quality-workflow/course-description-quality-workflow.png
+og:image: sims/course-description-quality-workflow/course-description-quality-workflow.png
 quality_score: 80
+social:
+  cards: false
+
 ---
 
 # Course Description Quality Impact on Workflow

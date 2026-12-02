@@ -1,9 +1,12 @@
 ---
 title: MkDocs GitHub Pages Deployment Workflow
 description: Interactive Mermaid visualization showing mkdocs github pages deployment workflow
-image: /sims/mkdocs-github-pages-deployment/mkdocs-github-pages-deployment.png
-og:image: /sims/mkdocs-github-pages-deployment/mkdocs-github-pages-deployment.png
+image: sims/mkdocs-github-pages-deployment/mkdocs-github-pages-deployment.png
+og:image: sims/mkdocs-github-pages-deployment/mkdocs-github-pages-deployment.png
 quality_score: 100
+social:
+  cards: false
+
 ---
 
 

@@ -1,9 +1,9 @@
 ---
 title: Pronounce Button and Streaming Playback
 description: Select a pronounce button beside a glossary term and compare streaming playback, where sound starts as soon as the first part of the file arrives, with waiting for the whole file to download.
-image: /sims/pronounce-button-demo/pronounce-button-demo.png
-og:image: /sims/pronounce-button-demo/pronounce-button-demo.png
-twitter:image: /sims/pronounce-button-demo/pronounce-button-demo.png
+image: sims/pronounce-button-demo/pronounce-button-demo.png
+og:image: sims/pronounce-button-demo/pronounce-button-demo.png
+twitter:image: sims/pronounce-button-demo/pronounce-button-demo.png
 social:
    cards: false
 quality_score: 100

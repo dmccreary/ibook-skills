@@ -1,9 +1,12 @@
 ---
 title: Average Dependencies Distribution Bar Chart
 description: Interactive Chart.js visualization showing average dependencies distribution bar chart
-image: /sims/average-dependencies-distribution/average-dependencies-distribution.png
-og:image: /sims/average-dependencies-distribution/average-dependencies-distribution.png
+image: sims/average-dependencies-distribution/average-dependencies-distribution.png
+og:image: sims/average-dependencies-distribution/average-dependencies-distribution.png
 quality_score: 100
+social:
+  cards: false
+
 ---
 
 

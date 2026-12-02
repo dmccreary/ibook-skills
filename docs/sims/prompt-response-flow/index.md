@@ -1,9 +1,9 @@
 ---
 title: Prompt and Response Flow
 description: Clickable flowchart showing how a system prompt and a user prompt combine in one model request, and why the same inputs can produce a different response on the next run.
-image: /sims/prompt-response-flow/prompt-response-flow.png
-og:image: /sims/prompt-response-flow/prompt-response-flow.png
-twitter:image: /sims/prompt-response-flow/prompt-response-flow.png
+image: sims/prompt-response-flow/prompt-response-flow.png
+og:image: sims/prompt-response-flow/prompt-response-flow.png
+twitter:image: sims/prompt-response-flow/prompt-response-flow.png
 social:
    cards: false
 quality_score: 100

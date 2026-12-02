@@ -1,9 +1,9 @@
 ---
 title: Interactive Exercise Generator MicroSim
 description: Interactive p5.js MicroSim for interactive exercise generator microsim.
-image: /sims/interactive-exercise-generator-microsim/interactive-exercise-generator-microsim.png
-og:image: /sims/interactive-exercise-generator-microsim/interactive-exercise-generator-microsim.png
-twitter:image: /sims/interactive-exercise-generator-microsim/interactive-exercise-generator-microsim.png
+image: sims/interactive-exercise-generator-microsim/interactive-exercise-generator-microsim.png
+og:image: sims/interactive-exercise-generator-microsim/interactive-exercise-generator-microsim.png
+twitter:image: sims/interactive-exercise-generator-microsim/interactive-exercise-generator-microsim.png
 social:
    cards: false
 quality_score: 0

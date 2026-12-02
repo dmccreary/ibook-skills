@@ -1,9 +1,12 @@
 ---
 title: Skill Context Window
 description: Interactive p5.js visualization of skill context window concept
-image: /sims/skill-context-window/skill-context-window.png
-og:image: /sims/skill-context-window/skill-context-window.png
+image: sims/skill-context-window/skill-context-window.png
+og:image: sims/skill-context-window/skill-context-window.png
 quality_score: 100
+social:
+  cards: false
+
 ---
 
 # Skill Context Window

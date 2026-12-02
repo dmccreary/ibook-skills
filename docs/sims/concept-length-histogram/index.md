@@ -1,9 +1,12 @@
 ---
 title: Concept Label Length Histogram
 description: Interactive Chart.js visualization showing concept label length histogram
-image: /sims/concept-length-histogram/concept-length-histogram.png
-og:image: /sims/concept-length-histogram/concept-length-histogram.png
+image: sims/concept-length-histogram/concept-length-histogram.png
+og:image: sims/concept-length-histogram/concept-length-histogram.png
 quality_score: 80
+social:
+  cards: false
+
 ---
 
 

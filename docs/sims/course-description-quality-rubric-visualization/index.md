@@ -1,9 +1,9 @@
 ---
 title: Course Description Quality Rubric Visualization
 description: Interactive p5.js MicroSim for course description quality rubric visualization.
-image: /sims/course-description-quality-rubric-visualization/course-description-quality-rubric-visualization.png
-og:image: /sims/course-description-quality-rubric-visualization/course-description-quality-rubric-visualization.png
-twitter:image: /sims/course-description-quality-rubric-visualization/course-description-quality-rubric-visualization.png
+image: sims/course-description-quality-rubric-visualization/course-description-quality-rubric-visualization.png
+og:image: sims/course-description-quality-rubric-visualization/course-description-quality-rubric-visualization.png
+twitter:image: sims/course-description-quality-rubric-visualization/course-description-quality-rubric-visualization.png
 social:
    cards: false
 quality_score: 0

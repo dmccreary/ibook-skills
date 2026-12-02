@@ -1,10 +1,13 @@
 ---
 title: List of MicroSims for Claude Skills Course
 description: A list of all the MicroSims used in the Claude Skills course
-image: /sims/index-screen-image.png
-og:image: /sims/index-screen-image.png
+image: sims/index-screen-image.png
+og:image: sims/index-screen-image.png
 hide:
     - toc
+social:
+  cards: false
+
 ---
 
 # List of MicroSims for Claude Skills

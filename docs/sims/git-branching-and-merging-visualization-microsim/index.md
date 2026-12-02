@@ -1,9 +1,9 @@
 ---
 title: Git Branching and Merging Visualization MicroSim
 description: Interactive p5.js MicroSim for git branching and merging visualization microsim.
-image: /sims/git-branching-and-merging-visualization-microsim/git-branching-and-merging-visualization-microsim.png
-og:image: /sims/git-branching-and-merging-visualization-microsim/git-branching-and-merging-visualization-microsim.png
-twitter:image: /sims/git-branching-and-merging-visualization-microsim/git-branching-and-merging-visualization-microsim.png
+image: sims/git-branching-and-merging-visualization-microsim/git-branching-and-merging-visualization-microsim.png
+og:image: sims/git-branching-and-merging-visualization-microsim/git-branching-and-merging-visualization-microsim.png
+twitter:image: sims/git-branching-and-merging-visualization-microsim/git-branching-and-merging-visualization-microsim.png
 social:
    cards: false
 quality_score: 0

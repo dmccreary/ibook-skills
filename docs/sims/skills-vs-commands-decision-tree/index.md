@@ -1,9 +1,9 @@
 ---
 title: Skills vs Commands Decision Tree
 description: Interactive Mermaid MicroSim for skills vs commands decision tree.
-image: /sims/skills-vs-commands-decision-tree/skills-vs-commands-decision-tree.png
-og:image: /sims/skills-vs-commands-decision-tree/skills-vs-commands-decision-tree.png
-twitter:image: /sims/skills-vs-commands-decision-tree/skills-vs-commands-decision-tree.png
+image: sims/skills-vs-commands-decision-tree/skills-vs-commands-decision-tree.png
+og:image: sims/skills-vs-commands-decision-tree/skills-vs-commands-decision-tree.png
+twitter:image: sims/skills-vs-commands-decision-tree/skills-vs-commands-decision-tree.png
 social:
    cards: false
 quality_score: 0

@@ -1,9 +1,9 @@
 ---
 title: Dependency Mapping Workflow
 description: Interactive Mermaid MicroSim for dependency mapping workflow.
-image: /sims/dependency-mapping-workflow/dependency-mapping-workflow.png
-og:image: /sims/dependency-mapping-workflow/dependency-mapping-workflow.png
-twitter:image: /sims/dependency-mapping-workflow/dependency-mapping-workflow.png
+image: sims/dependency-mapping-workflow/dependency-mapping-workflow.png
+og:image: sims/dependency-mapping-workflow/dependency-mapping-workflow.png
+twitter:image: sims/dependency-mapping-workflow/dependency-mapping-workflow.png
 social:
    cards: false
 quality_score: 0

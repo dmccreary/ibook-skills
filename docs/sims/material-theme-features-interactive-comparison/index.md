@@ -1,9 +1,9 @@
 ---
 title: Material Theme Features Interactive Comparison
 description: Interactive p5.js MicroSim for material theme features interactive comparison.
-image: /sims/material-theme-features-interactive-comparison/material-theme-features-interactive-comparison.png
-og:image: /sims/material-theme-features-interactive-comparison/material-theme-features-interactive-comparison.png
-twitter:image: /sims/material-theme-features-interactive-comparison/material-theme-features-interactive-comparison.png
+image: sims/material-theme-features-interactive-comparison/material-theme-features-interactive-comparison.png
+og:image: sims/material-theme-features-interactive-comparison/material-theme-features-interactive-comparison.png
+twitter:image: sims/material-theme-features-interactive-comparison/material-theme-features-interactive-comparison.png
 social:
    cards: false
 quality_score: 0
