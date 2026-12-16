@@ -16,10 +16,11 @@ project starts from the same baseline as everything else in the workspace.
 The scaffold is intentionally **minimal-but-complete**: it ships only the
 features that every recent textbook ends up using anyway (search, code copy,
 admonitions, math via arithmatex, side navigation, CC BY-NC-SA license, the
-intelligent-textbook URI scheme, **a `cover.png` plus the social-override
-hook that swaps in that cover for the home page**). Everything else — mascots, slide viewer, learning
-graph viewer, custom 404, Cairo-based per-page social cards, glightbox image
-zoom, Google Analytics, comments, kanban, etc. — is left commented out or
+intelligent-textbook URI scheme, the glightbox image lightbox, **a `cover.png`
+plus the social-override hook that swaps in that cover for the home page**).
+Everything else — mascots, slide viewer, learning graph viewer, custom 404,
+Cairo-based per-page social cards, Google Analytics, comments, kanban, etc. —
+is left commented out or
 absent so the user can layer it on incrementally via the other
 book-installer features once they actually need it.
 
@@ -245,7 +246,7 @@ find . -name '*.template' -not -path './.git/*' | grep . && echo "ERROR: unrenam
 After scaffolding, suggest the user run:
 
 ```bash
-pip install mkdocs mkdocs-material
+pip install mkdocs mkdocs-material mkdocs-glightbox
 mkdocs build --strict
 ```
 
@@ -327,7 +328,6 @@ Scaffold complete. Next steps via book-installer features:
     4.  Cover image & social preview    (book-installer 4)
     5.  Math equations (KaTeX/MathJax)  (book-installer 5)
     8.  Mermaid diagrams                (book-installer 8)
-   10.  Image zoom (GLightbox)          (book-installer 10)
    11.  Custom prompt admonitions       (book-installer 11)
 
   Educational features
@@ -551,6 +551,8 @@ files in sync — adding only one half is the failure mode.
 - **Do not enable plugins that need extra pip installs by default.**
   Default-enabled `social` plugin would fail-on-first-build for any user
   without Cairo installed. Users hate "fresh project doesn't build."
+  The one exception is `glightbox`: it is a pure-Python package (built into
+  Zensical), so Step 5 installs `mkdocs-glightbox` alongside MkDocs.
 - **The default branch is always `main` — never `master` or `gh-pages`.**
   Two independent paths lead to a wrong default: `git init` still creates
   `master` on any system without `init.defaultBranch` set (caught in

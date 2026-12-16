@@ -85,20 +85,12 @@ plugins:
   - search
   # Uncomment after running `pip install "mkdocs-material[imaging]"`:
   # - social
-  # Uncomment after running `pip install mkdocs-glightbox`:
-  # - glightbox:
-  #     touchNavigation: true
-  #     loop: false
-  #     effect: zoom
-  #     slide_effect: slide
-  #     width: 100%
-  #     height: auto
-  #     zoomable: true
-  #     draggable: true
-  #     auto_caption: false
-  #     caption_position: bottom
-  #     skip_classes:
-  #       - mascot-admonition-img   # keep mascot poses out of the lightbox gallery
+  # Image lightbox. Zensical has this built in (zensical.extensions.glightbox)
+  # and reads these settings; mkdocs builds need `pip install mkdocs-glightbox`.
+  - glightbox:
+      auto_caption: false
+      skip_classes:
+        - mascot-admonition-img   # keep mascot poses out of the lightbox
 
 # Markdown extensions
 markdown_extensions:

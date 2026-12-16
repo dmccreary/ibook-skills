@@ -3,14 +3,18 @@ name: book-installer
 description: Installs and configures intelligent-textbook infrastructure - scaffold a brand-new MkDocs Material textbook (init textbook), install any of 41 features (math, mascot, learning graph viewer, Google Analytics GA4, custom 404, kanban board), and generate book metrics. Routes to the appropriate installation guide.
 license: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
 metadata:
-  ibook.version: "1.0.5"
+  ibook.version: "1.0.6"
 ---
 
 # Book Installer
 
-**Version:** 1.0.5
+**Version:** 1.0.6
 
 ### Changelog
+
+- **v1.0.6** — The init-textbook `mkdocs.yml` template now enables the image
+  lightbox (`glightbox`) by default, with mascot poses skipped. Zensical has
+  it built in; books built with mkdocs need `pip install mkdocs-glightbox`.
 
 - **v1.0.5** — The mascot test page template
   (`references/assets/templates/docs/learning-graph/mascot-render-test.md`)
