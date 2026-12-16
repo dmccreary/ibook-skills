@@ -1211,6 +1211,10 @@ authors:
 
 Add GDPR-compliant cookie consent banner.
 
+**Only add this when the author asks for it.** A consent form leaves readers with the
+impression that they are being tracked as individuals, which is not our intent. See
+[google-analytics.md](google-analytics.md#cookie-consent-do-not-add-a-consent-form-by-default).
+
 **Add to mkdocs.yml:**
 
 ```yaml

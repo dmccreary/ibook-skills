@@ -64,6 +64,19 @@ extra:
   # ...keep any existing schema/social/etc. keys here...
 ```
 
+## Cookie consent: do not add a consent form by default
+
+Do not add `extra.consent` as part of this feature. A consent form is easy to add, but it
+leaves readers with the impression that they are being tracked as individuals, which is not
+our intent. We use Google Analytics to see how a book is used, not to identify readers.
+
+If the author asks about it or asks for one, give them the facts so they can decide:
+
+- GA4 sets first-party cookies (`_ga`, `_ga_<ID>`) holding a random ID for each browser. It
+  does not give the site owner a reader's name or email.
+- EU and UK rules generally require consent for those cookies even so, and some schools may
+  not approve a site that tracks without it.
+
 ## Step 4 — Build and verify the tag (do this before deploying)
 
 Build to a temporary directory and confirm the ID is injected into the HTML:
