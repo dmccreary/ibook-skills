@@ -17,7 +17,10 @@ Trigger this skill when the user asks to:
 
 ## Prerequisites
 
-- The environment variable `ELEVENLABS_API_KEY` must be set. Never hard-code
+- `ELEVENLABS_API_KEY` must be set to the secret key (it starts with `sk_`),
+  normally in `~/.zshrc`. The script reads it from an interactive zsh first,
+  because GUI apps such as the Claude desktop app inherit macOS's launchctl
+  environment, which can hold a stale value. Never hard-code
   or commit this key.
 - The ElevenLabs API reference repo is at `/Users/dan/Documents/ws/elevenlabs-skills`
   for additional documentation if needed.
@@ -96,7 +99,8 @@ Where `SLUG` is the term lowercased with spaces replaced by hyphens
 
 The script:
 
-- Reads `ELEVENLABS_API_KEY` from the environment
+- Reads `ELEVENLABS_API_KEY` from `~/.zshrc` (via an interactive zsh), falling
+  back to the process environment, and refuses a value that is not an `sk_` key
 - Calls the ElevenLabs v1 TTS endpoint with the `eleven_multilingual_v2` model
 - Writes an MP3 file to `docs/audio/SLUG.mp3`
 - Uses the "Sarah" voice by default (clear US female voice suitable
@@ -104,7 +108,8 @@ The script:
 
 If the API call fails, report the error to the user. Common issues:
 
-- 401: Invalid API key — ask the user to check `ELEVENLABS_API_KEY`
+- 401: Invalid API key — ask the user to check `ELEVENLABS_API_KEY` in `~/.zshrc`.
+  `api_key_id_used_as_api_key` means the variable holds the key's ID, not the key.
 - 429: Rate limit — wait and retry
 
 ### Step 3: Insert the Pronounce Button

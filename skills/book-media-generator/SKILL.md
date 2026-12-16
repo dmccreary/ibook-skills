@@ -75,7 +75,7 @@ Read the corresponding guide file from `references/` and follow its workflow.
 
 ## Audio Routes: ElevenLabs API Key
 
-Both audio routes (`text-to-speech-guide.md`, `pronounce-button-guide.md`) call the ElevenLabs API and need `ELEVENLABS_API_KEY` set in the environment. Check for it before starting; if missing, point the user at `references/tts-installation.md`.
+Both audio routes (`text-to-speech-guide.md`, `pronounce-button-guide.md`) call the ElevenLabs API and need `ELEVENLABS_API_KEY` set to the secret `sk_` key, normally in `~/.zshrc` (the pronounce script reads it from there, since GUI apps can inherit a stale launchctl value). Check for it before starting; if missing, point the user at `references/tts-installation.md`.
 
 ## Supporting Files
 
