@@ -2,7 +2,7 @@
 """
 Reading Level Analysis Script for Intelligent Textbooks
 
-Analyzes the Flesch-Kincaid grade level of each chapter in an MkDocs Material
+Analyzes the Flesch-Kincaid grade level of each chapter in a Zensical or MkDocs Material
 intelligent textbook project. Generates a markdown report showing reading level
 consistency across chapters.
 
@@ -227,7 +227,7 @@ def generate_report(chapters: list, project_name: str = "") -> str:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Analyze reading levels of chapters in an MkDocs intelligent textbook"
+        description="Analyze reading levels of chapters in a Zensical or MkDocs intelligent textbook"
     )
     parser.add_argument(
         "project_path",

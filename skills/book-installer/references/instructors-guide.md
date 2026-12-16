@@ -7,9 +7,16 @@ description: Generates a comprehensive instructor's/teacher's guide for an intel
 
 This skill generates a detailed instructor's guide (also called a teacher's guide) for an intelligent textbook project. The guide assumes no prior technical knowledge — every technical term is defined clearly before it is used.
 
+## Choosing the Build Commands
+
+The template's preview and publish steps assume Zensical. If the book has no
+`.github/workflows/docs.yml` and is still deployed with MkDocs, write those
+steps with `pip install mkdocs mkdocs-material`, `mkdocs serve`, and
+`mkdocs gh-deploy` instead.
+
 ## Prerequisites
 
-- Existing MkDocs Material intelligent textbook project
+- Existing Zensical (or MkDocs Material) intelligent textbook project
 - At least some chapter content written
 - mkdocs.yml with basic configuration
 
@@ -462,7 +469,7 @@ Before we begin, here are some terms you'll need to understand:
 - **Git** — A version control tool that tracks changes to files. It lets you see what changed, when, and by whom.
 - **Clone** — Making a complete copy of a repository on your own computer.
 - **Fork** — Making a complete copy of a repository on your own GitHub account (stays on GitHub, not your computer).
-- **MkDocs** — The software that converts the textbook's markdown files into a website. You don't need to learn MkDocs deeply — just enough to make basic changes.
+- **Zensical** — The software that converts the textbook's markdown files into a website. You don't need to learn it deeply — just enough to make basic changes.
 - **Markdown** — A simple text formatting language. If you can write an email, you can write Markdown. `**bold**` makes **bold**, `# Heading` makes a heading, and `-` makes a bullet point.
 - **mkdocs.yml** — The main configuration file for the textbook website. It controls the site title, navigation structure, colors, and which features are enabled.
 
@@ -516,7 +523,7 @@ theme:
       accent: {{ACCENT_COLOR}}      # Change the accent color
 ```
 
-MkDocs Material supports these primary colors: red, pink, purple, deep purple, indigo, blue, light blue, cyan, teal, green, light green, lime, yellow, amber, orange, deep orange, brown, grey, blue grey.
+The Material theme supports these primary colors: red, pink, purple, deep purple, indigo, blue, light blue, cyan, teal, green, light green, lime, yellow, amber, orange, deep orange, brown, grey, blue grey.
 
 #### Changing the Logo
 
@@ -525,17 +532,17 @@ Replace the file `docs/img/logo.png` with your own logo image (PNG format, appro
 ### Step 4: Preview Your Changes Locally
 
 1. Install Python (version 3.8 or newer) from [python.org](https://python.org)
-2. Install MkDocs and the Material theme:
+2. Install Zensical:
 
 ```bash
-pip install mkdocs mkdocs-material
+pip install zensical
 ```
 
 3. Navigate to the project folder and start the preview server:
 
 ```bash
 cd {{REPO_SHORT}}
-mkdocs serve
+zensical serve
 ```
 
 4. Open your browser to `http://127.0.0.1:8000/{{REPO_SHORT}}/` to see your customized version
@@ -546,11 +553,16 @@ The preview server watches for file changes. When you edit and save a Markdown f
 
 To publish your customized textbook as a free website using GitHub Pages:
 
+1. In your repository on GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions** (needed once).
+2. Commit your changes and push them to the `main` branch:
+
 ```bash
-mkdocs gh-deploy
+git add -A
+git commit -m "Customize my textbook"
+git push origin main
 ```
 
-This command builds the website and publishes it to `https://YOUR-USERNAME.github.io/{{REPO_SHORT}}/`. The process takes about 1–2 minutes.
+The workflow in `.github/workflows/docs.yml` builds the website with Zensical and publishes it to `https://YOUR-USERNAME.github.io/{{REPO_SHORT}}/`. If you forked the repository, you may first need to enable workflows on its **Actions** tab.
 
 ## Customizing Your Analytics
 

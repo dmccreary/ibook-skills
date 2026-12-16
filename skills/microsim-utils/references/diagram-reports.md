@@ -84,7 +84,7 @@ After running the script, verify two files were created in `docs/learning-graph/
 
 ### Step 5: Review Navigation Configuration
 
-The generated reports should already be linked in the MkDocs navigation. Verify the `mkdocs.yml` file contains these entries under the "Learning Graph" section:
+The generated reports should already be linked in the site navigation. Verify the `mkdocs.yml` file contains these entries under the "Learning Graph" section:
 
 ```yaml
 - Learning Graph:
@@ -98,7 +98,7 @@ If these entries are missing, add them to the navigation structure.
 
 To view the generated reports:
 
-1. Confirm the user is running `mkdocs serve` (never start it yourself)
+1. Confirm the user is running `zensical serve` (never start it yourself)
 2. Navigate to the "Learning Graph" section
 3. Click on "Diagrams Table" or "Diagrams Details"
 4. Verify all diagrams and MicroSims are properly listed with accurate information
@@ -155,7 +155,7 @@ If elements are missing type, status, or other fields:
 If chapter links don't work:
 
 - Verify chapter directory naming follows the pattern: `##-descriptive-name`
-- Check that MkDocs anchor generation matches the script's anchor creation logic
+- Check that Zensical/MkDocs anchor generation matches the script's anchor creation logic
 - Test links by navigating in the served site
 
 ## Advanced Usage

@@ -1,4 +1,4 @@
-/* KaTeX Configuration for MkDocs Material
+/* KaTeX Configuration for Zensical / MkDocs Material
  * Add to mkdocs.yml:
  *   extra_javascript:
  *     - javascripts/katex-config.js

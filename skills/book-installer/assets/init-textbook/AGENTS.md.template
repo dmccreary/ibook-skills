@@ -33,14 +33,16 @@ inconsistent student experience.
 | Book title | {{SITE_NAME}} |
 | Published site | https://{{GITHUB_USERNAME}}.github.io/{{REPO_NAME}}/ |
 | Repository | https://github.com/{{GITHUB_USERNAME}}/{{REPO_NAME}} |
-| Site generator | MkDocs Material |
+| Site generator | Zensical (reads `mkdocs.yml`) |
 
 Where things live:
 
 ```
 mkdocs.yml                  site config and nav (the single source of nav truth)
 CONTENT-GENERATION-GUIDE.md content rules — read before generating
-plugins/social_override.py  og:/twitter: meta-tag hook
+overrides/main.html         og:/twitter: meta-tag theme override
+hooks/mkdocs_serve_warning.py  MkDocs-only guard: warns on `mkdocs serve`
+.github/workflows/docs.yml  builds with Zensical and deploys to GitHub Pages
 docs/chapters/              chapter content, one directory per chapter
 docs/learning-graph/        concept list, taxonomy, dependency graph, metrics
 docs/sims/                  MicroSims, one directory per sim
@@ -50,11 +52,17 @@ docs/img/                   cover image, license badge, mascot poses
 
 ## Build and serve rules
 
-- **Never start or kill `mkdocs serve`.** The author runs it in their own
-  terminal so they can watch the console for rebuild errors. Starting a second
-  server silently binds a different port and produces confusing results.
-- To check your work, use `mkdocs build --strict`. Strict mode turns broken
-  nav links and missing files into errors instead of warnings.
+- **Zensical is the site generator** (`zensical serve`, `zensical build`). It
+  reads `mkdocs.yml`. MkDocs remains a fallback, so keep the config compatible
+  with both. Install Zensical in its own Python environment, not the one that
+  holds `mkdocs-material`: their `pymdown-extensions` pins conflict.
+- **Never start or kill `zensical serve`** (or `mkdocs serve`). The author runs
+  it in their own terminal so they can watch the console for rebuild errors.
+  Starting a second server produces confusing results.
+- To check your work, use `zensical build --strict`, which aborts on warnings.
+  If MkDocs is installed, `mkdocs build --strict` is a useful second check.
+- Deploy by pushing to `main`; the GitHub Actions workflow does the rest.
+  Zensical has no `gh-deploy` command.
 - Every new page must be added to the `nav:` block in `mkdocs.yml`. A page that
   exists on disk but not in `nav:` is invisible to readers and trips
   `--strict`.
@@ -105,7 +113,7 @@ complex, it needs a MicroSim — do not settle for a wall of text.
 Do not assume your first draft is correctly formatted. After generating a
 chapter or a sim, verify it rather than declaring success:
 
-1. Run `mkdocs build --strict` and confirm it exits clean.
+1. Run `zensical build --strict` and confirm it exits clean.
 2. Check that every file you created is reachable from `nav:`.
 3. Run any validation scripts the book provides under `scripts/`.
 4. Report honestly. If a check fails or you skipped a step, say so plainly.

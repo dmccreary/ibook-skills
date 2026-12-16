@@ -131,12 +131,12 @@ Each object in the `zones` array defines one clickable rectangular region.
       "color": "#2D8A4E",
       "x1": 35.0, "y1": 12.0,
       "x2": 66.0, "y2": 88.0,
-      "summary": "Hyperlinked MkDocs site with embedded MicroSims",
+      "summary": "Hyperlinked Zensical site with embedded MicroSims",
       "facts": [
         "Hyperlinked navigation",
         "Interactive simulations (MicroSims)",
         "Embedded quizzes",
-        "MkDocs Material theme"
+        "Zensical with Material theme"
       ]
     },
     {
@@ -161,9 +161,9 @@ Each object in the `zones` array defines one clickable rectangular region.
       "explanation": "Level 3+ adaptive textbooks use xAPI (Experience API) to log learner interactions and adjust content difficulty or pacing accordingly."
     },
     {
-      "question": "Which textbook level uses an MkDocs Material site with embedded MicroSims for student interaction?",
+      "question": "Which textbook level uses a Zensical site with embedded MicroSims for student interaction?",
       "correct_zone": "interactive",
-      "explanation": "Level 2 interactive textbooks are built with MkDocs Material and embed p5.js/Chart.js MicroSims for hands-on learning without server-side AI."
+      "explanation": "Level 2 interactive textbooks are built with Zensical and embed p5.js/Chart.js MicroSims for hands-on learning without server-side AI."
     }
   ]
 }

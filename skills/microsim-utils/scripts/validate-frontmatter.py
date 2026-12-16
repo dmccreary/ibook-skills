@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Validate (and optionally fix) YAML frontmatter in MkDocs markdown pages.
+"""Validate (and optionally fix) YAML frontmatter in Zensical/MkDocs markdown pages.
 
 Why this exists: generated pages (stories, posters, MicroSims) often get a
 title like ``The Sultan's Sweet Tooth: Spice, Coffee and Turkish Delight``.
 Unquoted, the ``: `` inside the value makes the frontmatter invalid YAML
-("mapping values are not allowed here"), and MkDocs silently drops the whole
+("mapping values are not allowed here"). The Zensical build then fails, while MkDocs silently drops the whole
 frontmatter block: the page loses its title, description, social-card image
 and status. A `` #`` inside an unquoted value is worse: it parses, but
 everything after it is treated as a comment and vanishes.
@@ -25,7 +25,7 @@ Usage:
 ``--fix`` rewrites each risky value as a YAML double-quoted string (escaping
 backslashes and double quotes), then re-parses the file to confirm it is
 valid. Exits 1 if any ERROR or RISKY line remains, 0 when everything is clean.
-Requires PyYAML (installed with MkDocs).
+Requires PyYAML (installed with Zensical and MkDocs).
 """
 
 import argparse
@@ -37,7 +37,7 @@ from pathlib import Path
 try:
     import yaml
 except ImportError:  # pragma: no cover
-    sys.exit("PyYAML is required: pip install pyyaml (it ships with mkdocs)")
+    sys.exit("PyYAML is required: pip install pyyaml (it ships with zensical and mkdocs)")
 
 FRONTMATTER_RE = re.compile(r"\A---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(\r?\n|\Z)", re.S)
 # Single-line "key: value" (keys may contain ':' as in og:image, or '.'/'-').

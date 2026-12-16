@@ -95,7 +95,7 @@ work this way:
   - `install-runtime.py` (step 5), before any worker starts.
   - One sim wired and verified by hand, as the in-book reference the workers copy.
   - At the end: `sync-status.py --apply` (step 7), `check-no-runtime.py` over the whole
-    book, `mkdocs build --strict`, and a fresh `check-xapi.py` run of every sim with its
+    book, `zensical build --strict` (or `mkdocs build --strict`), and a fresh `check-xapi.py` run of every sim with its
     actions file.
 - **Workers do steps 1–4, 6, the metadata half of step 7, and step 9 for their own sims
   only.** They must not touch `mkdocs.yml`, `extra.css`, `docs/js/`, chapter files, `status:`
@@ -286,7 +286,7 @@ uv run --with playwright==1.58.0 python $SKILL_DIR/scripts/measure-iframe.py doc
 
 A teaching sim gains a panel, so its iframe must grow. The script measures a **full**
 log at 375, 684, 746 and 900 px and recommends a height from the taller of the **684 px
-and 746 px** measurements (the MkDocs content column in a 1440 px and a 1024 px window).
+and 746 px** measurements (the Material theme content column in a 1440 px and a 1024 px window).
 
 **Size for the laptop column, not the phone.** On the published site the content column
 is 684–746 px on laptops and tablets. About 90% of the target students use laptops, and

@@ -105,13 +105,14 @@ That harsh blue 2px border is **deliberate** — it's an unmissable visual signa
 
 **Do not soften this border** in `extra.css` or in inline styles. The same standard applies to the `.cld-inline` div: it also gets `border: 2px solid blue` so users can see at a glance that they can interact with it.
 
-## Footgun #9 — Path math after MkDocs `use_directory_urls`
+## Footgun #9 — Path math with directory URLs (`use_directory_urls`)
 
-MkDocs Material defaults to `use_directory_urls: true`, which turns `docs/articles/foo.md` into the URL `/articles/foo/` (a directory, not a file). Relative paths in HTML inside the article need to account for the extra path segment:
+Zensical and MkDocs Material both default to `use_directory_urls: true`, which turns `docs/articles/foo.md` into the URL `/articles/foo/` (a directory, not a file). Relative paths need to account for the extra path segment. MkDocs leaves paths in raw HTML alone, so they are written relative to the page URL. Zensical rewrites `src`/`href` on raw HTML tags (iframe, script, img, a), so write those relative to the source `.md` file; it does not rewrite `data-*` attributes, which stay relative to the page URL:
 
 - From `/articles/foo/`, `..` is `/articles/`, NOT the site root.
 - To reference `/sims/...` from the article, use `../../sims/...`.
-- To reference `/articles/cld-inline.js` from the article, use `../cld-inline.js`.
+- To reference `/articles/cld-inline.js` from the article, use `<script src="cld-inline.js">` on Zensical, or `<script src="../cld-inline.js">` on MkDocs.
+- `data-src="../../sims/..."` is the same on both.
 
 Get this wrong and the diagrams 404. Verify by browsing to the article and watching the network tab.
 

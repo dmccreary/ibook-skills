@@ -142,7 +142,7 @@ def generate_checklist(project_path: Path) -> str:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Generate feature-checklist.md for an MkDocs intelligent textbook"
+        description="Generate feature-checklist.md for a Zensical or MkDocs intelligent textbook"
     )
     parser.add_argument(
         "project_path",

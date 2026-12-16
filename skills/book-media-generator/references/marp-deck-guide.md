@@ -3,7 +3,7 @@
 
 > Formerly the standalone skill `marp-generator`.
 
-This skill turns a topic description or an existing document into a [MARP](https://marp.app/) slide deck, exports it to a self-contained HTML file, and wires it into an MkDocs Material site the same way this repo already publishes MicroSims — a dedicated directory under `docs/`, an `index.md` documentation page with an embedded iframe, an entry in a gallery page, and a nav entry in `mkdocs.yml`.
+This skill turns a topic description or an existing document into a [MARP](https://marp.app/) slide deck, exports it to a self-contained HTML file, and wires it into a Zensical (or MkDocs Material) site the same way this repo already publishes MicroSims — a dedicated directory under `docs/`, an `index.md` documentation page with an embedded iframe, an entry in a gallery page, and a nav entry in `mkdocs.yml`.
 
 ## What the user gets
 
@@ -16,7 +16,7 @@ docs/slides/history-of-unix/
 ├── slides.pdf         # Optional PDF export for download (generated on request)
 ├── thumbnail.png     # First-slide image, used as the gallery card image + og:image
 ├── metadata.json      # Deck metadata (title, theme, slide count, source doc, etc.)
-└── index.md           # MkDocs page: intro + embedded iframe + fullscreen/download buttons
+└── index.md           # Site page: intro + embedded iframe + fullscreen/download buttons
 ```
 
 Plus:
@@ -25,7 +25,7 @@ Plus:
 
 ## Why HTML export + iframe, not a live-rendering plugin
 
-There are three ways to get MARP content onto a published site: (1) an MkDocs plugin that renders MARP server-side at build time, (2) client-side rendering via the `@marp-team/marp-core` JS bundle loaded from a CDN, or (3) pre-rendering each deck to a single self-contained HTML file with `marp-cli` and embedding it via iframe.
+There are three ways to get MARP content onto a published site: (1) a Zensical or MkDocs plugin that renders MARP server-side at build time, (2) client-side rendering via the `@marp-team/marp-core` JS bundle loaded from a CDN, or (3) pre-rendering each deck to a single self-contained HTML file with `marp-cli` and embedding it via iframe.
 
 This guide uses **option 3**. `marp-cli --html` produces one HTML file per deck with all CSS and navigation JS inlined — no CDN dependency at page-load, no server-side build step beyond a one-time `npx` call, and it degrades gracefully on GitHub Pages' static hosting. It's the exact same pattern this repo already uses for MicroSims (`main.html` embedded via iframe), so it fits the existing publishing model instead of introducing a second one. See [references/marp-mkdocs-integration.md](references/marp-mkdocs-integration.md) for the alternatives considered and the exact export commands.
 
@@ -173,19 +173,19 @@ If the section already exists, just add one line for the new deck (alphabeticall
 
 ### 9. Report back
 
-Tell the user the deck's file paths, that they can preview it with `mkdocs serve` (never start/stop this yourself — the user runs it in their own terminal), and remind them that editing the deck means changing `slides.md` and re-running the export commands from step 4.
+Tell the user the deck's file paths, that they can preview it with `zensical serve` (or `mkdocs serve`; never start/stop this yourself — the user runs it in their own terminal), and remind them that editing the deck means changing `slides.md` and re-running the export commands from step 4.
 
 ## What NOT to do
 
 - **Don't hand-edit `slides.html` or `thumbnail.png`.** They're generated artifacts. Edit `slides.md` and re-export.
 - **Don't cram content.** MARP slides are a fixed 16:9 canvas with no scrolling — more than ~6 bullets or a few sentences will overflow or shrink unreadably. Split into more slides instead of packing them.
 - **Don't silently drop content when condensing an existing document.** Put what doesn't fit on the visible slide into an HTML-comment speaker note instead.
-- **Don't use client-side MARP JS rendering (`marp-it`/CDN bundle) instead of the pre-rendered HTML export.** It adds a runtime CDN dependency for no benefit here — see [references/marp-mkdocs-integration.md](references/marp-mkdocs-integration.md) for why the self-contained export is more robust for a statically-hosted MkDocs site.
+- **Don't use client-side MARP JS rendering (`marp-it`/CDN bundle) instead of the pre-rendered HTML export.** It adds a runtime CDN dependency for no benefit here — see [references/marp-mkdocs-integration.md](references/marp-mkdocs-integration.md) for why the self-contained export is more robust for a statically-hosted Zensical or MkDocs site.
 - **Don't skip the outline-confirmation step (§2) for anything beyond a handful of slides.** Reshuffling an outline is cheap; reshuffling a finished deck is not.
 - **Don't write an unquoted colon into a YAML frontmatter value.** `title: Some Thing: A Subtitle` silently breaks parsing. Prefer a colon-free phrasing (em dash instead of colon) in titles/descriptions; if a colon is truly unavoidable, quote the whole value.
 
 ## Reference docs
 
-- **[references/marp-mkdocs-integration.md](references/marp-mkdocs-integration.md)** — why HTML-export-plus-iframe was chosen over an MkDocs plugin or client-side rendering, plus the full `marp-cli` flag reference (PDF, PPTX, images, themes, `--allow-local-files`).
+- **[references/marp-mkdocs-integration.md](references/marp-mkdocs-integration.md)** — why HTML-export-plus-iframe was chosen over a build-time plugin or client-side rendering, plus the full `marp-cli` flag reference (PDF, PPTX, images, themes, `--allow-local-files`).
 - **[references/marp-authoring-guide.md](references/marp-authoring-guide.md)** — MARP frontmatter options, built-in themes, per-slide content rules, speaker notes, and how to condense an existing document into slides.
 - **[assets/marp/template.md](assets/marp/template.md)** — starter MARP skeleton (frontmatter + title slide + agenda + content slide + closing slide) to copy into a new `slides.md`.

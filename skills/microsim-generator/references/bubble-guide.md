@@ -7,7 +7,7 @@ description: This skill generates interactive Chart.js bubble chart visualizatio
 
 ## Overview
 
-This skill generates professional, interactive bubble chart visualizations using Chart.js. Bubble charts are ideal for displaying three-dimensional data on a 2D plane: X-axis, Y-axis, and bubble size. The skill creates a complete MicroSim package suitable for embedding in educational content or documentation sites built with MkDocs.
+This skill generates professional, interactive bubble chart visualizations using Chart.js. Bubble charts are ideal for displaying three-dimensional data on a 2D plane: X-axis, Y-axis, and bubble size. The skill creates a complete MicroSim package suitable for embedding in educational content or documentation sites built with Zensical (or MkDocs).
 
 ## When to Use This Skill
 
@@ -48,7 +48,7 @@ Before generating the chart, gather information about:
    - Standalone page
    - Embedded in documentation
    - Part of a presentation
-   - MkDocs site integration
+   - Zensical site integration
 
 ### Step 2: Create Directory Structure
 
@@ -58,7 +58,7 @@ Create a new directory for the MicroSim following this pattern:
 docs/sims/<chart-name>/
 ├── main.html         # Main visualization file
 ├── style.css         # Styling
-└── index.md          # Documentation (if part of MkDocs)
+└── index.md          # Documentation (if part of a Zensical site)
 ```
 
 **Naming convention**: Use kebab-case (lowercase with hyphens) for directory names that are descriptive and URL-friendly (e.g., `skill-impact-chart`, `portfolio-analysis`, `risk-assessment-matrix`).
@@ -144,7 +144,7 @@ Generate CSS with professional styling:
 
 ### Step 5: Create index.md Documentation
 
-If the chart is part of a MkDocs site, create comprehensive documentation:
+If the chart is part of a Zensical (or MkDocs) site, create comprehensive documentation:
 
 1. **Title and overview**: Brief description of the visualization
 2. **Embedded iframe**: Display the chart inline
@@ -209,9 +209,9 @@ If the chart is part of a MkDocs site, create comprehensive documentation:
 [Other applications]
 ```
 
-### Step 6: Integrate into Navigation (MkDocs)
+### Step 6: Integrate into Navigation (Zensical)
 
-If using MkDocs, add the chart to the navigation in `mkdocs.yml`:
+If using Zensical (or MkDocs), add the chart to the navigation in `mkdocs.yml`:
 
 ```yaml
 - MicroSims:
@@ -231,7 +231,7 @@ Before considering the chart complete:
 
 1. **Visual testing**:
    - Open `main.html` in a browser directly
-   - Test with `mkdocs serve` if applicable
+   - Test with `zensical serve` if applicable
    - Check all breakpoints (desktop, tablet, mobile)
    - Verify no bubbles are clipped at edges
    - Confirm labels are readable and positioned correctly
@@ -275,7 +275,7 @@ Before considering the chart complete:
 3. **Parameter ranges**: Suggest appropriate value ranges
 4. **Common issues**: Address edge clipping, overlap, performance
 
-### MkDocs Integration
+### Zensical Integration
 
 1. **Iframe sizing**: Use `height="900"` for full chart visibility
 2. **Path references**: Use relative paths (`../sims/...`)

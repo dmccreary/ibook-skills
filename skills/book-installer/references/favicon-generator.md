@@ -133,7 +133,7 @@ theme:
 
 ## Step 5: Verify
 
-Restart `mkdocs serve` (the user runs this in their own terminal) and open
+Restart `zensical serve` (or `mkdocs serve`; the user runs this in their own terminal) and open
 the site at `http://127.0.0.1:8000/{repo-name}/`. Check:
 
 - The browser tab shows the mascot icon
@@ -194,5 +194,5 @@ The generated `.ico` embeds six sizes required for full compatibility:
 | 128×128 | Chrome Web Store, macOS Dock |
 | 256×256 | Windows Vista+, macOS Finder |
 
-MkDocs Material also serves the `.ico` as the default favicon, and browsers
+The Material theme also serves the `.ico` as the default favicon, and browsers
 automatically pick the best embedded size for their context.

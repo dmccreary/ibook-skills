@@ -146,13 +146,13 @@ Start with an attention-grabbing statement that:
 Explain what the textbook covers and its unique features:
 - Educational framework (Bloom's Taxonomy, concept dependencies)
 - Interactive elements (MicroSims, quizzes)
-- Technology stack (MkDocs, p5.js, AI-generated)
+- Technology stack (Zensical or MkDocs, p5.js, AI-generated)
 - Target audience and prerequisites
 
 **Example:**
 
 ```
-This intelligent textbook on [TOPIC] is designed for [AUDIENCE]. Built using MkDocs Material and AI-assisted content generation, it incorporates learning graphs, concept dependencies, and interactive MicroSims to make [TOPIC] accessible and engaging.
+This intelligent textbook on [TOPIC] is designed for [AUDIENCE]. Built using Zensical and AI-assisted content generation, it incorporates learning graphs, concept dependencies, and interactive MicroSims to make [TOPIC] accessible and engaging.
 ```
 
 **3. Key Metrics (bulleted list)**
@@ -269,7 +269,7 @@ Include relevant hashtags for discoverability:
 
 **Technology-specific hashtags:**
 
-- `#MkDocs` / `#MaterialDesign`
+- `#Zensical` (or `#MkDocs`) / `#MaterialDesign`
 - `#p5js` / `#JavaScript`
 - `#Python`
 - `#ClaudeAI` / `#AnthropicClaude`
@@ -454,18 +454,22 @@ post, not after:
    ```bash
    curl -s "$SITE_URL" | grep -E '(og|twitter):image'
    ```
-   Right after a fresh `mkdocs gh-deploy`, GitHub Pages' CDN can lag the
-   new content by anywhere from a few seconds to a couple of minutes — the
-   `gh-pages` branch itself may already be correct while the public URL
-   still serves the previous page. Don't conclude the fix failed from one
+   Right after a fresh deploy (a push to `main` that runs the Zensical
+   workflow, or `mkdocs gh-deploy` for an MkDocs book), GitHub Pages can lag
+   by anywhere from a few seconds to a couple of minutes — the workflow (or
+   the `gh-pages` branch) may already be done while the public URL still
+   serves the previous page. Don't conclude the fix failed from one
    check; poll a few times a short interval apart before escalating.
 2. **Run the project's cover-image verifier** if one is installed —
    `~/.local/bin/bk-check-social-cover $SITE_URL` — which checks
    `og:title`/`og:description` length and confirms `og:image` resolves to
    `cover.png` and is reachable (HTTP 200). If `og:image` instead points
    at `assets/images/social/...`, the project doesn't have a custom cover
-   wired up — see `book-installer`'s `social-media-preview.md` guide (the
-   `plugins/social_override.py` hook) to fix that first.
+   wired up — fix that first. For Zensical, the page needs `image:`
+   frontmatter and the project needs the `overrides/main.html` theme
+   override (set `theme.custom_dir: overrides`). MkDocs books may instead use
+   the `plugins/social_override.py` hook, which Zensical silently ignores;
+   see `book-installer`'s `social-media-preview.md` guide.
 3. **Force LinkedIn to re-scrape** with the
    [Post Inspector](https://www.linkedin.com/post-inspector/inspect/):
    paste in `$SITE_URL` and click **Inspect**. Do this once per URL after
@@ -519,7 +523,7 @@ Pro tip: LinkedIn posts with images get 2x more engagement. Consider adding a sc
 ```
 🎓 Excited to share a new open educational resource: an interactive textbook on Geometry designed for high school students!
 
-This intelligent textbook combines AI-assisted content generation with proven educational frameworks. Built using MkDocs Material, it incorporates learning graphs showing concept dependencies, interactive MicroSims using p5.js, and comprehensive assessment tools to make geometry accessible and engaging.
+This intelligent textbook combines AI-assisted content generation with proven educational frameworks. Built using Zensical, it incorporates learning graphs showing concept dependencies, interactive MicroSims using p5.js, and comprehensive assessment tools to make geometry accessible and engaging.
 
 📊 By the numbers:
 • 13 chapters covering points, lines, angles, triangles, polygons, circles, and 3D geometry
@@ -535,7 +539,7 @@ All content follows Bloom's Taxonomy (2001) for learning outcomes and includes d
 
 🔗 Link to the full textbook is in the first comment below! 👇
 
-#AI #GenAI #GenerativeAI #Education #EdTech #OpenEducation #OER #ELearning #Textbook #InteractiveTextbook #MicroSims #Visualizations #Quizzes #Geometry #Mathematics #MkDocs #ClaudeAI #LMS #CurriculumDesign #STEMeducation
+#AI #GenAI #GenerativeAI #Education #EdTech #OpenEducation #OER #ELearning #Textbook #InteractiveTextbook #MicroSims #Visualizations #Quizzes #Geometry #Mathematics #Zensical #ClaudeAI #LMS #CurriculumDesign #STEMeducation
 ```
 
 ### Medium-Length Announcement Example
@@ -543,7 +547,7 @@ All content follows Bloom's Taxonomy (2001) for learning outcomes and includes d
 ```
 📚 Just published: An AI-generated interactive textbook on Geometry for high school students!
 
-This intelligent textbook uses MkDocs Material, learning graphs, and interactive p5.js MicroSims to make geometry engaging and accessible.
+This intelligent textbook uses Zensical, learning graphs, and interactive p5.js MicroSims to make geometry engaging and accessible.
 
 Key features:
 • 13 comprehensive chapters
@@ -566,7 +570,7 @@ Link in the first comment below! 👇
 
 ✨ 13 chapters | 200 concepts | 5 MicroSims | 225K words
 
-AI-generated using Claude and MkDocs Material. Free and open source.
+AI-generated using Claude and Zensical. Free and open source.
 
 📖 Link in the first comment!
 

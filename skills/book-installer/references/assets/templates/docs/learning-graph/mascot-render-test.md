@@ -23,8 +23,8 @@ This page tests every production mascot PNG in two ways:
   <article class="mascot-test-card" data-name="Neutral" data-src="../../img/mascot/neutral.png">
     <h2>Neutral</h2>
     <div class="mascot-test-swatches">
-      <div class="mascot-test-swatch checker"><img src="../../img/mascot/neutral.png" alt="{MASCOT_NAME} in a neutral pose on a checkerboard transparency test"></div>
-      <div class="mascot-test-swatch dark"><img src="../../img/mascot/neutral.png" alt="{MASCOT_NAME} in a neutral pose on a dark transparency test"></div>
+      <div class="mascot-test-swatch checker"><img class="off-glb" alt="{MASCOT_NAME} in a neutral pose on a checkerboard transparency test"></div>
+      <div class="mascot-test-swatch dark"><img class="off-glb" alt="{MASCOT_NAME} in a neutral pose on a dark transparency test"></div>
     </div>
     <p class="mascot-test-result">Waiting for pixel test…</p>
   </article>
@@ -32,8 +32,8 @@ This page tests every production mascot PNG in two ways:
   <article class="mascot-test-card" data-name="Welcome" data-src="../../img/mascot/welcome.png">
     <h2>Welcome</h2>
     <div class="mascot-test-swatches">
-      <div class="mascot-test-swatch checker"><img src="../../img/mascot/welcome.png" alt="{MASCOT_NAME} waving on a checkerboard transparency test"></div>
-      <div class="mascot-test-swatch dark"><img src="../../img/mascot/welcome.png" alt="{MASCOT_NAME} waving on a dark transparency test"></div>
+      <div class="mascot-test-swatch checker"><img class="off-glb" alt="{MASCOT_NAME} waving on a checkerboard transparency test"></div>
+      <div class="mascot-test-swatch dark"><img class="off-glb" alt="{MASCOT_NAME} waving on a dark transparency test"></div>
     </div>
     <p class="mascot-test-result">Waiting for pixel test…</p>
   </article>
@@ -41,8 +41,8 @@ This page tests every production mascot PNG in two ways:
   <article class="mascot-test-card" data-name="Thinking" data-src="../../img/mascot/thinking.png">
     <h2>Thinking</h2>
     <div class="mascot-test-swatches">
-      <div class="mascot-test-swatch checker"><img src="../../img/mascot/thinking.png" alt="{MASCOT_NAME} thinking on a checkerboard transparency test"></div>
-      <div class="mascot-test-swatch dark"><img src="../../img/mascot/thinking.png" alt="{MASCOT_NAME} thinking on a dark transparency test"></div>
+      <div class="mascot-test-swatch checker"><img class="off-glb" alt="{MASCOT_NAME} thinking on a checkerboard transparency test"></div>
+      <div class="mascot-test-swatch dark"><img class="off-glb" alt="{MASCOT_NAME} thinking on a dark transparency test"></div>
     </div>
     <p class="mascot-test-result">Waiting for pixel test…</p>
   </article>
@@ -50,8 +50,8 @@ This page tests every production mascot PNG in two ways:
   <article class="mascot-test-card" data-name="Tip" data-src="../../img/mascot/tip.png">
     <h2>Tip</h2>
     <div class="mascot-test-swatches">
-      <div class="mascot-test-swatch checker"><img src="../../img/mascot/tip.png" alt="{MASCOT_NAME} pointing upward on a checkerboard transparency test"></div>
-      <div class="mascot-test-swatch dark"><img src="../../img/mascot/tip.png" alt="{MASCOT_NAME} pointing upward on a dark transparency test"></div>
+      <div class="mascot-test-swatch checker"><img class="off-glb" alt="{MASCOT_NAME} pointing upward on a checkerboard transparency test"></div>
+      <div class="mascot-test-swatch dark"><img class="off-glb" alt="{MASCOT_NAME} pointing upward on a dark transparency test"></div>
     </div>
     <p class="mascot-test-result">Waiting for pixel test…</p>
   </article>
@@ -59,8 +59,8 @@ This page tests every production mascot PNG in two ways:
   <article class="mascot-test-card" data-name="Warning" data-src="../../img/mascot/warning.png">
     <h2>Warning</h2>
     <div class="mascot-test-swatches">
-      <div class="mascot-test-swatch checker"><img src="../../img/mascot/warning.png" alt="{MASCOT_NAME} warning the reader on a checkerboard transparency test"></div>
-      <div class="mascot-test-swatch dark"><img src="../../img/mascot/warning.png" alt="{MASCOT_NAME} warning the reader on a dark transparency test"></div>
+      <div class="mascot-test-swatch checker"><img class="off-glb" alt="{MASCOT_NAME} warning the reader on a checkerboard transparency test"></div>
+      <div class="mascot-test-swatch dark"><img class="off-glb" alt="{MASCOT_NAME} warning the reader on a dark transparency test"></div>
     </div>
     <p class="mascot-test-result">Waiting for pixel test…</p>
   </article>
@@ -68,8 +68,8 @@ This page tests every production mascot PNG in two ways:
   <article class="mascot-test-card" data-name="Encouraging" data-src="../../img/mascot/encouraging.png">
     <h2>Encouraging</h2>
     <div class="mascot-test-swatches">
-      <div class="mascot-test-swatch checker"><img src="../../img/mascot/encouraging.png" alt="{MASCOT_NAME} giving a thumbs-up on a checkerboard transparency test"></div>
-      <div class="mascot-test-swatch dark"><img src="../../img/mascot/encouraging.png" alt="{MASCOT_NAME} giving a thumbs-up on a dark transparency test"></div>
+      <div class="mascot-test-swatch checker"><img class="off-glb" alt="{MASCOT_NAME} giving a thumbs-up on a checkerboard transparency test"></div>
+      <div class="mascot-test-swatch dark"><img class="off-glb" alt="{MASCOT_NAME} giving a thumbs-up on a dark transparency test"></div>
     </div>
     <p class="mascot-test-result">Waiting for pixel test…</p>
   </article>
@@ -77,16 +77,16 @@ This page tests every production mascot PNG in two ways:
   <article class="mascot-test-card" data-name="Celebration" data-src="../../img/mascot/celebration.png">
     <h2>Celebration</h2>
     <div class="mascot-test-swatches">
-      <div class="mascot-test-swatch checker"><img src="../../img/mascot/celebration.png" alt="{MASCOT_NAME} celebrating on a checkerboard transparency test"></div>
-      <div class="mascot-test-swatch dark"><img src="../../img/mascot/celebration.png" alt="{MASCOT_NAME} celebrating on a dark transparency test"></div>
+      <div class="mascot-test-swatch checker"><img class="off-glb" alt="{MASCOT_NAME} celebrating on a checkerboard transparency test"></div>
+      <div class="mascot-test-swatch dark"><img class="off-glb" alt="{MASCOT_NAME} celebrating on a dark transparency test"></div>
     </div>
     <p class="mascot-test-result">Waiting for pixel test…</p>
   </article>
 </div>
 
 <noscript>
-JavaScript is required for the pixel-level checks. The visual transparency
-swatches above still work without it.
+JavaScript is required to load the transparency swatches and run the
+pixel-level checks.
 </noscript>
 
 ## Mascot admonitions
@@ -190,6 +190,14 @@ swatches above still work without it.
   const expectedBorder = 4;
   const cards = [...document.querySelectorAll('.mascot-test-card[data-src]')];
   const summary = document.getElementById('mascot-test-summary');
+
+  // Fill the swatches from data-src, which no site generator rewrites. A raw
+  // <img src> resolves differently under Zensical and MkDocs.
+  cards.forEach((card) => {
+    card.querySelectorAll('.mascot-test-swatch img').forEach((img) => {
+      img.src = card.dataset.src;
+    });
+  });
 
   function inspect(card) {
     return new Promise((resolve) => {

@@ -1,13 +1,13 @@
 ---
 name: microsims-index-generator
-description: This skill generates a comprehensive index page for MicroSims in an intelligent textbook project. Use this skill when working with an MkDocs-based textbook that has MicroSims in a /docs/sims/ directory and needs an updated index page with screenshots, descriptions, and navigation. The skill captures missing screenshots, generates alphabetically-sorted grid cards using mkdocs-material format, and updates the mkdocs.yml navigation.
+description: This skill generates a comprehensive index page for MicroSims in an intelligent textbook project. Use this skill when working with a Zensical (or MkDocs-based) textbook that has MicroSims in a /docs/sims/ directory and needs an updated index page with screenshots, descriptions, and navigation. The skill captures missing screenshots, generates alphabetically-sorted grid cards using mkdocs-material format, and updates the mkdocs.yml navigation.
 ---
 
 # MicroSims Index Generator
 
 ## Overview
 
-This skill automates the creation and maintenance of a MicroSims index page for intelligent textbooks built with MkDocs Material theme. It scans the `/docs/sims/` directory, captures screenshots for MicroSims missing preview images, and generates a professionally formatted index page using mkdocs-material grid cards.
+This skill automates the creation and maintenance of a MicroSims index page for intelligent textbooks built with Zensical (or MkDocs Material). It scans the `/docs/sims/` directory, captures screenshots for MicroSims missing preview images, and generates a professionally formatted index page using mkdocs-material grid cards.
 
 ## Trigger Phrases
 
@@ -32,7 +32,7 @@ Use this skill when:
 
 ## Prerequisites
 
-- MkDocs project with Material theme configured
+- Zensical (or MkDocs) project with Material theme configured
 - `attr_list` and `md_in_html` markdown extensions enabled in mkdocs.yml
 - MicroSims located in `/docs/sims/<microsim-name>/` directories
 - Each MicroSim directory contains:
@@ -391,4 +391,4 @@ Before completing the index generation, verify:
 - [ ] Grid cards are sorted alphabetically
 - [ ] No literal quote characters leaked into the rendered card titles
 - [ ] mkdocs.yml navigation is updated and sorted
-- [ ] The index.md renders correctly with `mkdocs serve`
+- [ ] The index.md renders correctly with `zensical serve`

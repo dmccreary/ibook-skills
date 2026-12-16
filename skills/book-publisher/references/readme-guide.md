@@ -7,7 +7,7 @@ Generate or update a comprehensive README.md file for GitHub repositories follow
 
 ## Purpose
 
-This guide automates the creation of professional, well-structured README.md files for GitHub repositories. It generates all essential sections including badges for technologies used, project overview, site metrics, getting started instructions, project structure, and contact information. The skill is particularly optimized for MkDocs-based intelligent textbook projects but can be adapted for any repository type.
+This guide automates the creation of professional, well-structured README.md files for GitHub repositories. It generates all essential sections including badges for technologies used, project overview, site metrics, getting started instructions, project structure, and contact information. The skill is particularly optimized for Zensical (or MkDocs Material) intelligent textbook projects but can be adapted for any repository type.
 
 ## When to Use This Skill
 
@@ -48,8 +48,8 @@ Create badges for all relevant technologies and platforms. Use shields.io format
 
 **Badge Order:**
 
-1. MkDocs (if mkdocs.yml exists)
-2. MkDocs Material (if theme is Material)
+1. Zensical (the default when `mkdocs.yml` exists), or MkDocs if the project still builds with it (its deploy workflow or docs run `mkdocs`; `mkdocs.yml` alone does not tell them apart)
+2. Material for MkDocs (if the theme is Material)
 3. GitHub Pages live badge (if site is deployed)
 4. Claude Code badge
 5. Claude Skills badge (if .claude/skills or skills/ directory exists)
@@ -58,9 +58,10 @@ Create badges for all relevant technologies and platforms. Use shields.io format
 
 **Do NOT include a "GitHub repo" badge that links the README back to its own repository.** Anyone reading the README is already on GitHub (or already has the repo cloned), so a self-link adds no value. The GitHub Pages badge is fine because it points to a different surface (the published site).
 
-**Badge Templates:**
+**Badge Templates** (use the Zensical or the MkDocs badge, not both):
 
 ```markdown
+[![Zensical](https://img.shields.io/badge/Made%20with-Zensical-526CFE?logo=materialformkdocs)](https://zensical.org/)
 [![MkDocs](https://img.shields.io/badge/Made%20with-MkDocs-526CFE?logo=materialformkdocs)](https://www.mkdocs.org/)
 [![Material for MkDocs](https://img.shields.io/badge/Material%20for%20MkDocs-526CFE?logo=materialformkdocs)](https://squidfunk.github.io/mkdocs-material/)
 [![GitHub Pages](https://img.shields.io/badge/View%20on-GitHub%20Pages-blue?logo=github)](SITE_URL)
@@ -126,7 +127,7 @@ Create a compelling 1-3 paragraph overview that answers:
 ```markdown
 ## Overview
 
-This is an interactive, AI-generated intelligent textbook on [TOPIC] designed for [AUDIENCE]. Built using MkDocs with the Material theme, it incorporates learning graphs, concept dependencies, interactive MicroSims (p5.js simulations), and AI-assisted content generation.
+This is an interactive, AI-generated intelligent textbook on [TOPIC] designed for [AUDIENCE]. Built using Zensical with the Material theme, it incorporates learning graphs, concept dependencies, interactive MicroSims (p5.js simulations), and AI-assisted content generation.
 
 The textbook follows Bloom's Taxonomy (2001 revision) for learning outcomes and uses concept dependency graphs to ensure proper prerequisite sequencing. All content is generated and curated using Claude AI skills, making it a Level 2+ intelligent textbook with interactive elements.
 
@@ -229,36 +230,37 @@ cd repo-name
 
 ### Install Dependencies
 
-This project uses MkDocs with the Material theme:
+This project uses Zensical with the Material theme. Install it in its own virtual environment, separate from any that holds `mkdocs-material` (their dependency pins conflict):
 
 ```bash
-pip install mkdocs
-pip install mkdocs-material
+pip install zensical
 ```
+
+If the project is still built with MkDocs, give `pip install mkdocs-material` here instead, and use the MkDocs commands below.
 
 ### Build and Serve Locally
 
 Build the site:
 
 ```bash
-mkdocs build
+zensical build
 ```
 
 Serve locally for development (with live reload):
 
 ```bash
-mkdocs serve
+zensical serve
 ```
+
+With MkDocs, the equivalents are `mkdocs build` and `mkdocs serve`.
 
 Open your browser to `http://localhost:8000`
 
 ### Deploy to GitHub Pages
 
-```bash
-mkdocs gh-deploy
-```
+Push to the `main` branch. The `.github/workflows/docs.yml` workflow runs `zensical build --clean` and publishes the site through GitHub Pages (the repository's Pages source must be set to "GitHub Actions").
 
-This will build the site and push it to the `gh-pages` branch.
+Alternatively, for a project built with MkDocs, run `mkdocs gh-deploy`, which builds the site and pushes it to the `gh-pages` branch.
 
 ### Using the Book
 
@@ -297,7 +299,7 @@ Create an ASCII tree diagram showing the repository structure with explanatory c
 
 ```
 repo-name/
-├── docs/                          # MkDocs documentation source
+├── docs/                          # Markdown documentation source
 │   ├── chapters/                  # Chapter content
 │   │   ├── 01-intro/
 │   │   │   ├── index.md          # Chapter markdown
@@ -318,7 +320,7 @@ repo-name/
 │   └── [skill-name]/
 │       ├── SKILL.md               # Skill definition
 │       └── *.py                   # Supporting scripts
-├── mkdocs.yml                     # MkDocs configuration
+├── mkdocs.yml                     # Site configuration (Zensical or MkDocs)
 └── README.md                      # This file
 ```
 ```
@@ -375,7 +377,7 @@ Express gratitude to the open source community and key projects:
 
 This project is built on the shoulders of giants in the open source community:
 
-- **[MkDocs](https://www.mkdocs.org/)** - Static site generator optimized for project documentation
+- **[Zensical](https://zensical.org/)** - Static site generator from the Material for MkDocs team (list [MkDocs](https://www.mkdocs.org/) instead if the project is built with it)
 - **[Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)** - Beautiful, responsive theme
 - **[p5.js](https://p5js.org/)** - Creative coding library from NYU ITP
 - **[vis-network](https://visjs.org/)** - Network visualization library for learning graphs
@@ -578,7 +580,7 @@ python validate-readme.py README.md
 
 1. Checks if README.md exists (found, create backup)
 2. Reads `mkdocs.yml` to extract site info
-3. Identifies technologies: MkDocs, Material, p5.js, Python
+3. Identifies technologies: Zensical (or MkDocs), Material, p5.js, Python
 4. Scans `/docs` for metrics (chapters, MicroSims, glossary)
 5. Runs `collect-site-metrics.py` to gather statistics
 6. Generates badges for all identified technologies
@@ -604,4 +606,5 @@ A high-quality README should have:
 - [GitHub README Best Practices](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)
 - [Shields.io Badge Documentation](https://shields.io/)
 - [Creative Commons License Chooser](https://creativecommons.org/choose/)
+- [Zensical Documentation](https://zensical.org/docs/)
 - [MkDocs Documentation](https://www.mkdocs.org/)

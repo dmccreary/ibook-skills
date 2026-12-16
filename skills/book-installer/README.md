@@ -1,6 +1,6 @@
 # Book Installer Skill
 
-Installs and configures project infrastructure for MkDocs Material intelligent textbooks.
+Installs and configures project infrastructure for intelligent textbooks built with Zensical (the default) or MkDocs Material.
 
 ## Quick Start
 
@@ -132,6 +132,7 @@ Run `book-installer help` to see all 28+ features including:
 
 ## See Also
 
+- [Zensical Documentation](https://zensical.org/docs/)
 - [MkDocs Material Documentation](https://squidfunk.github.io/mkdocs-material/)
 - [KaTeX Supported Functions](https://katex.org/docs/supported.html)
 - [PyMdown Arithmatex](https://facelessuser.github.io/pymdown-extensions/extensions/arithmatex/)

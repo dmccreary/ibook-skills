@@ -182,7 +182,7 @@ Each guide contains:
 - Grid-based card layout
 - Screenshots for each MicroSim
 - Alphabetically sorted entries
-- MkDocs Material card format
+- Material card format (Zensical or MkDocs Material)
 - Updates mkdocs.yml navigation
 
 ### create-microsim-todo-json-files.py

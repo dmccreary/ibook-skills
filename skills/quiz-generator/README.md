@@ -1,10 +1,10 @@
 # Quiz Generator Skill
 
-Automatically generate interactive multiple-choice quizzes for textbook chapters with Bloom's Taxonomy alignment and mkdocs-material question admonition formatting. **Now with parallel execution support for 3-4x faster generation.**
+Automatically generate interactive multiple-choice quizzes for textbook chapters with Bloom's Taxonomy alignment and Material `question` admonition formatting. **Now with parallel execution support for 3-4x faster generation.**
 
 ## Overview
 
-This skill converts chapter content into high-quality multiple-choice quiz questions. Questions are aligned to learning graph concepts, distributed across Bloom's Taxonomy cognitive levels, and formatted using mkdocs-material question admonitions with upper-alpha (A, B, C, D) answer choices.
+This skill converts chapter content into high-quality multiple-choice quiz questions. Questions are aligned to learning graph concepts, distributed across Bloom's Taxonomy cognitive levels, and formatted using Material `question` admonitions with upper-alpha (A, B, C, D) answer choices.
 
 **Version 0.3 Features:**
 - **Parallel execution** - Generate quizzes for multiple chapters simultaneously
@@ -75,7 +75,7 @@ For updating one quiz: "Generate a quiz for Chapter 3 only"
 
 ## Question Format
 
-All questions use the mkdocs-material question admonition format:
+All questions use the Material `question` admonition format:
 
 ```markdown
 #### 1. What is the primary purpose of a learning graph?
@@ -337,7 +337,7 @@ Claude will reference this document when creating answer options.
 1. **Ensure sufficient content** - 1000+ words per chapter for quality quizzes
 2. **Review generated quizzes** - Check for accuracy and appropriate difficulty
 3. **Validate links** - Ensure all references point to correct sections
-4. **Test rendering** - Preview questions in mkdocs to verify formatting
+4. **Test rendering** - Preview questions with `zensical serve` (or `mkdocs serve`) to verify formatting
 5. **Iterate as needed** - Refine based on quality report recommendations
 
 ### For Quiz Generation
@@ -426,7 +426,7 @@ For issues, questions, or improvements:
 1. Review detailed specification in the [Claude Skills GitHub Repo](https://github.com/dmccreary/ibook-skills/tree/main/skills/quiz-generator)
 2. Check distractor writing guide for answer option help
 3. Examine quality reports for specific guidance
-4. Test question rendering in mkdocs preview
+4. Test question rendering in the Zensical (or MkDocs) preview
 
 ## Related Skills
 

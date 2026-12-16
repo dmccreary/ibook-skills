@@ -25,7 +25,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 TOLERANCE = 1        # px — sub-pixel rounding only; a 4px clip is a real clip
-# MkDocs Material content column at a 1440px laptop window with both sidebars
+# Material theme (Zensical/MkDocs) content column at a 1440px laptop window with both sidebars
 # (the narrowest common desktop layout). At 1024px the column is 746px.
 VIEWPORT_WIDTH = 684
 # iframe height = content + BORDER: Material's border-box sizing draws the

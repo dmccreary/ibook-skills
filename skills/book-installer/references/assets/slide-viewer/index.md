@@ -1,6 +1,6 @@
 # Slide Viewer
 
-A lightweight slide viewer for Markdown slide decks authored as MkDocs pages. Pass the rendered page URL of a `slides.md` file via the `?src=` query parameter and the viewer fetches the built HTML, splits the content on horizontal rules (`---`), and renders one slide at a time.
+A lightweight slide viewer for Markdown slide decks authored as Zensical (or MkDocs) pages. Pass the rendered page URL of a `slides.md` file via the `?src=` query parameter and the viewer fetches the built HTML, splits the content on horizontal rules (`---`), and renders one slide at a time.
 
 ## Open a Deck
 
@@ -11,8 +11,8 @@ A lightweight slide viewer for Markdown slide decks authored as MkDocs pages. Pa
 ## How It Works
 
 - Author slides as a normal `slides.md` file next to a chapter's `index.md`.
-- MkDocs builds that file into a standard page at a directory-style URL (e.g. `chapters/01-foundations/slides/`).
-- The viewer fetches **that built URL** (never a `.md` path — MkDocs doesn't serve raw `.md`), parses the page's article content, and splits it on `<hr>` elements.
+- The site generator builds that file into a standard page at a directory-style URL (e.g. `chapters/01-foundations/slides/`).
+- The viewer fetches **that built URL** (never a `.md` path — the site doesn't serve raw `.md`), parses the page's article content, and splits it on `<hr>` elements.
 - The first slide is styled as a title slide; the last slide is flagged so the mascot swaps to a celebration pose.
 
 ## Controls

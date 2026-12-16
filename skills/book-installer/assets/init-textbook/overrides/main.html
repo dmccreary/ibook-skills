@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{#
+  Per-page social preview meta tags (og:image / twitter:image), driven by a
+  page's own `image:` frontmatter. A no-op for pages without `image:`.
+  A template override works under both Zensical and MkDocs; a `hooks:` entry
+  would be silently ignored by Zensical.
+#}
+{% block extrahead %}
+  {{ super() }}
+  {% if page and page.meta and page.meta.image %}
+    {% if page.meta.image[:4] == "http" %}
+      {% set image_url = page.meta.image %}
+    {% else %}
+      {% set image_url = config.site_url ~ page.meta.image %}
+    {% endif %}
+    {% set social_title = (page.meta.title if page.meta.title else config.site_name) %}
+    {% set social_description = (page.meta.description if page.meta.description else config.site_description) %}
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ social_title }}">
+    <meta property="og:description" content="{{ social_description }}">
+    <meta property="og:image" content="{{ image_url }}">
+    <meta property="og:url" content="{{ page.canonical_url }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ social_title }}">
+    <meta name="twitter:description" content="{{ social_description }}">
+    <meta name="twitter:image" content="{{ image_url }}">
+  {% endif %}
+{% endblock %}

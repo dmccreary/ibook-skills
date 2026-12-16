@@ -270,7 +270,7 @@ After generating references:
 1. Report the number of chapters processed
 2. List any URLs that failed verification
 3. Confirm mkdocs.yml was updated
-4. Remind user to verify the site builds: `mkdocs serve`
+4. Remind user to verify the site builds: `zensical serve` (or `mkdocs serve`)
 
 ## Resources
 

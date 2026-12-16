@@ -152,7 +152,7 @@ docs/sims/graph-viewer/
 ├── main.html      # vis-network viewer (TITLE replaced with course name)
 ├── script.js      # Graph loading, search, filtering, highlighting
 ├── local.css      # Sidebar layout, search, legend, stats styling
-└── index.md       # MkDocs page with iframe embed + fullscreen link
+└── index.md       # Site page with iframe embed + fullscreen link
 ```
 
 ## Troubleshooting

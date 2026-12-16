@@ -1,6 +1,6 @@
-/* GLightbox Custom Styling for MkDocs Material
+/* GLightbox Custom Styling for Zensical / MkDocs Material
  * Add to mkdocs.yml: extra_css: [css/glightbox-custom.css]
- * Requires: pip install mkdocs-glightbox
+ * MkDocs requires: pip install mkdocs-glightbox (Zensical has it built in)
  */
 
 /* Override default GLightbox styling to match Material theme */

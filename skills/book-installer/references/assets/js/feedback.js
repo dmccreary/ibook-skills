@@ -1,4 +1,4 @@
-/* Simple Page Feedback for MkDocs Material
+/* Simple Page Feedback for Zensical / MkDocs Material
  * Add to mkdocs.yml:
  *   extra_javascript:
  *     - javascripts/feedback.js

@@ -20,15 +20,15 @@ You are tasked with generating a comprehensive high-quality learning graph from 
 A learning graph is the foundational data structure for intelligent textbooks that can recommend learning paths.
 A learning graph is like a roadmap of Concepts to help students achieve their learning goals.
 A learning graph is an DAG Concept graph.  Each arrow is a "Learning Dependency" relationship that suggest learning order.
-The markdown you generate must be compatible with the mkdocs version of markdown.  Make sure you put a blank line before any lists.
+The markdown you generate must be compatible with the Markdown dialect used by Zensical (and MkDocs).  Make sure you put a blank line before any lists.
 
 Follow these steps carefully:
 
 ## Markdown Generation Rules
 
-1. Always place a blank line before any markdown list.  This is required by the mkdocs markdown tools.
+1. Always place a blank line before any markdown list.  This is required by the Zensical (and MkDocs) Markdown processor.
 
-## Mkdocs Navigation Rules
+## Site Navigation Rules (mkdocs.yml)
 
 After you add a markdown file (any file with an extension `.md`) make sure to add that file
 to the navigation structure in the mkdocs.yml file.  Here is an example of the nav section
@@ -49,7 +49,7 @@ for the learning graph section:
 Tell the user that they are running the version graph generator and the version number above.
 
 The default context is that the skill is run from claude code in the home directory of an intelligent textbook that has been checked out from GitHub.
-There should be a docs directory with a standard mkdocs.yml file in the home git directory.
+There should be a docs directory with a standard mkdocs.yml file (read by both Zensical and MkDocs) in the home git directory.
 You will create a directory called /docs/learning-graph it it does not already exist.  
 The path is relative to the git home directory.  The assumption is that /docs is relative to the directory that claude was started in.
 

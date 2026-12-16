@@ -153,7 +153,7 @@ After creating all files:
 2. Validate metadata.json against the schema
 3. Check that iframe height is appropriate (typically 400-600px based on row count)
 4. Report the created files and their locations
-5. Suggest running `mkdocs serve` to preview the result
+5. Suggest running `zensical serve` to preview the result
 
 ## Customization Options
 

@@ -2,7 +2,7 @@
  * Plotly.js MicroSim Template - Responsive Styling
  * Designed for iframe embedding with minimal padding and margins
  * Target: <iframe src="main.html" height="500pt" width="100%" scrolling="no"></iframe>
- * Optimized for narrow MkDocs pages with navbar (left) and TOC (right)
+ * Optimized for narrow Zensical/MkDocs pages with navbar (left) and TOC (right)
  */
 
 /* Critical: Remove all body margins for iframe embedding */

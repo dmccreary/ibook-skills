@@ -4,8 +4,8 @@
 
 ## What This Guide Does
 
-Generates interactive Python lab blocks for MkDocs pages in the `learning-python`
-textbook (or any MkDocs project following the same pattern).  Each lab shows a
+Generates interactive Python lab blocks for Zensical (or MkDocs) pages in the `learning-python`
+textbook (or any Zensical or MkDocs project following the same pattern).  Each lab shows a
 code editor, Run and Reset buttons, and an output area.  Code runs inside a fresh,
 isolated Docker container via a local HTTP service on port 5001.
 

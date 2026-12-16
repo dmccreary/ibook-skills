@@ -5,7 +5,7 @@ __pycache__/
 *.egg-info/
 .Python
 
-# MkDocs
+# Zensical / MkDocs
 site/
 .cache/
 

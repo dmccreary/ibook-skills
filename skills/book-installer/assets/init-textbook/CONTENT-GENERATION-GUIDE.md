@@ -100,11 +100,11 @@ pedagogical requirement rather than a garnish.
 ## Markdown Formatting Rules
 
 1. **List spacing.** EVERY Markdown list — bulleted or numbered — MUST have a
-   blank line before it. MkDocs will not render the list otherwise.
-2. **Image paths.** Markdown images `![alt](path)` resolve relative to the
-   **source `.md` file's directory**; raw HTML `<img src>` resolves relative
-   to the **rendered URL**. These differ for any page not directly under
-   `docs/` — get this wrong and the page still displays but `mkdocs build
-   --strict` fails with a "target is not found among documentation files"
-   warning.
+   blank line before it. Zensical will not render the list otherwise.
+2. **Image paths.** Write every image path relative to the **source `.md`
+   file's directory**, using Markdown image syntax `![alt](path)`. Avoid raw
+   HTML `<img src>`: Zensical rewrites it like a Markdown path, but MkDocs
+   leaves it relative to the rendered URL, so one raw tag cannot be right for
+   both on a page that is not an `index.md`. A wrong path fails `zensical build
+   --strict` with a warning about a missing target.
 3. **Admonition bodies** are indented four spaces.

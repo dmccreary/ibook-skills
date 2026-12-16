@@ -1,4 +1,4 @@
-/* MathJax Configuration for MkDocs Material
+/* MathJax Configuration for Zensical / MkDocs Material
  * Add to mkdocs.yml:
  *   extra_javascript:
  *     - javascripts/mathjax-config.js

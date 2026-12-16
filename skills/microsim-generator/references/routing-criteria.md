@@ -581,9 +581,9 @@ When scoring, consider:
 **Strengths:**
 - Clean separation of concerns (HTML, CSS, JS, JSON data)
 - Expandable detail panels for rich content
-- Light theme matching MkDocs styling
+- Light theme matching Zensical styling
 - Emphasis color system for visual categorization
-- Compact layout fits MkDocs iframe
+- Compact layout fits Zensical iframe
 - Mobile responsive with full-width detail panel
 
 **Limitations:**

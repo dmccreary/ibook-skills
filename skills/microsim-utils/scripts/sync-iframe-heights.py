@@ -18,7 +18,7 @@ priority order (see references/canvas-height-strategy.md for the full rationale)
 
 Every iframe that shows the sim is then set to  CANVAS_HEIGHT + BORDER, where
 BORDER is 2 x the iframe border width read from docs/css/*.css (the template's
-`border: solid 2px blue` gives +4, because MkDocs Material's border-box sizing
+`border: solid 2px blue` gives +4, because the Material theme's border-box sizing
 draws the border inside the height). Override with --border.
 The iframe is set in:
   * the sim's own      docs/sims/<id>/index.md      (src="main.html" / "./main.html")
@@ -61,7 +61,7 @@ ARROW = "→"
 # border allowance). Keep this name stable — downstream agents/tools read it.
 METADATA_HEIGHT_KEY = "canvasHeight"
 
-# iframe height = CANVAS_HEIGHT + BORDER_ALLOWANCE. MkDocs Material uses
+# iframe height = CANVAS_HEIGHT + BORDER_ALLOWANCE. The Material theme (Zensical or MkDocs) uses
 # box-sizing: border-box, so the iframe border is drawn INSIDE the height
 # attribute: a `border: solid 2px blue` rule eats 2px top + 2px bottom = 4px.
 # main() replaces this default with 2 x the width found in the site CSS.

@@ -211,7 +211,7 @@ faq-generator/
 ## What is this course about?
 
 This course teaches you how to build intelligent textbooks using
-open source tools like MkDocs and AI-powered content generation.
+open source tools like Zensical (or MkDocs) and AI-powered content generation.
 You'll learn to create interactive educational resources that adapt
 to student needs through learning graphs, MicroSims, and automated
 quality assessment.

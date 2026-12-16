@@ -316,7 +316,7 @@ def yaml_quote(value):
 
     Frontmatter values are always quoted because an unquoted value that
     contains ": " is invalid YAML, and the page then silently loses its title
-    and nav status dot without failing `mkdocs build --strict`. A JSON string
+    and nav status dot without failing `zensical build --strict`. A JSON string
     is a valid YAML double-quoted scalar, so json.dumps does the escaping.
     """
     return json.dumps(str(value), ensure_ascii=False)

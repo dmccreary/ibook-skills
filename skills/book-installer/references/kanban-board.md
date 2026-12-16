@@ -139,7 +139,7 @@ gh project item-create "$PROJECT_NUMBER" --owner "$REPO_OWNER" \
 
 gh project item-create "$PROJECT_NUMBER" --owner "$REPO_OWNER" \
   --title "Deploy to GitHub Pages" \
-  --body "Run mkdocs gh-deploy. Verify site renders correctly, all links work, and MicroSims load properly."
+  --body "Push to main so the Zensical GitHub Actions workflow deploys (MkDocs books: mkdocs gh-deploy). Verify site renders correctly, all links work, and MicroSims load properly."
 ```
 
 ## Step 6: Inform the User

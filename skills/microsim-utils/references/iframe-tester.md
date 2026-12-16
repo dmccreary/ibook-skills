@@ -13,7 +13,7 @@ build-time height sync in `scripts/sync-iframe-heights.py`.
 - As a mandatory gate after `sync-iframe-heights.py` in the MicroSim
   generation pipeline
 
-MicroSims embed in MkDocs via `<iframe>` tags with fixed heights and
+MicroSims embed in Zensical (or MkDocs) pages via `<iframe>` tags with fixed heights and
 `scrolling="no"`. If the iframe is too short, bottom controls get clipped and
 students can't interact with them. This utility automates checking that every
 MicroSim's controls fit at the declared height.
@@ -86,7 +86,7 @@ greenhouse-effect           |           500 |            498 | PASS   |         
 
 ## How the Test Matches the Real Page
 
-- **Width:** the viewport is **684px**, the MkDocs Material content column in a
+- **Width:** the viewport is **684px**, the Material theme content column in a
   1440px window with both sidebars. Pass `--width 746` to check a 1024px
   window too. Width-dependent sims (text wrap, wrapping button rows, Chart.js
   aspect ratio, p5 sims that size themselves) change height with width.

@@ -401,17 +401,17 @@ TODO: Generate Chapter Content
 ```
 
 **Important formatting notes:**
-- Always include a blank line before markdown lists (MkDocs requirement)
+- Always include a blank line before markdown lists (Zensical and MkDocs requirement)
 - Use relative paths for internal links
 - Concept names should match exactly as they appear in learning-graph.json
 - "Concepts Covered" is a markdown table with `Concept` and `Concept Impact Score`
   columns (not a numbered list) -- one row per concept, in the same
   pedagogical order used elsewhere in this chapter, using the `cis` map
   read in Step 1.4a. Always include the blank line before the table
-  (MkDocs requirement).
+  (Zensical and MkDocs requirement).
 - Maintain consistent heading hierarchy (# → ## → ###)
 
-#### 4.5 Update MkDocs Navigation
+#### 4.5 Update Site Navigation (mkdocs.yml)
 
 After creating all chapter files, add the chapters to the `Chapters:` section of
 `mkdocs.yml`. Follow the canonical nav-editing rules (read-before-write,
@@ -449,7 +449,7 @@ designing one first.
 
 Next steps:
 1. Create a learning mascot (strongly recommended, see above) — run `book-installer`, then the learning mascot guide
-2. Review the chapter structure: `mkdocs serve`
+2. Review the chapter structure: `zensical serve` (or `mkdocs serve`)
 3. Navigate to the Chapters section to see all chapter outlines
 4. Use the chapter content generation skill (when ready) to populate each chapter
 5. Each chapter index.md has "TODO: Generate Chapter Content" as a placeholder
@@ -586,7 +586,7 @@ Before finalizing the chapter structure, verify:
 - [ ] Chapter titles are Title Case and ≤200 characters
 - [ ] URL path names contain only lowercase letters and dashes
 - [ ] All files follow the specified directory structure
-- [ ] MkDocs navigation is correctly updated
+- [ ] Site navigation in `mkdocs.yml` is correctly updated
 - [ ] All markdown files have proper formatting (blank lines before lists, etc.)
 - [ ] Each chapter index.md includes all required sections
 - [ ] "Concepts Covered" is a table with `Concept` and `Concept Impact Score` columns (not a numbered list)

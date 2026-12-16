@@ -7,7 +7,7 @@ description: This skill generates interactive timeline visualizations using the 
 
 ## Overview
 
-This skill generates professional, interactive timeline visualizations using vis-timeline.js. Timelines are ideal for displaying chronological events with rich context including descriptions, notes, and category groupings. The skill creates a complete MicroSim package suitable for embedding in educational content or documentation sites built with MkDocs.
+This skill generates professional, interactive timeline visualizations using vis-timeline.js. Timelines are ideal for displaying chronological events with rich context including descriptions, notes, and category groupings. The skill creates a complete MicroSim package suitable for embedding in educational content or documentation sites built with Zensical (or MkDocs).
 
 ## When to Use This Skill
 
@@ -50,7 +50,7 @@ Before generating the timeline, collect information about:
 
 4. **Integration context**:
    - Standalone page
-   - Embedded in MkDocs documentation
+   - Embedded in Zensical documentation
    - Part of educational content
 
 **IMPORTANT**: If the user has not provided a specific event list, prompt them:
@@ -72,7 +72,7 @@ docs/sims/<timeline-name>/
 ├── main.html         # Main visualization file
 ├── style.css         # External stylesheet
 ├── timeline.json     # Event data in TimelineJS format
-└── index.md          # Documentation (if part of MkDocs)
+└── index.md          # Documentation (if part of a Zensical site)
 ```
 
 **Naming convention**: Use kebab-case (lowercase with hyphens) for directory names that are descriptive and URL-friendly (e.g., `project-history-timeline`, `course-schedule`, `family-heritage-timeline`).
@@ -273,7 +273,7 @@ const options = {
 
 ### Step 6: Create index.md Documentation
 
-If the timeline is part of a MkDocs site, create comprehensive documentation:
+If the timeline is part of a Zensical (or MkDocs) site, create comprehensive documentation:
 
 ```markdown
 # [Timeline Title]
@@ -351,9 +351,9 @@ This timeline pattern can be adapted for:
 4. Link to external resources (vis-timeline docs)
 5. Suggest related use cases
 
-### Step 7: Integrate into Navigation (MkDocs)
+### Step 7: Integrate into Navigation (Zensical)
 
-If using MkDocs, add the timeline to the navigation in `mkdocs.yml`:
+If using Zensical (or MkDocs), add the timeline to the navigation in `mkdocs.yml`:
 
 ```yaml
 nav:
@@ -380,7 +380,7 @@ Before considering the timeline complete:
 
 2. **Visual testing**:
    - Open `main.html` directly in browser
-   - Test with `mkdocs serve` if applicable
+   - Test with `zensical serve` if applicable
    - Check timeline spans entire date range
    - Verify all events are visible and properly spaced
    - Test on different screen sizes
@@ -466,7 +466,7 @@ og:image: /sims/[timeline-name]/[timeline-name].png
 4. **Attribution**: Credit data sources when appropriate
 5. **Educational context**: Explain why the timeline matters
 
-### MkDocs Integration
+### Zensical Integration
 
 1. **Direct linking**: Provide links to both main.html and timeline.json
 2. **Iframe embedding**: Can use iframe for inline display if desired

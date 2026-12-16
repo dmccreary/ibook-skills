@@ -41,7 +41,7 @@ guide optimizes for that human-in-the-loop review step, not for full automation.
 
 Before starting, ensure you have:
 
-1. **Project Structure**: An MkDocs project with:
+1. **Project Structure**: A Zensical (or MkDocs) project with:
    - `mkdocs.yml` containing a `site_name:` field for the book title
    - `docs/course-description.md` with book content description
    - `docs/img/` directory (will be created if missing)

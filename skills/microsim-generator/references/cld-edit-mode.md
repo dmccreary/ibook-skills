@@ -200,7 +200,7 @@ network.on('dragEnd', params => {
    (and a `color.highlight`) that matches its own colors.
 3. **Thin edges are hard to click.** Tell the author to click the edge's
    `+` / `−` label, which selects the edge just as well.
-4. **`fetch` fails from `file://`.** The JSON must be served by `mkdocs serve`
+4. **`fetch` fails from `file://`.** The JSON must be served by `zensical serve`
    or another web server. Show a clear error in the details panel when the fetch
    fails, instead of an empty canvas.
 5. **Perfectly horizontal edges can lose their label** on first draw. Nudge one

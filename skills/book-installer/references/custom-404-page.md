@@ -1,6 +1,6 @@
 ---
 name: custom-404-page
-description: Adds a custom 404 error page with the project's learning mascot to an MkDocs Material intelligent textbook. Uses the theme override system with a static HTML template.
+description: Adds a custom 404 error page with the project's learning mascot to a Zensical (or MkDocs Material) intelligent textbook. Uses the theme override system with a static HTML template.
 ---
 
 # Custom 404 Page with Mascot
@@ -14,13 +14,13 @@ This guide adds a friendly, branded 404 error page that displays the project's l
 
 ## Prerequisites
 
-- Existing MkDocs Material project
+- Existing Zensical (or MkDocs Material) project
 - A learning mascot configured with images in `docs/img/mascot/` (use `learning-mascot.md` first if needed)
 - The mascot must have a `warning.png` pose (or another appropriate pose image)
 
 ## Important: Why Not 404.md?
 
-MkDocs does **not** support `.md` files as 404 pages. The 404 page is a static fallback served by the web server, not part of the content build pipeline. You **must** use a `.html` file in the theme overrides directory.
+Neither Zensical nor MkDocs uses a `.md` file as the 404 page. The 404 page is a static fallback served by the web server, not part of the content build pipeline. You **must** use a `.html` file in the theme overrides directory.
 
 ## Workflow
 
@@ -138,7 +138,7 @@ theme:
 
 ### Step 6: Verify
 
-1. Rebuild or let mkdocs serve pick up the changes
+1. Rebuild, or let the user's `zensical serve` (or `mkdocs serve`) pick up the changes
 2. Navigate to a nonexistent URL, e.g., `http://127.0.0.1:8000/{REPO_NAME}/this-page-does-not-exist/`
 3. Verify:
    - [ ] Mascot image appears centered on the page
@@ -203,7 +203,7 @@ The image path must be **absolute** starting from the site root (e.g., `/bioinfo
 - Verify `custom_dir: overrides` is in the `theme:` section of mkdocs.yml
 - Verify `static_templates: [404.html]` is listed
 - Verify the file is at `overrides/404.html` (not `docs/404.html` or `overrides/404.md`)
-- Restart mkdocs serve after changing mkdocs.yml
+- Ask the user to restart `zensical serve` (or `mkdocs serve`) after changing mkdocs.yml
 
 ### Site Navigation Missing on 404 Page
 

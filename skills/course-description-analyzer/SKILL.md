@@ -184,7 +184,8 @@ nav:
 Every entry in `nav` is a YAML list item, so each one must begin with `- `,
 including the entries nested under a section such as `Learning Graph`. Keep
 the indentation the file already uses. A nested entry written without the
-dash makes `mkdocs build --strict` fail with "Expected nav to be a list".
+dash breaks the build: `zensical build` stops with "Unknown nav item value
+type", and `mkdocs build --strict` with "Expected nav to be a list".
 
 ## Next Step
 

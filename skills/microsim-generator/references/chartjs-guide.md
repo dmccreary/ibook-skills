@@ -7,7 +7,7 @@ description: This skill generates interactive Chart.js visualizations for use in
 
 ## Overview
 
-This skill generates professional, interactive charts using Chart.js, supporting all major chart types. Chart.js is a powerful, flexible JavaScript library for creating responsive data visualizations. The skill creates a complete MicroSim package suitable for embedding in educational content or documentation sites built with MkDocs.  The default placement in a intelligent book uses an iframe with minimal padding and margins.
+This skill generates professional, interactive charts using Chart.js, supporting all major chart types. Chart.js is a powerful, flexible JavaScript library for creating responsive data visualizations. The skill creates a complete MicroSim package suitable for embedding in educational content or documentation sites built with Zensical (or MkDocs).  The default placement in a intelligent book uses an iframe with minimal padding and margins.
 Do not add any analysis or supporting documentation above or below the chart region.
 
 ## Supported Chart Types
@@ -83,7 +83,7 @@ Before generating the chart, gather information about:
 4. **Integration**: Where will the chart be used?
    - Standalone page
    - Embedded in documentation
-   - MkDocs site integration
+   - Zensical site integration
 
 ### Step 3: Create Directory Structure
 
@@ -93,7 +93,7 @@ Create a new directory for the MicroSim following this pattern:
 docs/sims/<chart-name>/
 ├── main.html         # Main visualization file
 ├── style.css         # Styling
-└── index.md          # Documentation (if part of MkDocs)
+└── index.md          # Documentation (if part of a Zensical site)
 ```
 
 **Naming convention**: Use kebab-case (lowercase with hyphens) for directory names that are descriptive and URL-friendly (e.g., `sales-trend-chart`, `market-share-pie`, `student-performance-radar`).
@@ -291,7 +291,7 @@ Generate CSS with professional styling:
 
 ### Step 6: Create index.md Documentation
 
-If the chart is part of a MkDocs site, create comprehensive documentation:
+If the chart is part of a Zensical (or MkDocs) site, create comprehensive documentation:
 
 1. **YML Metadata**: Add title, and description
 1. **Title and overview**: Brief description of the visualization
@@ -406,7 +406,7 @@ This chart type is useful for:
 - [Chart Type Guide](https://www.chartjs.org/docs/latest/charts/[type].html)
 ```
 
-### Step 7: Integrate into Navigation (MkDocs)
+### Step 7: Integrate into Navigation (Zensical)
 
 Always add the chart to the navigation in `mkdocs.yml`:
 
@@ -425,7 +425,7 @@ Before considering the chart complete:
 
 1. **Visual testing**:
    - Open `main.html` in a browser directly
-   - Test with `mkdocs serve` if applicable
+   - Test with `zensical serve` if applicable
    - Check all breakpoints (desktop, tablet, mobile)
    - Verify data displays correctly
    - Confirm labels and legends are readable
@@ -470,7 +470,7 @@ Before considering the chart complete:
 3. **Parameter ranges**: Suggest appropriate value ranges
 4. **Common issues**: Address typical problems and solutions
 
-### MkDocs Integration
+### Zensical Integration
 
 1. **Iframe sizing**: Use appropriate height for chart type (typically 500-900px)
 2. **Path references**: Use relative paths (`../sims/...`)

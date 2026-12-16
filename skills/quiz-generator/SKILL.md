@@ -18,7 +18,7 @@ metadata:
 
 ## Purpose
 
-This skill automates quiz creation for intelligent textbooks by analyzing chapter content to generate contextually relevant multiple-choice questions. Each quiz is aligned to specific concepts from the learning graph, distributed across Bloom's Taxonomy cognitive levels, and formatted using mkdocs-material question admonition format with upper-alpha (A, B, C, D) answer choices. The skill ensures quality distractors, balanced answer distribution, and comprehensive explanations for educational value.
+This skill automates quiz creation for intelligent textbooks by analyzing chapter content to generate contextually relevant multiple-choice questions. Each quiz is aligned to specific concepts from the learning graph, distributed across Bloom's Taxonomy cognitive levels, and formatted using Material `question` admonition format with upper-alpha (A, B, C, D) answer choices. The skill ensures quality distractors, balanced answer distribution, and comprehensive explanations for educational value.
 
 ## When to Use This Skill
 
@@ -284,7 +284,7 @@ For each concept selected for testing, generate question at appropriate Bloom's 
 
 **IMPORTANT FORMATTING REQUIREMENT:**
 
-All questions MUST use the mkdocs-material question admonition format with upper-alpha list styling:
+All questions MUST use the Material `question` admonition format with upper-alpha list styling:
 
 ```markdown
 #### 1. What is the primary purpose of a learning graph?

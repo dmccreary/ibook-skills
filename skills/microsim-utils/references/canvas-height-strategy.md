@@ -19,7 +19,7 @@ pixels. From it, one rule sets every iframe:
 iframe height = CANVAS_HEIGHT + BORDER     # BORDER = 2 x the iframe border width
 ```
 
-**The border counts twice.** MkDocs Material sets `box-sizing: border-box`, so
+**The border counts twice.** The Material theme (Zensical or MkDocs) sets `box-sizing: border-box`, so
 the iframe border is drawn *inside* the `height` attribute — top and bottom.
 The book template's `docs/css/extra.css` rule `iframe { border: solid 2px blue; }`
 therefore eats **4px**, not 2. An iframe with `height="664"` shows only 660px of
@@ -34,7 +34,7 @@ different height in two places.
 
 ## Measure CANVAS_HEIGHT at the real content width
 
-The content column of a MkDocs Material page is **684px** in a 1440px window
+The content column of a Material-themed page is **684px** in a 1440px window
 with both sidebars showing, and **746px** in a 1024px window (the right-hand
 table of contents disappears, so the column gets wider). Any sim whose layout
 depends on width must be measured at these widths. That includes text

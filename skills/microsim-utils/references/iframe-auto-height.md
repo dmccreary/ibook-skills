@@ -77,7 +77,7 @@ reliable way to identify which iframe sent the message — `src` strings
 and `name` attributes are too easy to spoof or duplicate.
 
 **Why both `style.height` and `setAttribute("height", ...)`?** Some
-MkDocs themes and plugins read the HTML attribute, others read the
+Zensical/MkDocs themes and plugins read the HTML attribute, others read the
 inline style. Setting both keeps the layout stable across reflows.
 
 ## Part 2 — Child-Side Reporter

@@ -1,6 +1,14 @@
-# MkDocs Feature Enhancements
+# Zensical Feature Enhancements
 
-This guide lists all the features that can be added to an MkDocs Material intelligent textbook. Each feature includes the required mkdocs.yml configuration and any additional setup steps.
+This guide lists all the features that can be added to a Zensical (or MkDocs Material) intelligent textbook. Each feature includes the required `mkdocs.yml` configuration and any additional setup steps.
+
+## Zensical and MkDocs
+
+Zensical is the default site generator. It reads the same `mkdocs.yml`; `theme.variant: classic` gives the Material look. MkDocs with Material remains an alternative for older books.
+
+- **Commands:** `zensical serve`, `zensical build`, `zensical build --strict` (`serve` does not accept `--strict`). Install with `pip install zensical` in its own environment, never the one holding `mkdocs-material`.
+- **Plugins Zensical supports natively:** search, glightbox, minify, tags, redirects, mkdocstrings, markdown-exec, meta, autorefs, awesome-nav, literate-nav, section-index, table-reader. The `social` and `blog` plugins are not supported yet. Any other third-party plugin needs MkDocs.
+- **`hooks:` is silently ignored by Zensical.** Use a `theme.custom_dir` template override for page output.
 
 ## Quick Reference: Available Features
 
@@ -144,6 +152,8 @@ image: img/cover-social.png
 
 **Create theme override (overrides/main.html):**
 
+Books scaffolded by feature 0 already ship `overrides/main.html` with these tags; do not replace it. See [social-media-preview.md](social-media-preview.md). For a book without one:
+
 ```html
 {% extends "base.html" %}
 {% block extrahead %}
@@ -242,7 +252,7 @@ warm educational feel, social media preview optimized
 
 ### Math Equations
 
-MkDocs Material supports two math rendering libraries: **KaTeX** and **MathJax**. Choose one based on your needs.
+Zensical and MkDocs Material both support two math rendering libraries: **KaTeX** and **MathJax**. Choose one based on your needs.
 
 #### Comparison: KaTeX vs MathJax
 
@@ -398,7 +408,7 @@ Never use single-`$...$` for math in these books.
 
 **Verify the install (currency-safe check):**
 
-1. `mkdocs build --strict` exits clean.
+1. `zensical build --strict` exits clean.
 2. In the built HTML, no `\$` or `$$` should survive outside math spans. Run
    this from the project root after the build:
 
@@ -689,7 +699,7 @@ document$.subscribe(function() {
 
 ### Interactive Quizzes
 
-Add self-assessment quizzes using the mkdocs-quiz plugin or custom JavaScript.
+Add self-assessment quizzes using custom JavaScript, or the third-party mkdocs-quiz plugin (which needs MkDocs).
 
 **Option 1: Using custom JavaScript (no plugin required)**
 
@@ -800,6 +810,8 @@ document$.subscribe(function() {
 
 Automatically generate Open Graph and Twitter Card images for social sharing.
 
+**MkDocs only.** Zensical does not support the `social` plugin yet. For a Zensical book, supply a cover image and use the [theme override](#per-page-social-image-override) instead.
+
 **Add to mkdocs.yml:**
 
 ```yaml
@@ -818,58 +830,9 @@ plugins:
 
 ### Per-Page Social Image Override
 
-Override the auto-generated social card with a custom image for specific pages.
+Set a custom social preview image for specific pages with a theme override, which works under Zensical and MkDocs. No plugin or hook is needed.
 
-**Install the social_override plugin:**
-
-**Create `plugins/social_override.py`:**
-
-```python
-from mkdocs.plugins import BasePlugin
-from mkdocs.config import config_options
-
-class SocialOverridePlugin(BasePlugin):
-    config_scheme = (
-        ('enabled', config_options.Type(bool, default=True)),
-    )
-
-    def on_page_context(self, context, page, config, nav):
-        if page.meta.get('image'):
-            image_path = page.meta['image']
-            if not image_path.startswith(('http://', 'https://')):
-                image_path = config['site_url'].rstrip('/') + '/' + image_path.lstrip('/')
-            context['page'].meta['image'] = image_path
-        return context
-```
-
-**Create `setup.py`:**
-
-```python
-from setuptools import setup
-
-setup(
-    name='mkdocs-social-override',
-    version='1.0.0',
-    packages=['plugins'],
-    entry_points={
-        'mkdocs.plugins': [
-            'social_override = plugins.social_override:SocialOverridePlugin',
-        ]
-    }
-)
-```
-
-**Install:** `pip install -e .`
-
-**Add to mkdocs.yml:**
-
-```yaml
-plugins:
-  - social_override
-  - social
-```
-
-**Usage in page frontmatter:**
+Follow [social-media-preview.md](social-media-preview.md) to install `overrides/main.html` (feature 0 scaffolds already have it), then declare the image in page frontmatter:
 
 ```yaml
 ---
@@ -877,6 +840,8 @@ title: My Special Page
 image: img/custom-social-card.png
 ---
 ```
+
+Older books may use a `plugins/social_override.py` hook or plugin. Zensical does not load it, so replace it with the override.
 
 ---
 
@@ -1038,7 +1003,9 @@ extra_javascript:
 
 Enable lightbox zoom for images when clicked.
 
-**Install:** `pip install mkdocs-glightbox`
+**Install:** Nothing for Zensical, which has glightbox built in. MkDocs needs `pip install mkdocs-glightbox`.
+
+Zensical ignores the `touchNavigation`, `loop`, `effect`, `slide_effect`, `zoomable` and `draggable` options, and its lightbox script loads from unpkg.com.
 
 **Add to mkdocs.yml:**
 
@@ -1060,18 +1027,18 @@ plugins:
 ```
 
 All images will now be zoomable on click. The `skip_classes` list tells the
-plugin's Python build step to never wrap those images in a lightbox anchor —
+build step to never wrap those images in a lightbox anchor —
 they will not appear in the prev/next gallery sequence.
 
 **If the project uses a learning mascot**, `mascot-admonition-img` must be in
 `skip_classes`. Without it, every mascot pose is indexed in the lightbox
 gallery and appears when the user clicks the prev/next arrows on any chapter
 image. CSS `pointer-events: none` on the `<img>` tag does **not** fix this —
-the gallery index is built at MkDocs build time by the plugin's
-`on_page_content` hook, not at click time. Only `skip_classes` (or the
+the gallery index is built at build time (by the MkDocs plugin's
+`on_page_content` hook, or Zensical's glightbox extension), not at click time. Only `skip_classes` (or the
 per-image `off-glb` class) removes an image from the index.
 
-**How the plugin decides what to skip** (from the plugin source):
+**How the MkDocs plugin decides what to skip** (from the plugin source; Zensical skips the same classes):
 
 ```python
 skip_classes = ["emojione", "twemoji", "gemoji", "off-glb"] + self.config["skip_classes"]
@@ -1182,6 +1149,8 @@ tags:
 
 Add a blog section to your documentation.
 
+**MkDocs only.** Zensical does not support the `blog` plugin yet.
+
 **Add to mkdocs.yml:**
 
 ```yaml
@@ -1264,10 +1233,10 @@ extra:
 ## How to Use This Guide
 
 1. **Identify the feature** you want to add from the table above
-2. **Read the prerequisites** - some features require pip packages
+2. **Read the prerequisites** - some features require pip packages or are MkDocs only
 3. **Copy the mkdocs.yml configuration** to your project
 4. **Create any required files** (JavaScript, CSS, templates)
-5. **Test locally** with `mkdocs serve`
+5. **Test locally** with `zensical serve` (the user runs the server)
 6. **Deploy** when satisfied
 
 ## Minimal to Full-Featured Workflow
@@ -1298,7 +1267,7 @@ theme:
 
 1. Check that all required extensions are listed in `markdown_extensions`
 2. Verify JavaScript/CSS files are in correct locations
-3. Clear browser cache and MkDocs cache (`mkdocs build --clean`)
+3. Clear browser cache and MkDocs cache (`zensical build --clean`)
 4. Check browser console for JavaScript errors
 
 ### Plugin conflicts?
@@ -1307,8 +1276,7 @@ Order plugins carefully in mkdocs.yml - some plugins must come before others:
 ```yaml
 plugins:
   - search  # Usually first
-  - social_override  # Before social
-  - social
+  - social  # MkDocs only
   - tags
   - glightbox
 ```

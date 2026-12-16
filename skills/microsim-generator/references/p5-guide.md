@@ -45,7 +45,7 @@ into the p5.js editor site at https://editor.p5js.org/.  After the JavaScript fi
 
 Educational MicroSims transform abstract concepts into visual interactive, manipulable experiences that enable students to learn through exploration and experimentation. Each MicroSim addresses specific learning objectives while maintaining the pedagogical rigor and technical quality necessary for educational deployment.
 
-MicroSims are designed to be referenced by an iframe on an existing website or quickly added to a website or intelligent textbook created with mkdocs.  Because MicroSims have strict rules for controls, they can generate xAPI (eXperience API IEEE 9274.1.1-2023) calls so that interaction events in JSON format can be added to a LRS learning Record Store IEEE 1484.20-2024.
+MicroSims are designed to be referenced by an iframe on an existing website or quickly added to a website or intelligent textbook created with Zensical (or MkDocs).  Because MicroSims have strict rules for controls, they can generate xAPI (eXperience API IEEE 9274.1.1-2023) calls so that interaction events in JSON format can be added to a LRS learning Record Store IEEE 1484.20-2024.
 
 ## Development Process
 
@@ -124,7 +124,7 @@ Each MicroSim is contained in a folder within the /docs/sims directory.  The fol
 /docs/sims/$MICROSIM_NAME/metadata.json # JSON file with Dublin core metadata and description of controls
 ```
 
-The following steps are an example of generating a new MicroSim within a checked out intelligent textbook built with mkdocs.
+The following steps are an example of generating a new MicroSim within a checked out intelligent textbook built with Zensical (or MkDocs).
 This skill contains templates for the `index.md`, `main.html`, `metadata.json` and a `bouncing-ball.js`.
 
 1. A new folder will be created inside the `/docs/sims` area.  The folder name contains only lower case letters and dashes.  This will be the MICROSIM_NAME which is the kebab case string.
@@ -1231,10 +1231,11 @@ After initial generation, iteratively improve through prompts like:
 - "Include a graph showing energy over time"
 - "Add a grid to help students measure distances"
 
-## Inclusion in the mkdocs Navigation System
+## Inclusion in the Zensical Navigation System
 
 After the files have been created the next step
-is to include the MicroSim in the mkdocs navigation system.
+is to include the MicroSim in the site navigation.
+Zensical (or alternatively MkDocs) reads it from `mkdocs.yml`.
 This is done by adding a single line to the `mkdocs.yml` file
 located in the home directory of the GitHub repository.
 The mkdocs.yml file contains a `nav` element.  Within
@@ -1282,19 +1283,22 @@ unzip bouncing-ball.zip
 ```
 
 ## Testing Deployment 
-If you are going to test the MicroSim within mkdocs site you can also do the following:
+If you are going to test the MicroSim within a Zensical site you can also do the following:
 ```sh
 # move the zip file out of the way so it does not get copied to the web site
 mv bouncing-ball.zip /tmp
 # edit the mkdocs.yml file
 open ../../mkdocs.yml
-# test your code locally
-mkdocs serve
+# test your code locally (run this in your own terminal)
+zensical serve
 # go to the right link: http://localhost:8000/[GITHUB_DIR_NAME]/sims/[sim-name]/
 # check in your code with git
-# deploy your new microsim to production!
-mkdocs gh-deploy
+# deploy your new microsim to production: push to main, and
+# .github/workflows/docs.yml builds with Zensical and publishes to GitHub Pages
+git push origin main
 ```
+
+For an older book that still uses MkDocs, preview with `mkdocs serve` and deploy with `mkdocs gh-deploy`.
 
 Then make sure that the site navigation (mkdocs.yml) file includes the link to this new MicroSim.
 

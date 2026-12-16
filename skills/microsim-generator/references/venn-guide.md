@@ -7,7 +7,7 @@ description: This skill generates interactive Venn diagram visualizations using 
 
 ## Overview
 
-Generate interactive Venn diagram visualizations using venn.js and D3.js for intelligent textbooks. Creates complete MicroSim packages with standalone HTML files, MkDocs integration, and Dublin Core metadata. Each diagram features customizable colors, interactive tooltips, and follows the educational MicroSim pattern for seamless integration into educational content.
+Generate interactive Venn diagram visualizations using venn.js and D3.js for intelligent textbooks. Creates complete MicroSim packages with standalone HTML files, Zensical integration, and Dublin Core metadata. Each diagram features customizable colors, interactive tooltips, and follows the educational MicroSim pattern for seamless integration into educational content.
 
 ## When to Use This Skill
 
@@ -345,7 +345,7 @@ Open main.html directly in a browser to verify:
 - Labels are readable
 - No JavaScript errors in console
 
-### Step 6: Update MkDocs Navigation (Optional)
+### Step 6: Update Zensical Navigation (Optional)
 
 If working within a textbook project with mkdocs.yml, suggest adding the diagram to navigation:
 
@@ -375,7 +375,7 @@ Location: /docs/sims/[diagram-name]/
 
 Files generated:
 ✓ main.html - Standalone interactive diagram with venn.js
-✓ index.md - MkDocs integration page with iframe embed
+✓ index.md - Zensical integration page with iframe embed
 ✓ style.css - Responsive styling with tooltips
 ✓ script.js - Venn diagram data and interactive features
 ✓ metadata.json - Dublin Core metadata for searchability
@@ -391,7 +391,7 @@ The diagram illustrates: [brief description of what it shows]
 
 To view:
 1. Standalone: Open /docs/sims/[diagram-name]/main.html in a browser
-2. In textbook: Run `mkdocs serve` and navigate to the diagram page
+2. In textbook: Run `zensical serve` and navigate to the diagram page
 
 Next steps:
 - Test the diagram by opening main.html
@@ -607,7 +607,7 @@ var sets = [
 - **`assets/templates/venn/main-template.html`**: Standalone HTML diagram template with CDN links
 - **`assets/templates/venn/style.css`**: Responsive stylesheet with tooltip and print styles
 - **`assets/templates/venn/script.js`**: Interactive venn.js initialization with tooltips
-- **`assets/templates/venn/index-template.md`**: MkDocs integration template
+- **`assets/templates/venn/index-template.md`**: Zensical integration template
 - **`assets/templates/venn/metadata-template.json`**: Dublin Core metadata template
 
 ### External Resources

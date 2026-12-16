@@ -30,7 +30,7 @@ One-paragraph framing of what changed from the previous loop.
 <div class="cld-inline" data-src="../../sims/cld-viewer/examples/autonomous-research-cld.json"
      data-cld="autonomous-research-cld" style="height:520px"></div>
 
-[Open R2: Autonomous Research Fullscreen](../../sims/cld-viewer/main.html?file=autonomous-research-cld&menu=true){ .md-button }
+[Open R2: Autonomous Research Fullscreen](../sims/cld-viewer/main.html?file=autonomous-research-cld&menu=true){ .md-button }
 
 Two or three paragraphs explaining what the loop does and why it matters.
 End with a bridge sentence that motivates the next section.
@@ -50,7 +50,7 @@ hide:
 ---
 ```
 
-- `image` — relative to `docs/`. Used by the `social_override` plugin to set the og:image meta. The PNG should be a representative screenshot or a custom social card.
+- `image` — relative to `docs/`. Used by the theme override `overrides/main.html` (shipped by the textbook scaffold; works on Zensical and MkDocs) to set the og:image meta. Older MkDocs books may do this with a `social_override` hook, which Zensical silently ignores. The PNG should be a representative screenshot or a custom social card.
 - `hide: toc` — the article is too long to navigate by table of contents; force the reader to scroll, which keeps the build-up intact.
 
 ## Inline diagram block
@@ -69,15 +69,17 @@ Heights to use:
 - 560px for 5-node loops
 - 720px for the full-system CLD
 
-The `data-src` path is relative to the article's URL, which is `/articles/<slug>/` after MkDocs builds with directory URLs. So `../../sims/cld-viewer/examples/...` resolves to `/sims/cld-viewer/examples/...` correctly.
+The `data-src` path is relative to the article's URL, which is `/articles/<slug>/` after the site builds with directory URLs (neither Zensical nor MkDocs rewrites `data-*` attributes). So `../../sims/cld-viewer/examples/...` resolves to `/sims/cld-viewer/examples/...` correctly.
 
 ## Fullscreen button
 
 Right after the inline div, give a button that opens the same CLD in the iframe-based viewer with the menu and details panel. This is where users go to read the loop description, drag nodes, and save positions.
 
 ```markdown
-[Open R2: Autonomous Research Fullscreen](../../sims/cld-viewer/main.html?file=autonomous-research-cld&menu=true){ .md-button }
+[Open R2: Autonomous Research Fullscreen](../sims/cld-viewer/main.html?file=autonomous-research-cld&menu=true){ .md-button }
 ```
+
+Markdown link paths are relative to the source file (`docs/articles/<slug>.md`), so this one has a single `../`.
 
 Use `.md-button .md-button--primary` only on the final full-system diagram's button to give it visual weight.
 
@@ -127,14 +129,14 @@ Every CLD article must end with this `<style>` block and `<script>` tag. The scr
   }
 </style>
 
-<script src="../cld-inline.js"></script>
+<script src="cld-inline.js"></script>
 ```
 
 The `border: 2px solid blue` is the project-wide MicroSim standard — see `pitfalls.md`. Do not change it.
 
-The script `src` is `../cld-inline.js` (one directory up) because the article URL is `/articles/<slug>/` and the script lives at `docs/articles/cld-inline.js` → `/articles/cld-inline.js` after build.
+The script lives at `docs/articles/cld-inline.js` → `/articles/cld-inline.js` after build, and the article URL is `/articles/<slug>/`. Zensical rewrites the `src` of raw HTML tags from source-relative to URL-relative, so write `cld-inline.js`. On MkDocs, which does not rewrite it, write `../cld-inline.js` instead.
 
-## MkDocs nav entries
+## Zensical nav entries
 
 After creating the article and CLD JSONs, add nav entries to `mkdocs.yml`:
 

@@ -1,16 +1,24 @@
 ---
 name: book-installer
-description: Installs and configures intelligent-textbook infrastructure - scaffold a brand-new MkDocs Material textbook (init textbook), install any of 41 features (math, mascot, learning graph viewer, Google Analytics GA4, custom 404, kanban board), and generate book metrics. Routes to the appropriate installation guide.
+description: Installs and configures intelligent-textbook infrastructure - scaffold a brand-new Zensical (or MkDocs Material) textbook (init textbook), install any of 41 features (math, mascot, learning graph viewer, Google Analytics GA4, custom 404, kanban board), and generate book metrics. Routes to the appropriate installation guide.
 license: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
 metadata:
-  ibook.version: "1.0.6"
+  ibook.version: "1.0.7"
 ---
 
 # Book Installer
 
-**Version:** 1.0.6
+**Version:** 1.0.7
 
 ### Changelog
+
+- **v1.0.7** — Zensical is now the default site generator. The feature #0
+  scaffold builds with Zensical, deploys through
+  `.github/workflows/docs.yml`, and replaces the `plugins/social_override.py`
+  hook (which Zensical silently ignores) with the `overrides/main.html` theme
+  override. It also ships the MkDocs-serve warning. MkDocs remains an
+  alternative for older books, which should move social tags to the override
+  before building with Zensical.
 
 - **v1.0.6** — The init-textbook `mkdocs.yml` template now enables the image
   lightbox (`glightbox`) by default, with mascot poses skipped. Zensical has
@@ -92,7 +100,7 @@ This meta-skill handles installation and setup tasks for intelligent textbook pr
 
 Use this skill when users request:
 
-- Setting up a new MkDocs Material project
+- Setting up a new Zensical (or MkDocs Material) project
 - Creating a new intelligent textbook from scratch (feature #0 scaffold)
 - Installing a learning graph viewer
 - Setting up skill usage tracking with hooks
@@ -113,7 +121,7 @@ Book Installer Features (most → least common):
  3b. Generate favicon from mascot - Auto-generate favicon.ico from neutral.png mascot image
  4. Cover image & social preview - Home page image + og:image metadata
  4b. Generate cover image prompt - Create a prompt for generating a cover image using text-to-image AI (DALL-E, Midjourney, etc.)
- 4c. Social media preview hook - Inject og:* / twitter:* meta tags via MkDocs hook (no Cairo required)
+ 4c. Social media preview override - Inject og:* / twitter:* meta tags via a theme override (no Cairo required)
  5. Math equations - KaTeX (recommended) or MathJax
  6. Code syntax highlighting - Language-aware code blocks
  7. Code copy button - One-click copy for code blocks
@@ -187,16 +195,16 @@ Match the user's request to the appropriate installation guide:
 | Trigger Keywords | Action | Purpose |
 |------------------|--------|---------|
 | help, what can you do, features, capabilities, list features | Display numbered list (Step 1) | Show quick feature overview |
-| init textbook, scaffold textbook, brand new book, empty directory, fresh start, new textbook from scratch, 0 | `references/init-textbook.md` | Bootstrap a brand-new textbook from scratch (mkdocs.yml + docs/ + license + contact + social-override hook) — run this *before* any other feature |
+| init textbook, scaffold textbook, brand new book, empty directory, fresh start, new textbook from scratch, 0 | `references/init-textbook.md` | Bootstrap a brand-new textbook from scratch (mkdocs.yml + docs/ + license + contact + social-tag theme override + deploy workflow) — run this *before* any other feature |
 | 1, simple mkdocs, minimal template, starter config | `references/init-textbook.md` | Canonical scaffold (supersedes the old minimal template) |
 | google analytics, GA4, measurement id, tracking id, G-, analytics property, register analytics, 25 | `references/google-analytics.md` | Create the GA4 property, write the G-* Measurement ID into mkdocs.yml extra.analytics, verify the tag, deploy |
 | enrich, add feature, number 2-24, specific feature name | `references/mkdocs-features.md` | Install specific feature |
-| new project, mkdocs, textbook, bootstrap, setup, template, new book | `references/init-textbook.md` | Create new MkDocs Material project (feature 0 scaffold) |
+| new project, zensical, mkdocs, textbook, bootstrap, setup, template, new book | `references/init-textbook.md` | Create new Zensical project (feature 0 scaffold) |
 | graph viewer, learning graph, visualization, interactive graph, concept viewer | `references/learning-graph-viewer.md` | Add learning graph viewer to existing project |
 | track skills, skill usage, activity tracking, hooks, usage analytics | `references/skill-tracker.md` | Set up skill tracking with hooks |
 | generate cover image prompt, generate cover image, auto cover image prompt, create cover image promt, run cover prompt script | `references/cover-image-generator.md` | Generate a high-quality cover image prompt from the book's own content; image auto-generation via API/ChatGPT is optional and only runs if explicitly requested |
 | cover image, home page, montage, book cover, index page | `references/home-page-template.md` | Create home page with cover image and social metadata |
-| social media preview, social card, social meta, og:image, og:title, og:description, open graph, twitter card, twitter image, linkedin preview, slack unfurl, bk-check-social-cover, social hook, social override | `references/social-media-preview.md` | Install the Cairo-free hook that injects og:* and twitter:* meta tags on every page |
+| social media preview, social card, social meta, og:image, og:title, og:description, open graph, twitter card, twitter image, linkedin preview, slack unfurl, bk-check-social-cover, social hook, social override, theme override | `references/social-media-preview.md` | Install the Cairo-free theme override that adds og:* and twitter:* meta tags to pages declaring `image:` |
 | logo, site logo, branding, upper left, header icon | `references/mkdocs-features.md` | Add custom logo with AI prompt examples |
 | favicon, browser tab, bookmark icon, .ico | `references/mkdocs-features.md` | Add favicon with AI prompt examples |
 | generate favicon, favicon from mascot, mascot favicon, favicon.ico from png, create favicon | `references/favicon-generator.md` | Generate favicon.ico from neutral.png mascot using Python |
@@ -319,7 +327,7 @@ Each guide contains:
 
 ### mkdocs-features.md
 
-**Purpose:** Detailed configuration for all MkDocs feature enhancements
+**Purpose:** Detailed configuration for all Zensical (or MkDocs) feature enhancements
 
 **Contains:** Full configuration snippets for features 2-24 listed in the help output, including:
 - YAML for mkdocs.yml
@@ -340,7 +348,9 @@ Each guide contains:
 - mkdocs.yml (side nav, search, admonitions, arithmatex, exclude_docs, schema URI)
 - docs/ tree: index, about, course-description, contact, license, chapters/, learning-graph/, sims/, css/extra.css, img/ (cover + license badge)
 - CONTENT-GENERATION-GUIDE.md (CIS-driven word-count targets, anti-padding rules, MicroSim and Markdown rules — read by book-chapter-generator and chapter-content-generator)
-- plugins/social_override.py hook (per-page og:/twitter: image override)
+- overrides/main.html theme override (per-page og:/twitter: tags)
+- hooks/mkdocs_serve_warning.py (MkDocs-only `mkdocs serve` warning)
+- .github/workflows/docs.yml (builds with Zensical, deploys to GitHub Pages)
 - .gitignore and VS Code workspace file
 - MicroSim status-indicator plumbing (scaffold/built/approved)
 
@@ -356,7 +366,7 @@ Each guide contains:
 **Creates:**
 - GA4 property + web data stream (via Claude in Chrome)
 - `extra.analytics` block in mkdocs.yml with the G-* Measurement ID
-- Build-time tag verification, commit, and gh-deploy
+- Build-time tag verification, commit, and deploy (push to `main`; `mkdocs gh-deploy` only for MkDocs books)
 
 **Prerequisites:**
 - Claude in Chrome extension connected; user logged into Google Analytics
@@ -372,7 +382,7 @@ Each guide contains:
 - Integration with existing learning-graph.json
 
 **Prerequisites:**
-- Existing MkDocs project
+- Existing Zensical (or MkDocs) project
 - learning-graph.json file present
 
 ### skill-tracker.md
@@ -390,21 +400,21 @@ Each guide contains:
 
 ### social-media-preview.md
 
-**Purpose:** Install a Cairo-free MkDocs hook that emits Open Graph and Twitter Card meta tags on every page
+**Purpose:** Install a Cairo-free theme override that adds Open Graph and Twitter Card meta tags to pages that declare `image:`
 
 **Creates:**
-- `plugins/social_override.py` — `on_post_page` hook that injects/replaces `og:title`, `og:description`, `og:image`, `og:type`, `og:url`, and `twitter:*` tags
-- `hooks:` block in `mkdocs.yml` referencing the new file
+- `overrides/main.html` — `extrahead` block emitting `og:type`, `og:title`, `og:description`, `og:image`, `og:url`, and `twitter:*` tags
+- `theme.custom_dir: overrides` in `mkdocs.yml`
 
 **Features:**
-- Reads `image:`, `title:`, `description:` from each page's frontmatter; falls back to `img/cover.png` and the site-wide values
+- Works under Zensical and MkDocs (no hook, plugin, or Cairo)
+- Reads `image:`, `title:`, `description:` from each page's frontmatter; title and description fall back to the site-wide values. Pages without `image:` are untouched
 - Emits absolute `og:image` URLs by joining `site_url` with the image path (so crawlers and `bk-check-social-cover` can HEAD-request them)
-- Works without `mkdocs-material[imaging]` / Cairo — the common-case default
-- Compatible with the full `social` plugin when Cairo is present: replaces its auto-generated `/assets/images/social/...` URLs with the declared `cover.png`
+- Migrates older books off the `plugins/social_override.py` hook, which Zensical silently ignores
 - Verified via `~/.local/bin/bk-check-social-cover` (which enforces `og:image` basename = `cover.png` and image reachability)
 
 **Prerequisites:**
-- Existing MkDocs Material project with `site_url:` set
+- Existing Zensical or MkDocs Material project with `site_url:` set
 - `docs/img/cover.png` (use `cover-image-generator.md` or `home-page-template.md` first if missing)
 - Home page frontmatter with `title:` and `description:` (typically from `home-page-template.md`)
 
@@ -425,7 +435,7 @@ Each guide contains:
 - Example prompts for various book themes
 
 **Prerequisites:**
-- Existing MkDocs project
+- Existing Zensical (or MkDocs) project
 - Access to AI image generator (DALL-E, Midjourney, etc.)
 
 ### learning-mascot.md
@@ -446,7 +456,7 @@ Each guide contains:
 - Restraint guidelines to prevent overuse
 
 **Prerequisites:**
-- Existing MkDocs Material project
+- Existing Zensical (or MkDocs Material) project
 - Access to AI image generator (DALL-E, Midjourney, etc.)
 
 ### instructors-guide.md
@@ -471,7 +481,7 @@ Each guide contains:
 - All technical terms defined before use — no assumed prior knowledge
 
 **Prerequisites:**
-- Existing MkDocs Material project
+- Existing Zensical (or MkDocs Material) project
 - At least some chapter content written
 
 ### custom-404-page.md
@@ -489,7 +499,7 @@ Each guide contains:
 - Absolute image paths so the 404 works from any URL depth
 
 **Prerequisites:**
-- Existing MkDocs Material project
+- Existing Zensical (or MkDocs Material) project
 - Learning mascot images in `docs/img/mascot/` (use `learning-mascot.md` first if needed)
 
 ### document-status.md
@@ -508,7 +518,7 @@ Each guide contains:
 - Customizable status codes for any workflow
 
 **Prerequisites:**
-- Existing MkDocs Material project
+- Existing Zensical (or MkDocs Material) project
 - Custom CSS file referenced in `extra_css`
 
 ### reading-level-analysis.md
@@ -528,7 +538,7 @@ Each guide contains:
 - Identifies vocabulary-driven score inflation vs. genuine difficulty differences
 
 **Prerequisites:**
-- Existing MkDocs project with chapters in `docs/chapters/`
+- Existing Zensical (or MkDocs) project with chapters in `docs/chapters/`
 - Python `textstat` library (`pip install textstat`)
 
 ### book-metrics.md
@@ -551,7 +561,7 @@ Each guide contains:
 - Produces the totals the intelligent-textbooks case-studies index displays
 
 **Prerequisites:**
-- Existing MkDocs project with chapters in `docs/chapters/`
+- Existing Zensical (or MkDocs) project with chapters in `docs/chapters/`
 - `$BK_HOME` exported and `bk-generate-book-metrics` on `$PATH`
 
 ### favicon-generator.md
@@ -584,7 +594,7 @@ Each guide contains:
 - Optional automated paths (API, browser automation, or local-prompt) with troubleshooting — only used on explicit request
 
 **Prerequisites:**
-- Existing MkDocs project with mkdocs.yml
+- Existing Zensical (or MkDocs) project with mkdocs.yml
 - docs/course-description.md with book content description
 - Only if auto-generation is requested: OpenAI API billing, ChatGPT Pro subscription, or a free AI image generator
 
@@ -608,7 +618,7 @@ Each guide contains:
 **Prerequisites:**
 - `gh` CLI installed and authenticated
 - `project` scope on the GitHub token (`gh auth refresh -s project`)
-- Existing MkDocs project with mkdocs.yml
+- Existing Zensical (or MkDocs) project with mkdocs.yml
 
 ### supplementary-content-generator.md
 
@@ -620,7 +630,7 @@ Each guide contains:
 - `docs/faq.md` — ≥ 30-question FAQ (via `faq-generator` skill)
 - `docs/chapters/*/quiz.md` — per-chapter quizzes (via `quiz-generator` skill)
 - `docs/chapters/*/references.md` — per-chapter reference lists (via `reference-generator` skill)
-- `docs/img/cover.png` — book cover image + social-preview hook (via `cover-image-generator.md` + `social-media-preview.md`)
+- `docs/img/cover.png` — book cover image + social-preview override (via `cover-image-generator.md` + `social-media-preview.md`)
 - Book metrics report (via `bk-generate-book-metrics` script)
 - Diagram reports (via `bk-diagram-reports` script)
 - `README.md` — GitHub-facing README after metrics, so it can embed content counts (via the `book-publisher` readme route — skill)
@@ -632,7 +642,7 @@ Each guide contains:
 **Model guidance:** All text-generation steps use Sonnet. Any MicroSim created during this workflow must use `claude-opus-4-7` with `high` thinking — Opus is significantly better at the coding and spatial reasoning MicroSims require.
 
 **Prerequisites:**
-- Existing MkDocs project with `mkdocs.yml`
+- Existing Zensical (or MkDocs) project with `mkdocs.yml`
 - `docs/course-description.md` present
 - `docs/learning-graph/learning-graph.json` present
 - At least one chapter under `docs/chapters/`
@@ -648,13 +658,13 @@ Each guide contains:
 - mkdocs.yml nav restructured so each chapter with slides has `Content` / `Slides` sub-entries
 
 **Features:**
-- Viewer reads MkDocs' rendered HTML (never raw `.md` — MkDocs doesn't serve `.md` directly)
+- Viewer reads the site's rendered HTML (never raw `.md`, which the site doesn't serve)
 - Mascot integration: neutral pose on every slide, celebration pose on the last slide (uses `docs/img/mascot/neutral.png` and `celebration.png` if present; silently absent otherwise)
 - First/last-slide jump buttons, `Home`/`End` keys, fullscreen, table-of-contents overlay
 - Distills chapter `index.md` into 15–28 slides following project voice/style rules
 
 **Prerequisites:**
-- Existing MkDocs Material project with `docs/chapters/` populated
+- Existing Zensical (or MkDocs Material) project with `docs/chapters/` populated
 - Chapter `index.md` files with real content (not just scaffold) — guide checks line counts before generating
 - Optional: mascot installed via `learning-mascot.md`
 
@@ -696,7 +706,7 @@ Each guide contains:
 
 ### mkdocs-serve-warning.md
 
-**Purpose:** Install a MkDocs-only hook that logs a warning when a book that is built and deployed with Zensical is previewed with `mkdocs serve` — recommended for every Zensical-designed book during the MkDocs-to-Zensical transition, while MkDocs is still installed alongside Zensical
+**Purpose:** Install a MkDocs-only hook that logs a warning when a book that is built and deployed with Zensical is previewed with `mkdocs serve` — recommended for every Zensical-designed book while MkDocs is still installed alongside Zensical. New feature-0 scaffolds already include it; this is for older books
 
 **Creates:**
 - `hooks/mkdocs_serve_warning.py` — copied verbatim from `assets/mkdocs-serve-warning/mkdocs_serve_warning.py`
@@ -805,10 +815,10 @@ Each guide contains:
 **Routing:** Keywords "generate favicon", "mascot favicon", "favicon from mascot" → `references/favicon-generator.md`
 **Action:** Read favicon-generator.md, verify `docs/img/mascot/neutral.png` exists and Pillow is installed, run `scripts/generate-favicon.py` from the project root, then update `theme.favicon` in mkdocs.yml to `img/favicon.ico`
 
-### Example 15b: Install Social Media Preview Hook
-**User:** "add the social media preview mkdocs hook" or "my bk-check-social-cover is failing" or "install og:image meta tags"
-**Routing:** Keywords "social media preview", "og:image", "bk-check-social-cover", "social hook" → `references/social-media-preview.md`
-**Action:** Read social-media-preview.md, create `plugins/social_override.py` at the project root with the exact code in the reference, add a top-level `hooks: - plugins/social_override.py` block to `mkdocs.yml`, run `mkdocs build`, verify the nine og:* / twitter:* meta tags appear in `site/index.html`, then run `bk-check-social-cover` against either the deployed URL or a local server staging the build under `/<project>/`
+### Example 15b: Install Social Media Preview Override
+**User:** "add the social media preview override" or "my bk-check-social-cover is failing" or "install og:image meta tags"
+**Routing:** Keywords "social media preview", "og:image", "bk-check-social-cover", "social hook", "theme override" → `references/social-media-preview.md`
+**Action:** Read social-media-preview.md, create or merge `overrides/main.html`, set `theme.custom_dir: overrides` in `mkdocs.yml` (removing any old `plugins/social_override.py` hook entry), run `zensical build`, verify the og:* / twitter:* meta tags appear in `site/index.html`, then run `bk-check-social-cover` against either the deployed URL or a local server staging the build under `/<project>/`
 
 ### Example 17: Generate All Supplementary Content
 **User:** "generate all supplementary content" or "complete the book" or "39"
@@ -828,7 +838,7 @@ Each guide contains:
 ### Example 19: Install the MkDocs-Serve Warning
 **User:** "warn people who run mkdocs serve" or "add the zensical transition guard" or "my MicroSim iframes are broken under mkdocs serve" or "41"
 **Routing:** Keywords "mkdocs serve warning", "zensical transition", "transition guard", "41" → `references/mkdocs-serve-warning.md`
-**Action:** Confirm the book is built and deployed with Zensical (ask if unclear; stop if it deploys with MkDocs). Copy `assets/mkdocs-serve-warning/mkdocs_serve_warning.py` to `hooks/`, append `hooks/mkdocs_serve_warning.py` to the existing `hooks:` list in `mkdocs.yml` (create the key only if absent), then verify WITHOUT starting `mkdocs serve`: `mkdocs build --strict` exits 0 with no warning, and a simulated `on_startup(command="serve")` prints the warning. Ask the user to run `mkdocs serve` once in their own terminal to see it.
+**Action:** Confirm the book is built and deployed with Zensical (ask if unclear; stop if it deploys with MkDocs). Copy `assets/mkdocs-serve-warning/mkdocs_serve_warning.py` to `hooks/`, append `hooks/mkdocs_serve_warning.py` to the existing `hooks:` list in `mkdocs.yml` (create the key only if absent), then verify WITHOUT starting `mkdocs serve`: `zensical build --strict` exits 0 (and, in the MkDocs env, `mkdocs build --strict` exits 0 with no warning), and a simulated `on_startup(command="serve")` prints the warning. Ask the user to run `mkdocs serve` once in their own terminal to see it.
 
 ## Common Workflows
 
@@ -837,19 +847,20 @@ For a complete new project, users typically run these installations in order:
 1. `init-textbook.md` - Scaffold the project structure (feature 0)
 2. `cover-image-generator.md` - Generate a high-quality cover image prompt (auto-generation optional, on request)
 3. `home-page-template.md` - Configure home page with cover image metadata
-4. `social-media-preview.md` - Install the og:* / twitter:* meta-tag hook (verify with `bk-check-social-cover`)
+4. `social-media-preview.md` - Install the og:* / twitter:* theme override if the scaffold didn't (verify with `bk-check-social-cover`)
 5. `learning-graph-viewer.md` - Add graph visualization (after learning graph exists)
 6. `skill-tracker.md` - Enable usage analytics (optional)
 7. `google-analytics.md` - Register the book with GA4 (feature 25, optional)
 8. `supplementary-content-generator.md` - Generate all supplementary content once chapters exist (glossary, FAQ, quizzes, references, metrics, about, README)
-9. `mkdocs-serve-warning.md` - Only if the book is built and deployed with Zensical: warn anyone who runs `mkdocs serve` by mistake (feature 41; recommended for every Zensical-designed book during the transition period, and best done right after step 4 so it joins the existing `hooks:` list)
+9. `mkdocs-serve-warning.md` - Only for older books now built with Zensical: warn anyone who runs `mkdocs serve` by mistake (feature 41; new scaffolds already include it)
 
 ### Verification Commands
 
 After any installation, verify with:
 ```bash
-# For MkDocs projects
-mkdocs serve
+# Zensical projects (the default); the user runs the server themselves
+zensical build --strict
+zensical serve      # or `mkdocs serve` for a book still on MkDocs
 # Visit http://127.0.0.1:8000/[project-name]/
 
 # For skill tracker

@@ -153,7 +153,7 @@ test viewport (800px).
 
 **Why:** the 800px viewport in `bk-capture-screenshot` is intentionally
 narrower than a desktop browser window — it represents the embedded
-content column in MkDocs. Buttons that fit in the p5 editor preview at
+content column in Zensical (or MkDocs). Buttons that fit in the p5 editor preview at
 1200px may not fit in the embedded iframe.
 
 ---

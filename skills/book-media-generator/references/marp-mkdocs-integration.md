@@ -1,8 +1,8 @@
-# MARP + MkDocs Integration
+# MARP + Zensical (or MkDocs) Integration
 
 ## The three options
 
-**1. An MkDocs plugin that renders MARP at build time.** No mature, actively-maintained `mkdocs-material`-compatible MARP plugin exists as a standard dependency the way `mkdocs-mermaid2-plugin` does for Mermaid. Adopting one would add a Python dependency of uncertain maintenance status to every project this skill touches, for a format that already has an excellent, official standalone renderer.
+**1. A build-time plugin that renders MARP.** No mature, actively-maintained `mkdocs-material`-compatible MARP plugin exists as a standard dependency the way `mkdocs-mermaid2-plugin` does for Mermaid. Adopting one would add a Python dependency of uncertain maintenance status to every project this skill touches, for a format that already has an excellent, official standalone renderer. Zensical, the default generator, also runs only a limited set of plugins.
 
 **2. Client-side rendering via `@marp-team/marp-core` loaded from a CDN.** This mirrors how Mermaid diagrams render client-side in this site. It's viable in principle, but it means every page view depends on a CDN being reachable, and it means shipping raw MARP markdown into the page and re-parsing it in the browser on every load — extra JS execution and a runtime dependency for content that doesn't need to be dynamic. A slide deck is finished content, not a live user-editable diagram (unlike, say, an interactive vis-network diagram) — there's no interactivity being lost by pre-rendering it.
 
@@ -32,4 +32,4 @@ Notes:
 
 ## Full-width vs. embedded sizing
 
-The exported HTML uses MARP's default 16:9 canvas and is responsive — it fills whatever container it's placed in. A `height="600px"` iframe (the value used in the `index.md` template) works well for a typical MkDocs Material content column width; adjust up or down if the deck's theme or the site's content width differs noticeably from the default.
+The exported HTML uses MARP's default 16:9 canvas and is responsive — it fills whatever container it's placed in. A `height="600px"` iframe (the value used in the `index.md` template) works well for a typical Material theme content column width; adjust up or down if the deck's theme or the site's content width differs noticeably from the default.

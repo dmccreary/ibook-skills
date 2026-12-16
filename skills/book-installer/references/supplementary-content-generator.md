@@ -132,7 +132,7 @@ Each quiz must:
 - Contain 10–15 questions aligned to the chapter's learning objectives
 - Cover at least three Bloom's Taxonomy levels (Remember, Understand, Apply minimum)
 - Include answer keys in a collapsed `<details>` block
-- Use MkDocs Material's `???` admonition for each question (collapsed by default)
+- Use the `???` collapsible admonition for each question (collapsed by default)
 
 After creating each `quiz.md`, add a **Quizzes** sub-entry to the chapter's nav in `mkdocs.yml`:
 ```yaml
@@ -189,11 +189,11 @@ Read references/cover-image-generator.md and execute its workflow for this proje
 
 If the image was generated (either because the user opted in during this step, or `docs/img/cover.png` already existed):
 1. Confirm it is saved to `docs/img/cover.png` (1200×628 px, 1.91:1 aspect ratio).
-2. Install the social-media-preview hook if not already present:
+2. Install the social-media-preview theme override if not already present:
    ```
    Read references/social-media-preview.md and execute its workflow for this project.
    ```
-   The hook ensures every page emits correct `og:image` meta tags pointing to `cover.png`.
+   With `image: img/cover.png` in `docs/index.md` frontmatter, the override makes the home page emit `og:image` meta tags pointing to `cover.png`.
 
 ---
 
@@ -242,7 +242,7 @@ If the script is not found in PATH, remind the user to install it similarly to S
 
 The README is generated after the metrics scripts so it can incorporate accurate counts: number of chapters, MicroSims, glossary terms, FAQ entries, and any summary statistics produced by `bk-generate-book-metrics` and `bk-diagram-reports`.
 
-Invoke the `book-publisher` skill's readme route to create a GitHub-facing README. This is separate from the MkDocs site and is what visitors see on the GitHub repository page.
+Invoke the `book-publisher` skill's readme route to create a GitHub-facing README. This is separate from the published site and is what visitors see on the GitHub repository page.
 
 ```
 Invoke the book-publisher skill (readme route) for this project.

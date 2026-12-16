@@ -1,11 +1,11 @@
 ---
 name: map-generator
-description: This skill generates interactive maps using the Leaflet JavaScript library. Use this skill when users need to create geographic visualizations, location-based data displays, or interactive maps for educational textbooks. The skill creates complete MicroSim packages with HTML, CSS, and documentation, optimized for iframe embedding in narrow MkDocs pages with navbar and TOC.
+description: This skill generates interactive maps using the Leaflet JavaScript library. Use this skill when users need to create geographic visualizations, location-based data displays, or interactive maps for educational textbooks. The skill creates complete MicroSim packages with HTML, CSS, and documentation, optimized for iframe embedding in narrow Zensical (or MkDocs) pages with navbar and TOC.
 ---
 
 # Map Generator Skill
 
-This skill creates interactive Leaflet maps as MicroSims for intelligent textbooks built with MkDocs Material theme.
+This skill creates interactive Leaflet maps as MicroSims for intelligent textbooks built with Zensical (or MkDocs Material).
 
 ## Working Templates (REQUIRED REFERENCE)
 
@@ -17,7 +17,7 @@ skills/microsim-generator/assets/templates/map/
 ├── style.css               # Complete styling for info panel, legend, responsive
 ├── script.js               # Core Leaflet logic with choropleth/marker support
 ├── data-template.json      # Sample data structure for map features
-├── index-template.md       # MkDocs documentation page template
+├── index-template.md       # Zensical documentation page template
 ├── metadata-template.json  # Dublin Core metadata template
 └── choropleth-example.html # Complete working example (US state quality map)
 ```
@@ -34,7 +34,7 @@ docs/sims/[map-name]/
 ├── style.css       # Based on templates/map/style.css
 ├── script.js       # Based on templates/map/script.js
 ├── data.json       # Map data (features, markers, config)
-├── index.md        # MkDocs documentation
+├── index.md        # Zensical documentation
 └── metadata.json   # Dublin Core metadata
 ```
 
@@ -243,7 +243,7 @@ Perform these validation steps:
    - Click markers to verify popups
    - Test responsive behavior (resize window)
 
-2. **MkDocs test**: Run `mkdocs serve` and navigate to the map page
+2. **Zensical test**: Run `zensical serve` and navigate to the map page
    - Verify iframe embedding works
    - Check margins/padding (should be minimal)
    - Test fullscreen link

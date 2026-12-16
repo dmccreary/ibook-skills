@@ -323,7 +323,7 @@ Perform final validation:
 - Zero circular definitions
 - 100% alphabetical ordering
 - All terms from concept list included
-- Markdown renders correctly in mkdocs
+- Markdown renders correctly in Zensical (or MkDocs)
 
 ### Step 9: Update Navigation (Optional)
 

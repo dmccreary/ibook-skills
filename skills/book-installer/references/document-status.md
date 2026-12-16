@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Adds per-page colored status dots to the navigation sidebar so authors and reviewers can see at a glance which pages are scaffolded, in progress, or ready for testing. Uses MkDocs Material's built-in `status` metadata feature.
+Adds per-page colored status dots to the navigation sidebar so authors and reviewers can see at a glance which pages are scaffolded, in progress, or ready for testing. Uses the built-in `status` metadata feature of Zensical and MkDocs Material.
 
 ## When to Use
 
@@ -117,7 +117,7 @@ The colored dot will appear next to the page title in the navigation sidebar. Ho
 
 ### Step 6: Verify
 
-Run `mkdocs serve` and check:
+Run `zensical serve` (or `mkdocs serve`; the user runs the server) and check:
 
 1. Pages with `status:` frontmatter show a colored dot in the left nav
 2. Hovering the dot shows the tooltip text
@@ -147,7 +147,7 @@ with no tooltip, as the pages did in learning-record-store before 2026-09-26. Th
 
 ## How It Works
 
-MkDocs Material renders a `<span class="md-status md-status--{value}">` element next to nav entries when a page has `status:` in its frontmatter. The theme provides a default info-circle glyph. By registering the status in `extra.status`, the tooltip is set. By styling `.md-status--{key}::after`, you control the color.
+Zensical and MkDocs Material render a `<span class="md-status md-status--{value}">` element next to nav entries when a page has `status:` in its frontmatter. The theme provides a default info-circle glyph. By registering the status in `extra.status`, the tooltip is set. By styling `.md-status--{key}::after`, you control the color.
 
 ## Adding a Legend to Your Site
 

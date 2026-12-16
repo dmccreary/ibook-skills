@@ -12,7 +12,7 @@ educational-content standards (`docs/sims/<sim-id>/main.html` plus metadata,
 screenshot, index page). The library doesn't matter — p5.js, Mermaid,
 Chart.js, vis-network, vis-timeline, Leaflet, or hand-rolled HTML/SVG are all
 valid. What they share is the iframe contract: fixed height, no scroll,
-embedded inside an MkDocs page.
+embedded inside a Zensical (or MkDocs) page.
 
 The [iframe-tester.md](iframe-tester.md) utility uses Playwright to verify
 every interactive control sits *inside* the iframe boundary. That catches "the

@@ -103,7 +103,7 @@ Add these three lines to the `markdown_extensions` block in `mkdocs.yml`:
 
 Place them alongside the other `pymdownx.*` extensions (order within the block does not
 matter). No additional Python packages are needed — `material.extensions.emoji` ships
-with `mkdocs-material`.
+with Zensical or `mkdocs-material`.
 
 ### Step 6: Update Navigation
 
@@ -123,7 +123,7 @@ The Python script checks for features using these patterns:
 
 | Feature | Detection Method |
 |---------|-----------------|
-| Navigation sidebar | Always present with MkDocs Material |
+| Navigation sidebar | Always present with Zensical or MkDocs Material |
 | Search functionality | `plugins: - search` or default |
 | Site title | `site_name:` present |
 | Site author | `site_author:` present |
@@ -252,9 +252,9 @@ This feature works well with:
 - **faq-generator** - To implement missing FAQ
 - **quiz-generator** - To implement missing quizzes
 
-## Per-Page Status Icons in Navigation (mkdocs-material)
+## Per-Page Status Icons in Navigation (Zensical and mkdocs-material)
 
-mkdocs-material renders a small icon next to a page's nav entry when the page
+Zensical and mkdocs-material render a small icon next to a page's nav entry when the page
 has a `status:` value in its YAML frontmatter. The icon appears as a `<span
 class="md-status md-status--{value}">` and falls back to a generic info-circle
 glyph for any unrecognized status value. To make the icon meaningful you must

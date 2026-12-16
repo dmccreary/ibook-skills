@@ -355,8 +355,8 @@ FOR EACH CHAPTER:
 
 METADATA FORMAT (add to top of each file). Put double quotes around every value that contains a
 colon, and always around title, description and date. An unquoted value with a colon is invalid YAML:
-mkdocs then prints the frontmatter at the top of the page and drops its metadata, without failing
-`mkdocs build --strict`. Escape any inner double quote as \".
+`zensical build` then fails with "error reading page metadata", while MkDocs prints the frontmatter
+at the top of the page and drops its metadata, without failing `mkdocs build --strict`. Escape any inner double quote as \".
 ---
 title: "[Chapter Title]"
 description: "[Short description]"
@@ -457,9 +457,10 @@ version: 1.11
 **Frontmatter rule:** put double quotes around every frontmatter value that contains a colon, and
 escape any inner double quote as `\"`. Always quote `title`, `description` and `date`: titles and
 descriptions routinely contain colons ("Kinematics: Where Is the Hand?"), and the timestamp always
-does. An unquoted `description: A chapter on X: how Y works` is invalid YAML. mkdocs then prints the
-frontmatter at the top of the page and drops its metadata, and `mkdocs build --strict` does not
-complain, so the page looks wrong with no error to point at. Keys that contain a colon (`og:image`)
+does. An unquoted `description: A chapter on X: how Y works` is invalid YAML. `zensical build` then
+fails with "error reading page metadata". MkDocs instead prints the frontmatter at the top of the
+page and drops its metadata, and `mkdocs build --strict` does not complain, so the page looks wrong
+with no error to point at. Keys that contain a colon (`og:image`)
 need no quotes; only values do. After writing a chapter, check that the frontmatter parses:
 
 ```bash
@@ -969,7 +970,7 @@ Load this reference when determining how to write content at the appropriate rea
 
 1. **Always read references:** Load `references/content-element-types.md`, `references/microsim-specification-rules.md` and `references/reading-levels.md` before generating content
 
-2. **Maintain blank lines:** Always place blank line before markdown lists and tables (MkDocs requirement)
+2. **Maintain blank lines:** Always place blank line before markdown lists and tables (Zensical and MkDocs requirement)
 
 3. **Pedagogical ordering:** Don't feel constrained by concept list order - teach concepts in the most effective sequence
 

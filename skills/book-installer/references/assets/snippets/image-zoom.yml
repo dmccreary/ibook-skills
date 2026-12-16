@@ -1,8 +1,10 @@
-# Image Zoom (GLightbox) for MkDocs Material
+# Image Zoom (GLightbox) for Zensical / MkDocs Material
 # Copy these sections into your mkdocs.yml
 #
 # Prerequisites:
-#   pip install mkdocs-glightbox
+#   Zensical: none (glightbox is built in; it ignores touchNavigation, loop,
+#   effect, slide_effect, zoomable and draggable)
+#   MkDocs:   pip install mkdocs-glightbox
 
 # Add to plugins:
 plugins:

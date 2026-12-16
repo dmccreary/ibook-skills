@@ -106,7 +106,7 @@ ask you to undo half the changes is worse than one round of review.
 
 ### Step 3: Compute the image path
 
-MkDocs renders directory URLs. A chapter at `docs/chapters/01-intro/index.md`
+Zensical and MkDocs render directory URLs. A chapter at `docs/chapters/01-intro/index.md`
 renders at `.../chapters/01-intro/index.html`. Relative image paths in the
 rendered HTML are resolved from `.../chapters/01-intro/`.
 
@@ -171,8 +171,7 @@ Address every flag before considering the chapter complete.
 
 ### Step 6: Visual verification
 
-Run `mkdocs serve` (or ask the user to, if the user runs mkdocs in their
-own terminal) and visit the chapter page. Confirm:
+Ask the user to run `zensical serve` (or `mkdocs serve`) in their own terminal and visit the chapter page. Confirm:
 
 - All mascot images load (no broken image icons).
 - Background colors match the intended pose (welcome = primary, warning =

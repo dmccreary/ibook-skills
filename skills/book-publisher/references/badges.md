@@ -11,7 +11,12 @@ This document provides a comprehensive reference for badges commonly used in Git
 
 ### Documentation Tools
 
-**MkDocs**
+**Zensical** (the default site generator)
+```markdown
+[![Zensical](https://img.shields.io/badge/Made%20with-Zensical-526CFE?logo=materialformkdocs)](https://zensical.org/)
+```
+
+**MkDocs** (only for books still built with MkDocs)
 ```markdown
 [![MkDocs](https://img.shields.io/badge/Made%20with-MkDocs-526CFE?logo=materialformkdocs)](https://www.mkdocs.org/)
 ```
@@ -320,8 +325,10 @@ Shields.io uses logos from [Simple Icons](https://simpleicons.org/). Common logo
 
 ## Example Badge Section
 
+For a book still built with MkDocs, swap the Zensical badge for the MkDocs badge.
+
 ```markdown
-[![MkDocs](https://img.shields.io/badge/Made%20with-MkDocs-526CFE?logo=materialformkdocs)](https://www.mkdocs.org/)
+[![Zensical](https://img.shields.io/badge/Made%20with-Zensical-526CFE?logo=materialformkdocs)](https://zensical.org/)
 [![Material for MkDocs](https://img.shields.io/badge/Material%20for%20MkDocs-526CFE?logo=materialformkdocs)](https://squidfunk.github.io/mkdocs-material/)
 [![GitHub Pages](https://img.shields.io/badge/View%20on-GitHub%20Pages-blue?logo=github)](https://username.github.io/repo-name)
 [![GitHub](https://img.shields.io/badge/GitHub-username%2Frepo--name-blue?logo=github)](https://github.com/username/repo-name)

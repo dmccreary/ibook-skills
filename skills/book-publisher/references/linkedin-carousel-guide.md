@@ -214,7 +214,7 @@ is not clickable, so it needs no tags.
 ```
 
 Keep this directory outside `docs/` (sibling to it, like `presentation/` in
-the pptx-lecture route) so MkDocs never tries to build it into the site.
+the pptx-lecture route) so the site build (Zensical or MkDocs) never picks it up into the site.
 
 ## Quality Checklist
 

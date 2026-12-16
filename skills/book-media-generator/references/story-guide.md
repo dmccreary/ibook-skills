@@ -3,7 +3,7 @@
 
 > Formerly the standalone skill `story-generator`.
 
-This skill generates complete graphic novel narratives about key contributors to science, mathematics, and technology — and fictional case-study stories — for intelligent textbooks built with MkDocs Material. The default story length is **12 panels plus a cover (13 images total)**, but the panel count is configurable: simpler stories can be told in 6–8 panels, and synthesis stories can run to 16. Each panel includes a narrative paragraph below it and a detailed image-generation prompt in a collapsible `<details>` block.
+This skill generates complete graphic novel narratives about key contributors to science, mathematics, and technology — and fictional case-study stories — for intelligent textbooks built with Zensical (or MkDocs Material). The default story length is **12 panels plus a cover (13 images total)**, but the panel count is configurable: simpler stories can be told in 6–8 panels, and synthesis stories can run to 16. Each panel includes a narrative paragraph below it and a detailed image-generation prompt in a collapsible `<details>` block.
 
 As of the 2026-04 skill update, the skill can also **automatically generate every panel image** (1 cover + N panels) natively at 16:9 (1344×768) via multiple text-to-image APIs including Google Gemini and OpenAI gpt-image-1. Current cost for high-quality images with accurate text placement is approximately **$0.039 per image** (so ~$0.51 for a default 13-image story, or ~$0.27 for a 6-panel story). See "Step 3.5: Generate Images" below.
 
@@ -216,8 +216,9 @@ Where `{story-dir-name}` is the kebab-case directory name.
 **Always double-quote `title:` and `description:`.** Story titles almost
 always contain a subtitle colon ("The Sultan's Sweet Tooth: Spice, Coffee and
 Turkish Delight"). Unquoted, the `: ` makes the frontmatter invalid YAML
-("mapping values are not allowed here") and MkDocs silently drops the whole
-block, so the page loses its title, description and social-card image. An
+("mapping values are not allowed here") so `zensical build` fails with
+"error reading page metadata", while MkDocs silently drops the whole block
+and the page loses its title, description and social-card image. An
 unquoted ` #` is just as bad: everything after it becomes a YAML comment.
 Use double quotes (titles often contain apostrophes) and escape any literal
 `"` inside the value as `\"`.
@@ -390,7 +391,7 @@ Example chronology (adapt to your project):
 
 ### Step 6: Add a Grid Card to the Stories Index
 
-Edit `docs/stories/index.md` to add a card using the MkDocs Material grid format:
+Edit `docs/stories/index.md` to add a card using the Material grid cards format:
 
 ```markdown
 - **[<Story Title>](<subject-name>/index.md)**
@@ -412,7 +413,7 @@ cp /path/to/other-textbook/docs/stories/<subject-name>/cover.png \
    docs/stories/<subject-name>/cover.png
 ```
 
-The cover image must be local so it renders during `mkdocs serve` development. **Do NOT use external URLs for images** — they don't render locally and create a dependency on the other site.
+The cover image must be local so it renders during `zensical serve` (or `mkdocs serve`) development. **Do NOT use external URLs for images** — they don't render locally and create a dependency on the other site.
 
 The story title link should point to the **published URL on the source textbook's site**:
 

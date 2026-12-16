@@ -580,7 +580,7 @@ document.addEventListener('DOMContentLoaded', function() {
 1. **The comment MUST appear within the first 10 lines** of the .js file so parsing tools can find it quickly.
 2. **The value MUST be an integer** (no `px` suffix, no expressions).
 3. **The iframe height = CANVAS_HEIGHT + 4** for the template CSS. The `iframe { border: solid 2px blue; }` rule is drawn inside the height under Material's `border-box` sizing, on both top and bottom. The `sync-iframe-heights.py` utility adds this automatically by reading the border width from `docs/css/*.css`.
-4. **For p5.js sims**, the CANVAS_HEIGHT value must equal `drawHeight + controlHeight` (plus `graphHeight` if present). Keep the existing named variables — the comment is a redundant-but-authoritative declaration for tooling. **If the sim sizes itself at runtime** (measures text to set `drawHeight`, or lets control rows wrap and grow `controlHeight`), the initial values are not the rendered height. Measure the rendered height at the 684px and 746px MkDocs content widths and record the larger one. Size the canvas for the common view, not a rare tall one such as an end summary (see microsim-utils `references/canvas-height-strategy.md`).
+4. **For p5.js sims**, the CANVAS_HEIGHT value must equal `drawHeight + controlHeight` (plus `graphHeight` if present). Keep the existing named variables — the comment is a redundant-but-authoritative declaration for tooling. **If the sim sizes itself at runtime** (measures text to set `drawHeight`, or lets control rows wrap and grow `controlHeight`), the initial values are not the rendered height. Measure the rendered height at the 684px and 746px Material theme content widths and record the larger one. Size the canvas for the common view, not a rare tall one such as an end summary (see microsim-utils `references/canvas-height-strategy.md`).
 5. **When updating an existing sim**, always update the CANVAS_HEIGHT comment if you change any height-related values.
 6. **If unsure about the height**, render the sim in a browser, measure the total content height, and use that value. Err on the side of being slightly too tall (extra whitespace is better than clipped controls).
 
@@ -1018,7 +1018,7 @@ All MicroSim HTML files MUST include this schema meta tag for global discoverabi
 This enables counting and discovery of MicroSims across GitHub using code search. See the [URI Scheme documentation](https://dmccreary.github.io/intelligent-textbooks/uri-scheme/) for details.
 
 **Integration:**
-- Embedded via iframe in MkDocs pages
+- Embedded via iframe in Zensical (or MkDocs) pages
 - Width-responsive design
 - Non-scrolling iframe container
 - Standard height: `CANVAS_HEIGHT + 4px` for the template's 2px iframe border (where CANVAS_HEIGHT is declared in a `// CANVAS_HEIGHT: <value>` comment at the top of the .js file — see Step 4.4)

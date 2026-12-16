@@ -1,4 +1,4 @@
-# Cover Image & Social Preview for MkDocs Material
+# Cover Image & Social Preview for Zensical / MkDocs Material
 # Copy these sections into your mkdocs.yml
 #
 # The cover image appears on the home page and as the social media preview
@@ -27,7 +27,8 @@ extra:
 # image: img/cover-social.png
 # ---
 
-# For the image meta tag, create overrides/main.html:
+# For the image meta tag, create overrides/main.html. Books scaffolded by
+# init-textbook already have one; see references/social-media-preview.md.
 # {% extends "base.html" %}
 # {% block extrahead %}
 #   <meta property="og:image" content="{{ page.meta.image | default('img/cover-social.png') | url }}">

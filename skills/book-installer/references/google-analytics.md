@@ -3,7 +3,7 @@
 
 > Formerly the standalone skill `register-book-analytics`.
 
-This guide registers a new MkDocs Material site as a Google Analytics 4 (GA4) property,
+This guide registers a new Zensical (or MkDocs Material) site as a Google Analytics 4 (GA4) property,
 captures the Measurement ID, writes it into `mkdocs.yml`, verifies the tag is injected,
 and commits/deploys.
 
@@ -53,7 +53,7 @@ Measurement ID. The Measurement ID (format `G-XXXXXXXXXX`) only appears in the G
 
 ## Step 3 — Add the ID to mkdocs.yml
 
-MkDocs Material reads analytics from `extra.analytics`. If an `extra:` block already exists,
+Zensical and MkDocs Material both read analytics from `extra.analytics`. If an `extra:` block already exists,
 **merge** into it rather than adding a second `extra:` key (duplicate top-level keys break YAML).
 
 ```yaml
@@ -79,16 +79,19 @@ If the author asks about it or asks for one, give them the facts so they can dec
 
 ## Step 4 — Build and verify the tag (do this before deploying)
 
-Build to a temporary directory and confirm the ID is injected into the HTML:
+Build and confirm the ID is injected into the HTML:
 
 ```bash
 cd <repo>
-mkdocs build -q -d /tmp/site_verify        # mkdocs-material must be installed
-grep -c "G-XXXXXXXXXX" /tmp/site_verify/index.html   # expect >= 1
-grep -o "googletagmanager.com/gtag/js?id=G-XXXXXXXXXX" /tmp/site_verify/index.html
+zensical build                               # in the `zensical` env; writes site/
+grep -c "G-XXXXXXXXXX" site/index.html       # expect >= 1
+grep -o "googletagmanager.com/gtag/js?id=G-XXXXXXXXXX" site/index.html
 ```
 
-A non-zero count confirms Material picked up the analytics config.
+For a book still on MkDocs, build with `mkdocs build -q -d /tmp/site_verify`
+(`mkdocs-material` must be installed) and grep that directory instead.
+
+A non-zero count confirms the theme picked up the analytics config.
 
 ## Step 5 — Commit, push, deploy
 
@@ -96,9 +99,11 @@ A non-zero count confirms Material picked up the analytics config.
 cd <repo>
 git add mkdocs.yml
 git commit -m "Add Google Analytics property G-XXXXXXXXXX to mkdocs.yml"
-git push origin main
-mkdocs gh-deploy      # builds and pushes the site to the gh-pages branch
+git push origin main  # Zensical: the docs.yml workflow builds and deploys
 ```
+
+For a book still on MkDocs, follow the push with `mkdocs gh-deploy`, which
+builds and pushes the site to the `gh-pages` branch.
 
 After deploy, optionally confirm the live tag:
 `curl -s https://dmccreary.github.io/<book>/ | grep -o "G-XXXXXXXXXX"`.
@@ -108,13 +113,15 @@ After deploy, optionally confirm the live tag:
 These matter when running inside the Cowork sandbox (vs. the user's own terminal):
 
 - **GitHub credentials:** the Cowork Linux sandbox has **no push credentials**. `git push`
-  and `mkdocs gh-deploy` (which pushes to `gh-pages`) will fail with
+  (and, for MkDocs books, `mkdocs gh-deploy`) will fail with
   "could not read Username for https://github.com". When this happens, do the GA registration,
   the `mkdocs.yml` edit, the build-verify, and the local `git commit`, then hand the user the
-  exact `git push` / `mkdocs gh-deploy` commands to run in their own terminal.
+  exact `git push` (MkDocs books: also `mkdocs gh-deploy`) command to run in their own terminal.
 - **Mount delete restrictions:** the sandbox mount may forbid deleting files. This can (a) break
-  `mkdocs build` into the existing `site/` dir (build to a temp dir instead, as in Step 4), and
+  a build that cleans the existing `site/` dir (do not pass `--clean`; with MkDocs, build to a
+  temp dir), and
   (b) leave stale `.git/*.lock` files after a commit. If you see
   `unable to unlink .git/HEAD.lock` / `index.lock`, tell the user to run
   `rm -f .git/HEAD.lock .git/index.lock .git/objects/maintenance.lock` before their next git command.
-- **Theme:** verification requires `pip install mkdocs-material` if the sandbox only has base mkdocs.
+- **Generator:** verification needs `pip install zensical` in its own environment (MkDocs books:
+  `pip install mkdocs-material`).

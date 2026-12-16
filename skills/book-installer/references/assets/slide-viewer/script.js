@@ -27,7 +27,7 @@
     }
 
     function normalizeSrc(src) {
-        // Never point to .md files directly — MkDocs serves rendered HTML at
+        // Never point to .md files directly — the site serves rendered HTML at
         // directory-style URLs. Strip trailing `.md` and `/index.md`.
         let s = src.trim();
         if (s.endsWith('/index.md')) s = s.slice(0, -'index.md'.length);

@@ -2,7 +2,7 @@
 """
 Feature Detection Script for Intelligent Textbooks
 
-Scans an MkDocs Material project to detect which features are implemented.
+Scans a Zensical or MkDocs Material project to detect which features are implemented.
 Outputs a JSON file with detection results that can be used to generate
 a feature-checklist.md file.
 
@@ -293,7 +293,7 @@ def generate_status_icon(detected: bool, partial: bool = False) -> str:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Detect features in an MkDocs Material intelligent textbook project"
+        description="Detect features in a Zensical or MkDocs Material intelligent textbook project"
     )
     parser.add_argument(
         "project_path",

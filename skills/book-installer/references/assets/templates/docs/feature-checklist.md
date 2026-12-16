@@ -1,6 +1,6 @@
 # Intelligent Textbook Feature Checklist
 
-This checklist helps authors and product managers understand what features are available in the MkDocs Material intelligent textbook ecosystem. For each feature, you'll see whether it's implemented in this book and how much effort it takes to add.
+This checklist helps authors and product managers understand what features are available in the Zensical (or MkDocs Material) intelligent textbook ecosystem. For each feature, you'll see whether it's implemented in this book and how much effort it takes to add.
 
 !!! note
     A level 2+ textbook is one that has rich interactivity but does not store any
@@ -31,7 +31,7 @@ An **intelligent textbook** goes beyond static text to include interactive simul
 
 ## Basic Features
 
-These features come by default with MkDocs Material or require minimal configuration.
+These features come by default with Zensical (or MkDocs Material) or require minimal configuration.
 
 | Feature | Status | Effort | Notes |
 |---------|--------|--------|-------|
@@ -67,7 +67,7 @@ These features make your content more engaging and easier to read.
 
 | Feature | Status | Effort | Notes |
 |---------|--------|--------|-------|
-| GLightBox (image zoom) | {glightbox} | Low | Click any image for lightbox popup; requires `mkdocs-glightbox` Python library |
+| GLightBox (image zoom) | {glightbox} | Low | Click any image for lightbox popup; built into Zensical; MkDocs requires the `mkdocs-glightbox` library |
 | KaTeX equation rendering | {katex} | Low | Display beautiful math equations; uses `\(...\)` for inline, `$$...$$` for display |
 | MathJax equation rendering | {mathjax} | Low | Alternative math rendering with broader LaTeX support |
 | Admonitions (callout boxes) | {admonitions} | Trivial | Colored boxes for notes, warnings, tips, and examples |
@@ -186,7 +186,7 @@ Most intelligent textbook features use free, open-source software.
 
 | Feature Category | License Cost | Notes |
 |------------------|--------------|-------|
-| MkDocs Material | Free (MIT) | Static site generator and theme |
+| Zensical (or MkDocs Material) | Free (MIT) | Static site generator and theme |
 | Python dependencies | Free | Pillow and CairoSVG for social preview images |
 | vis-network.js | Free (MIT) | JavaScript library for interactive graph diagrams |
 | p5.js | Free (LGPL) | JavaScript library for creative coding and simulations |

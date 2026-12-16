@@ -27,6 +27,9 @@ was closed as not reproducible — the behavior it described is what
 `mkdocs serve` does. The warning turns that silent confusion into one clear
 console message.
 
+**New books already have it.** The `init-textbook` scaffold (feature 0) ships
+the hook and its `hooks:` entry, so use this guide for older books.
+
 ## When to Use — and When Not To
 
 **Install it when both are true:**
@@ -58,7 +61,7 @@ Remove it when the transition ends (see [Removal](#removal)).
 
 ## Prerequisites
 
-- An existing MkDocs Material / Zensical project with a `mkdocs.yml`
+- An existing Zensical or MkDocs Material project with a `mkdocs.yml`
 - MkDocs **1.4 or newer** (the `on_startup` event it relies on was introduced
   in 1.4; on older versions the hook silently never fires)
 
@@ -86,13 +89,13 @@ load-bearing.
 
 **Check for an existing top-level `hooks:` key first.** MkDocs does not reject
 a duplicate key — the second `hooks:` silently replaces the first, so adding a
-second block would quietly drop the hooks already registered (verified). A book
-scaffolded by `init-textbook` already has one, for the social-preview hook, so
-*append* to it:
+second block would quietly drop the hooks already registered (verified). If the
+book has one, *append* to it (and if it lists `plugins/social_override.py`, note
+that Zensical skips that hook; see `social-media-preview.md`):
 
 ```yaml
 hooks:
-  - plugins/social_override.py            # already there (init-textbook scaffold)
+  - plugins/social_override.py            # already there (older scaffold)
   - hooks/mkdocs_serve_warning.py         # add this line
 ```
 
@@ -137,7 +140,7 @@ Never start `mkdocs serve` yourself — the author runs it in their own
 terminal. Verify without a server:
 
 ```bash
-# 1. The authoritative check still passes and prints no warning
+# 1. In the MkDocs env: the strict build still passes and prints no warning
 mkdocs build --strict -d "$(mktemp -d)" && echo "strict build OK"
 
 # 2. Fire MkDocs' own startup event as `serve` would (no server started)

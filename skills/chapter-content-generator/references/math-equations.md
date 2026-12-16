@@ -1,4 +1,4 @@
-# Rendering Equations in Mkdocs
+# Rendering Equations in Zensical (or MkDocs)
 
 It is easy to add complex equations to any chapter content.
 Our intelligent textbooks all come configured with the MathJax

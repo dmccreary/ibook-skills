@@ -1,4 +1,4 @@
-/* Quiz Functionality for MkDocs Material
+/* Quiz Functionality for Zensical / MkDocs Material
  * Add to mkdocs.yml:
  *   extra_javascript:
  *     - javascripts/quiz.js

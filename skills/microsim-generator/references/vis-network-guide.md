@@ -962,7 +962,7 @@ The `network.fit()` call after stabilization ensures nodes are centered within t
 
 ### 4. Cache Busting is Rarely the Real Problem
 
-When debugging vis-network MicroSims served by mkdocs, do not assume browser caching is the issue. mkdocs rebuilds files on each serve. Always check the browser console for JavaScript errors first — a runtime error that stops execution mid-function is a far more common cause of "nothing updates" bugs than stale cached files.
+When debugging vis-network MicroSims served by `zensical serve` (or `mkdocs serve`), do not assume browser caching is the issue. The server rebuilds files on each serve. Always check the browser console for JavaScript errors first — a runtime error that stops execution mid-function is a far more common cause of "nothing updates" bugs than stale cached files.
 
 **Tip:** Add a visible version number to the MicroSim UI during development to immediately confirm which code version is running, eliminating cache questions entirely.
 

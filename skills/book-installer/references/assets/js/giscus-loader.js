@@ -1,4 +1,4 @@
-/* Giscus Comments Loader for MkDocs Material
+/* Giscus Comments Loader for Zensical / MkDocs Material
  * Add to mkdocs.yml:
  *   extra_javascript:
  *     - javascripts/giscus-loader.js
@@ -42,7 +42,7 @@
     const content = document.querySelector('.md-content__inner');
     if (!content) return;
 
-    // Get configuration from MkDocs
+    // Get configuration from the generated site
     const config = getGiscusConfig();
     if (!config.repo || !config.repoId) {
       console.warn('Giscus: Missing required configuration (repo, repo_id)');
@@ -79,7 +79,7 @@
   }
 
   function getGiscusConfig() {
-    // Try to get config from MkDocs
+    // Try to get config from the generated site
     try {
       // MkDocs Material stores config in __md_get
       if (typeof __md_get !== 'undefined') {

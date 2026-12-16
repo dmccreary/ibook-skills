@@ -252,7 +252,7 @@ Template files live in this skill's `assets/concept-classifier/` directory:
 
 This quiz format primarily addresses **Application (Level 3)** - students must apply their knowledge of categories to analyze new scenarios they haven't seen before.
 
-## Integration with MkDocs
+## Integration with Zensical
 
 After creating the MicroSim, add it to `mkdocs.yml`:
 

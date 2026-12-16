@@ -13,7 +13,7 @@ A rubric of how the quality score is provided and this score should be shown to 
 ## Note on Terminology
 
 There are two types of metadata for a MicroSim.
-1. **yml header metadata:** - this metadata is inserted into the top of the index.md file.  This is to support the social image previews.  The mkdocs social_preview extension uses these fields.  The quality_score is also stored here.
+1. **yml header metadata:** - this metadata is inserted into the top of the index.md file.  This is to support the social image previews.  The textbook scaffold's theme override (`overrides/main.html`, Zensical or MkDocs) reads `image:`, `title:` and `description:` to emit the social preview tags.  The quality_score is also stored here.
 2. **:Dublin core metadata** - These metadata elements are ONLY stored in the `metadata.json` file.
 
 Do not mix these up!  Never put Dublin Core metadata into the yml headers.
@@ -180,8 +180,8 @@ If the user responds "y" or "yes":
 
 - **Preserve existing content**: Never remove or overwrite user content without explicit confirmation
 - **Maintain formatting consistency**: Use the same markdown style as existing content
-- **Add blank lines before lists**: MkDocs requires blank lines before markdown lists
-- **Use Title Case for headers**: Follow MkDocs Material theme conventions
+- **Add blank lines before lists**: Zensical (and MkDocs) require blank lines before markdown lists
+- **Use Title Case for headers**: Follow Material theme conventions
 - **Validate JSON syntax**: Ensure metadata.json is valid JSON before saving
 - **Test iframe paths**: Verify `main.html` path is correct relative to `index.md`
 

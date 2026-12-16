@@ -9,8 +9,9 @@ site
 ~$*
 ```
 
-The `site` is never checked into the main branch.  It is pushed to the gh-deploy branch by the
-`mkdocs gh-deploy` command.
+The `site` is never checked into the main branch.  For Zensical books (the default) a GitHub
+Actions workflow builds and publishes it.  Books still on MkDocs push it to the gh-pages branch
+with the `mkdocs gh-deploy` command.
 
 The `.cache` is for the social medial images and should not be in the main branch.
 .DS_Store is for the MacOS

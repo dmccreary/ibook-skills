@@ -122,7 +122,7 @@ Insert the pronounce button HTML immediately after the heading line, before
 the definition text. Use this exact HTML pattern:
 
 ```html
-<audio id="audio-SLUG" src="../audio/SLUG.mp3" preload="none"></audio>
+<audio id="audio-SLUG" src="RELATIVE-PATH/SLUG.mp3" preload="none"></audio>
 <button onclick="document.getElementById('audio-SLUG').play()" class="pronounce-btn">🔊 Pronounce</button> *PHONETIC-GUIDE*
 ```
 
@@ -131,8 +131,21 @@ The phonetic guide uses italics with the stressed syllable in ALL CAPS
 users can verify the pronunciation visually.
 
 **Adjust the relative path** (`src` attribute) based on the target file's
-location relative to `docs/audio/`. MkDocs uses directory URLs by default,
-so each page is served from a subdirectory (e.g., `glossary.md` becomes
+location relative to `docs/audio/`. The rule depends on the generator.
+
+**Zensical (default):** write the path relative to the Markdown source file.
+Zensical rewrites relative `src` paths to match the served URL, so adding the
+extra `../` yourself would break the link.
+
+| Target file | `src` to write |
+|---|---|
+| `docs/glossary.md` | `audio/SLUG.mp3` |
+| `docs/appendices/common-terms.md` | `../audio/SLUG.mp3` |
+| `docs/chapters/03-what-is-moss/index.md` | `../../audio/SLUG.mp3` |
+
+**MkDocs:** raw HTML paths are not rewritten, so write the path relative to
+the served URL. Directory URLs are the default, so each page is served from a
+subdirectory (e.g., `glossary.md` becomes
 `glossary/index.html`). Count directory levels from the page's served URL
 back to the site root, then append `audio/SLUG.mp3`. For example:
 
@@ -142,12 +155,12 @@ back to the site root, then append `audio/SLUG.mp3`. For example:
 | `docs/appendices/common-terms.md` | `/appendices/common-terms/` | `../../audio/SLUG.mp3` |
 | `docs/chapters/03-what-is-moss/index.md` | `/chapters/03-what-is-moss/` | `../../audio/SLUG.mp3` |
 
-**Example result in glossary.md:**
+**Example result in glossary.md** (Zensical path; MkDocs needs `../audio/`):
 
 ```markdown
 #### Bryophytes
 
-<audio id="audio-bryophytes" src="../audio/bryophytes.mp3" preload="none"></audio>
+<audio id="audio-bryophytes" src="audio/bryophytes.mp3" preload="none"></audio>
 <button onclick="document.getElementById('audio-bryophytes').play()" class="pronounce-btn">🔊 Pronounce</button> *BRY-oh-fytes*
 
 A division of non-vascular land plants that includes mosses, liverworts,

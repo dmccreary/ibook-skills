@@ -189,10 +189,10 @@ An admonition is another way to break up a wall of text.
 They should be used only occasionally. Try to not have
 more than one per page.
 
-Our intelligent textbooks use the MkDocs Material theme
+Our intelligent textbooks use the Material theme (Zensical, or MkDocs Material)
 which supports admonitions.
 
-Here are the admonition types supported by MkDocs Material:
+Here are the admonition types supported by the Material theme:
 
 ```markdown
 !!! note

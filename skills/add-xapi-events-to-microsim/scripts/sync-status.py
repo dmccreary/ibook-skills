@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Set `status: instrumented` on every MicroSim that carries xAPI event handling.
 
-The nav's status icon (MkDocs Material `status:` frontmatter, the book's `extra.status`)
+The nav's status icon (Material theme `status:` frontmatter, the book's `extra.status`)
 shows a sim's lifecycle: specified -> scaffolded -> implemented -> **instrumented**.
 "Instrumented" means the capability is PRESENT: main.html loads the runtime (lrs-sim.js)
 and the sim's code calls LRSSim.create. It says nothing about whether the book or the

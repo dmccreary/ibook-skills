@@ -93,7 +93,7 @@ This adds the social media preview metadata and contributes 10 points toward the
 **Solutions:**
 1. The `bk-capture-screenshot` script waits 3 seconds by default; for complex visualizations, pass a longer delay as the second argument
 2. Check the script output for `JS error:` lines — it prints the first few uncaught JavaScript errors from the page
-3. Verify the visualization works under `mkdocs serve` in a browser
+3. Verify the visualization works under `zensical serve` in a browser
 
 ### Playwright not found error
 
@@ -101,7 +101,7 @@ This adds the social media preview metadata and contributes 10 points toward the
 
 **Solutions:**
 1. Install it: `pip install playwright && playwright install chromium`
-2. Or activate the conda env that already has it (e.g., `conda activate mkdocs`)
+2. Or activate the conda env that already has it (e.g., `conda activate mkdocs`; the separate `zensical` env may not include Playwright)
 3. Or set `BK_PYTHON` to a `python3` that can `import playwright`
 
 If Playwright is installed but its Chromium download is missing, the script falls back to Google Chrome automatically.
@@ -119,7 +119,7 @@ If Playwright is installed but its Chromium download is missing, the script fall
 
 The `bk-capture-screenshot` script serves the MicroSim from a temporary Python HTTP server on `127.0.0.1` instead of opening it as `file://`. Headless Chromium blocks `fetch()` of `file://` URLs, so MicroSims that load `data.json` (like the vis-network template) would otherwise render empty.
 
-The server root is the git repository that contains the MicroSim (or two directories above it outside git), so relative links such as `../../img/logo.png` resolve the same way they do under `mkdocs serve`. The server stops when the capture finishes.
+The server root is the git repository that contains the MicroSim (or two directories above it outside git), so relative links such as `../../img/logo.png` resolve the same way they do under `zensical serve`. The server stops when the capture finishes.
 
 ## Technical Details
 
@@ -146,7 +146,7 @@ This differs from using a generic name like `preview.png` because:
 
 The screenshot is 800 pixels wide by the height argument (default 600):
 
-- **Width (800px):** Close to the MkDocs Material content column, so the layout matches the embedded iframe
+- **Width (800px):** Close to the Material theme content column, so the layout matches the embedded iframe
 - **Height:** Pass the iframe height from `index.md` so the image shows exactly what readers see
 - **File Size:** Produces reasonably sized PNG files (typically 20-100KB)
 

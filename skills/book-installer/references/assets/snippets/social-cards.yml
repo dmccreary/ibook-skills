@@ -1,5 +1,8 @@
-# Social Media Cards for MkDocs Material
+# Social Media Cards for Zensical / MkDocs Material
 # Copy these sections into your mkdocs.yml
+#
+# MkDocs only: Zensical does not support the social plugin yet. For Zensical,
+# use the theme override in references/social-media-preview.md.
 #
 # Prerequisites:
 #   pip install pillow cairosvg

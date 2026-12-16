@@ -75,7 +75,7 @@ Structure your data with rows and columns:
 
 ### 2. style.css - Light Theme Styling
 
-Use aliceblue background with dark text for MkDocs consistency:
+Use aliceblue background with dark text for Zensical theme consistency:
 
 ```css
 body {
@@ -238,9 +238,9 @@ document.addEventListener('DOMContentLoaded', init);
 </html>
 ```
 
-## Compact Layout for MkDocs Iframe
+## Compact Layout for Zensical Iframe
 
-MkDocs content area is typically 750-800px wide. Use these compact settings:
+The Zensical (or MkDocs Material) content area is typically 750-800px wide. Use these compact settings:
 
 ```css
 body { padding: 10px; }
@@ -341,4 +341,4 @@ See `ethics-course/docs/sims/fairness-frameworks/` for a complete working exampl
 - 6 rows (cultural traditions) × 5 columns (dimensions)
 - Emphasis-coded cells
 - Sliding detail panel with descriptions and examples
-- Light theme matching MkDocs styling
+- Light theme matching Zensical styling

@@ -52,7 +52,7 @@ Use the faq-template.md in the skill references section as your template.
 
     - Section headers change during content editing
     - Anchors are case-sensitive and whitespace-sensitive
-    - MkDocs anchor auto-generation is unpredictable
+    - Auto-generated anchors (Zensical or MkDocs) are unpredictable
     - Broken anchors cause build warnings and confuse users
 
     ✅ **Correct:** `[See Ohm's Law](chapters/02-ohms-law/index.md)`
@@ -338,7 +338,7 @@ Generate `docs/faq.md` with proper structure:
 NEVER add anchor fragments (`#section-name`) to links. Anchors break frequently because:
 - Section headers change during editing
 - Anchors are case-sensitive and whitespace-sensitive
-- MkDocs anchor generation is unpredictable
+- Anchor generation (Zensical or MkDocs) is unpredictable
 - Broken anchors cause build warnings and confuse users
 
 ✅ **Correct:** `[Ohm's Law](chapters/02-ohms-law/index.md)`

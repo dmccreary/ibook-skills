@@ -59,12 +59,13 @@ bar, and always use Markdown image syntax with `attr_list` — never a raw HTML
   From `docs/chapters/01-intro/index.md` that is `../../img/mascot/`. From a
   non-index page such as `docs/learning-graph/mascot-test.md` it is
   `../img/mascot/`.
-- **Raw HTML `<img src>`** is passed through verbatim, so it must be relative
-  to the **rendered URL** — `../../img/mascot/` for both pages above.
+- **Raw HTML `<img src>`** depends on the generator, which is why it is not
+  used. Zensical rewrites it like a Markdown path (relative to the source
+  file). MkDocs passes it through verbatim (relative to the rendered URL).
 
 Getting this wrong produces a page that displays correctly but emits a
 "target is not found among documentation files" warning that fails
-`mkdocs build --strict`.
+`zensical build --strict` (or `mkdocs build --strict`).
 
 ## Placement Rules
 

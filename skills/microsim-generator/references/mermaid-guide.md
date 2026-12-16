@@ -8,9 +8,9 @@ for placement in a narrow region of a textbook using an iframe. Use this skill w
 
 ## Overview
 
-Generate simple minimalist but colorful interactive workflow diagrams using Mermaid.js for intelligent textbooks. Creates complete MicroSim packages with standalone HTML files, MkDocs integration, and Dublin Core metadata. Each diagram features colorful node backgrounds, 16-point fonts for optimal readability, and follows the educational MicroSim pattern.
+Generate simple minimalist but colorful interactive workflow diagrams using Mermaid.js for intelligent textbooks. Creates complete MicroSim packages with standalone HTML files, Zensical integration, and Dublin Core metadata. Each diagram features colorful node backgrounds, 16-point fonts for optimal readability, and follows the educational MicroSim pattern.
 
-Because this skill is part of the workflow for creation of textbooks using mkdocs, the design goal
+Because this skill is part of the workflow for creation of textbooks using Zensical (or MkDocs), the design goal
 is to create simple unadorned diagrams without any complex padding, borders or decoration.  This is
 because our focus is to educate, not entertain and show off our ability to do rounded corners and gradient shading.
 
@@ -341,7 +341,7 @@ Copy `assets/templates/mermaid/metadata-template.json` and replace placeholders:
 }
 ```
 
-### Step 5: Update MkDocs Navigation
+### Step 5: Update Zensical Navigation
 
 Add the new diagram to the textbook's navigation in `mkdocs.yml`:
 
@@ -381,7 +381,7 @@ Perform quality checks:
 
 ```bash
 cd /docs
-mkdocs serve
+zensical serve
 # Navigate to http://localhost:8000/sims/[diagram-name]/
 ```
 
@@ -400,7 +400,7 @@ Files generated:
 ✓ main.html - Standalone interactive diagram with 2/3 + 1/3 layout
 ✓ style.css - Layout and styling (customizable)
 ✓ script.js - Hover interaction logic
-✓ index.md - MkDocs integration page
+✓ index.md - Zensical integration page
 ✓ metadata.json - Dublin Core metadata
 
 Features:
@@ -416,7 +416,7 @@ The diagram illustrates: [brief description]
 
 To view:
 1. Standalone: Open /docs/sims/[diagram-name]/main.html
-2. In textbook: Run `mkdocs serve` and navigate to the page
+2. In textbook: Run `zensical serve` and navigate to the page
 
 Next steps:
 - Add navigation link in mkdocs.yml
@@ -600,7 +600,7 @@ After rendering, verify the full workflow is visible (especially bottom branches
 
 | Location | Typical value | Notes |
 |----------|--------------|-------|
-| `index.md` iframe `height` attribute | e.g. `1850px` | What MkDocs embeds |
+| `index.md` iframe `height` attribute | e.g. `1850px` | What Zensical embeds |
 | `.container` height in `main.html` CSS | iframe − 10px | Prevents inner scrollbar |
 | `#panelWrap` height in `main.html` CSS | container − ~50px | Accounts for legend + h3 above it |
 
@@ -887,7 +887,7 @@ Located in `assets/templates/mermaid/`:
 - **`style.css`**: All styling for layout, info panel, and hover effects (easily customizable)
 - **`script.js`**: Hover interaction logic with robust Mermaid polling
 - **`software-lifecycle-example.html`**: Complete working example with all patterns implemented
-- **`index-template.md`**: MkDocs integration template with YAML frontmatter
+- **`index-template.md`**: Zensical integration template with YAML frontmatter
 - **`metadata-template.json`**: Dublin Core metadata template
 
 ### External Resources

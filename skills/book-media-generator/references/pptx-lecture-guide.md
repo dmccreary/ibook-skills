@@ -21,7 +21,7 @@ This means:
 ## When to Use This Skill
 
 Use when:
-- An intelligent textbook exists (MkDocs project with chapters, course-description.md, learning graph)
+- An intelligent textbook exists (Zensical or MkDocs project with chapters, course-description.md, learning graph)
 - The user wants a lecture presentation for live delivery
 - The user wants to convert textbook content into a slide deck
 - The user says "create a presentation", "make slides", "build a deck", "lecture slides"

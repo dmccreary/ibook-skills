@@ -14,7 +14,7 @@ This guide generates a comprehensive `docs/about.md` page designed to establish 
 
 ## Prerequisites
 
-- Existing MkDocs Material project with mkdocs.yml
+- Existing Zensical (or MkDocs Material) project with mkdocs.yml
 - `docs/course-description.md` (for subject context and audience)
 - Learning graph generated (for concept/chapter counts)
 - Author information available
@@ -336,7 +336,7 @@ If the project already has an About entry in nav, no change is needed.
 
 After generating the file:
 
-1. Confirm `docs/about.md` exists and renders correctly with `mkdocs serve`
+1. Confirm `docs/about.md` exists and renders correctly with `zensical serve` (or `mkdocs serve`)
 2. Check that all internal links resolve (learning graph, contact, license, chapter 1)
 3. Verify the headshot image path is correct (if author photo is included)
 4. Verify the mascot image path is correct (if mascot section is included)
@@ -362,4 +362,4 @@ After generating the file:
 - `home-page-template.md` - Home page with cover image and social metadata
 - `learning-mascot.md` - Design and implement the pedagogical mascot
 - `instructors-guide.md` - Comprehensive teacher's guide
-- `init-textbook.md` - Bootstrap the MkDocs project structure (feature 0)
+- `init-textbook.md` - Bootstrap the Zensical project structure (feature 0)

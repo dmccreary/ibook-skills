@@ -23,7 +23,7 @@ that claim.
 
 ## Prerequisites
 
-- An MkDocs Material intelligent textbook project with chapters in `docs/chapters/`
+- A Zensical (or MkDocs Material) intelligent textbook project with chapters in `docs/chapters/`
 - Each chapter directory has an `index.md` file
 - Python 3.8+
 - The `textstat` library: `pip install textstat`
@@ -63,7 +63,7 @@ Add the report to `mkdocs.yml` under the Learning Graph section:
 ### Step 4: Verify
 
 ```bash
-mkdocs serve
+zensical serve   # the user runs this; `mkdocs serve` for MkDocs books
 # Visit http://127.0.0.1:8000/<project-name>/learning-graph/chapter-reading-levels/
 ```
 

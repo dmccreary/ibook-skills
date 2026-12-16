@@ -5,7 +5,7 @@
 > **articles**, and scales down to a single inline diagram when that is all the
 > user needs.
 
-This guide produces a complete, working multi-CLD article for an MkDocs Material site. The output is a set of files that together render an article where each section discusses one feedback loop and shows it as an interactive draggable diagram, building up to a full-system view at the end.
+This guide produces a complete, working multi-CLD article for a Zensical (or MkDocs Material) site. The output is a set of files that together render an article where each section discusses one feedback loop and shows it as an interactive draggable diagram, building up to a full-system view at the end.
 
 ## What the user gets
 
@@ -49,7 +49,7 @@ If the user wants a single CLD as a **standalone MicroSim** (its own `docs/sims/
 
 4. **Generate one JSON per loop.** Read [cld-json-schema.md](cld-json-schema.md) and [cld-layout-templates.md](cld-layout-templates.md). Use the 3-node triangle template for simple loops, 4-node diamond for richer ones, hub-and-spoke for the full system.
 
-5. **Write the article.** Follow [cld-article-structure.md](cld-article-structure.md) — frontmatter, lead, anchor example, R-loops, B-loops, status table, full system, leverage point, signals, bottom line. Required `<style>` and `<script src="../cld-inline.js">` block at the bottom.
+5. **Write the article.** Follow [cld-article-structure.md](cld-article-structure.md) — frontmatter, lead, anchor example, R-loops, B-loops, status table, full system, leverage point, signals, bottom line. Required `<style>` and `<script src="cld-inline.js">` block at the bottom (on MkDocs the script `src` is `../cld-inline.js`).
 
 6. **Update `mkdocs.yml`.** Add a nav entry for the new article. If `cld-viewer/index.md` doesn't exist yet, add it under MicroSims.
 
@@ -115,7 +115,7 @@ That's 8–10 diagrams total, matching the reference Winner-Takes-All article. I
 - **Do not use mermaid, ASCII art, or static images** for the loops. The whole point of this guide is interactive vis-network diagrams readers can drag.
 - **Do not soften the `border: 2px solid blue`** on iframes or `.cld-inline` divs. It's the project-wide MicroSim standard signaling interactive content. See [cld-pitfalls.md](cld-pitfalls.md) #8.
 - **Do not modify the global `iframe` CSS rule** in `extra.css` to "look nicer." Same reason.
-- **Do not skip the `<script src="../cld-inline.js">` tag** at the bottom of the article. Without it, every `<div class="cld-inline">` is an empty bordered box.
+- **Do not skip the `<script src="cld-inline.js">` tag** at the bottom of the article. Without it, every `<div class="cld-inline">` is an empty bordered box.
 - **Do not ship a CLD without `?edit=true` support**, and do not let learners drag nodes in a standalone CLD MicroSim. Lock with `dragNodes: EDIT`. See [cld-edit-mode.md](cld-edit-mode.md).
 - **Do not hard-code the nodes and edges in the `.js`** of a standalone CLD. Keep them in `<id>-cld.json` so the edit-mode export is a drop-in replacement for the file.
 

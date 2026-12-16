@@ -189,11 +189,11 @@ This serves as a consolidated attribution block for all images in the chapter, m
 
 ### Step 7: Build and Verify
 
-Run `mkdocs build` (or the project's build command) to verify:
+Run `zensical build` (or `mkdocs build` for an MkDocs project) to verify:
 
 - No broken image paths
 - Images render at correct locations
-- GLightbox (if installed) enables click-to-zoom
+- GLightbox (if enabled) provides click-to-zoom
 - Page load time is reasonable
 
 ## License Compatibility Quick Reference

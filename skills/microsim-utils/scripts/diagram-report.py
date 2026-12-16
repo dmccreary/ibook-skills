@@ -361,7 +361,7 @@ class ReportGenerator:
         for element in sorted(self.elements, key=lambda e: (e.chapter_num, e.element_title)):
             bloom_str = ', '.join(element.bloom_levels)
             # Create link to chapter section with "Diagram:" prefix
-            # MkDocs anchor: lowercase, spaces to hyphens, remove most punctuation except hyphens
+            # Zensical/MkDocs anchor: lowercase, spaces to hyphens, remove most punctuation except hyphens
             anchor_text = f"diagram-{element.element_title}"
             anchor = anchor_text.lower().replace(' ', '-').replace('/', '-').replace('(', '').replace(')', '').replace(',', '').replace('.', '').replace(':', '')
             # Clean up multiple consecutive hyphens
@@ -411,7 +411,7 @@ class ReportGenerator:
 
             for element in sorted(elements, key=lambda e: e.element_title):
                 # Create link to chapter section
-                # MkDocs anchor: lowercase, spaces to hyphens, remove most punctuation except hyphens
+                # Zensical/MkDocs anchor: lowercase, spaces to hyphens, remove most punctuation except hyphens
                 anchor_text = f"diagram-{element.element_title}"
                 anchor = anchor_text.lower().replace(' ', '-').replace('/', '-').replace('(', '').replace(')', '').replace(',', '').replace('.', '').replace(':', '')
                 # Clean up multiple consecutive hyphens

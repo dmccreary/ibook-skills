@@ -54,7 +54,7 @@ ConceptID. Don't silently ship the slug as if it were a real id.
 ## Verifying
 
 `check-xapi.py` works on sims, not on rendered site pages. Build the site
-(`mkdocs build -d <scratch>/site`), open a quiz page from the build, and read
+(copy the book to a scratch folder and run `zensical build` there, since Zensical has no `--site-dir`; on MkDocs, `mkdocs build -d <scratch>/site`), open a quiz page from the build, and read
 `LRSLite.statements` after answering. Alternatively, reuse the fixture approach in
 `learning-record-store/tests/test_microsim_compact_xapi.py`
 (`test_quiz_answers_pass_through_with_a_log_but_no_mode_switch`).

@@ -24,7 +24,7 @@ This skill helps users design and implement a pedagogical agent — a visual mas
 
 ## Prerequisites
 
-- Existing MkDocs Material project (use `init-textbook.md` — feature 0 — first if needed)
+- Existing Zensical (or MkDocs Material) project (use `init-textbook.md` — feature 0 — first if needed)
 - Access to an AI image generator (ChatGPT/DALL-E, Midjourney, Stable Diffusion, or similar)
 - Course description or learning graph to inform mascot theme
 
@@ -446,7 +446,7 @@ Create or append to `docs/css/mascot.css`:
 }
 
 /* ---- Shared base for all mascot admonitions ---- */
-/* Override MkDocs Material's default smaller admonition font size
+/* Override the Material theme's default smaller admonition font size
    so mascot admonition text matches the body text exactly. */
 .md-typeset .admonition.mascot-welcome,
 .md-typeset .admonition.mascot-thinking,
@@ -553,7 +553,7 @@ Create or append to `docs/css/mascot.css`:
   color: white;
 }
 
-/* ---- Title: left-align text, remove default MkDocs icon completely ---- */
+/* ---- Title: left-align text, remove default theme icon completely ---- */
 .md-typeset [class*="mascot-"] > .admonition-title,
 .md-typeset [class*="mascot-"] > summary {
   text-align: left;
@@ -583,7 +583,7 @@ Create or append to `docs/css/mascot.css`:
 
 - **Never** put mascot icons in the admonition title bar (no `::before` pseudo-elements with mascot images)
 - **Always** place mascot images in the admonition body using Markdown image syntax: `![alt](path){ class="mascot-admonition-img" }` — never HTML `<img>` tags
-- The title bar is clean text only — the default MkDocs icon is hidden via `display: none`
+- The title bar is clean text only — the default theme icon is hidden via `display: none`
 - **Contrast-check each pose image against its admonition background before finalizing colors.** Open the PNG and look for fine pale details — confetti sparkles, glow, LED highlights, thin white outlines. If the pose has pale elements (the celebration pose almost always does), the admonition background must be dark enough that those details remain visible; flip the body text color to a light shade to compensate. If the pose is mostly dark or saturated, a light pastel background is fine. The celebration CSS block above is the canonical example of the dark-background treatment.
 
 #### Step 5b: Register the CSS in mkdocs.yml
@@ -612,22 +612,23 @@ Authors use standard admonition syntax with the custom types. The mascot image i
 
 **IMPORTANT: Image paths** — Markdown and raw HTML use *different* base
 directories, and getting this wrong produces a page that looks correct in the
-browser but fails `mkdocs build --strict`.
+browser but fails a strict build (`zensical build --strict`).
 
-- **Markdown images** — `![alt](path){ class="..." }` — are resolved by MkDocs
-  relative to the **source `.md` file's directory**, and MkDocs then rewrites
+- **Markdown images** — `![alt](path){ class="..." }` — are resolved
+  relative to the **source `.md` file's directory**, and the generator then rewrites
   them for the rendered URL. Count directories from the markdown file to
   `docs/img/mascot/`. From `docs/chapters/01-intro/index.md` that is
   `../../img/mascot/`; from `docs/learning-graph/mascot-test.md` it is
   `../img/mascot/`.
-- **Raw HTML `<img src>`** is passed through verbatim — MkDocs never rewrites
-  it — so it must be relative to the **rendered page URL**. Both of the pages
-  above render two levels deep, so both need `../../img/mascot/`.
+- **Raw HTML `<img src>`** depends on the generator. Zensical rewrites it the
+  same way as a Markdown path, so it is source-relative. MkDocs never rewrites
+  it, so there it must be relative to the **rendered page URL**
+  (`../../img/mascot/` for both pages above).
 
-The two rules coincide for a chapter `index.md` (both give `../../`), which is
+Under MkDocs the two raw-HTML and Markdown rules coincide for a chapter `index.md` (both give `../../`), which is
 why the discrepancy only shows up on a non-index page such as
 `learning-graph/mascot-test.md`. Writing `../../` in the Markdown there still
-renders correctly — MkDocs leaves the unresolvable path alone — but it emits a
+renders correctly under MkDocs — it leaves the unresolvable path alone — but it emits a
 "target is not found among documentation files" warning that breaks a strict
 build.
 
@@ -784,7 +785,7 @@ wrong.
 After setup, verify the mascot works correctly:
 
 ```bash
-mkdocs serve
+zensical serve   # the user runs this; `mkdocs serve` for MkDocs books
 ```
 
 Check the following:
@@ -817,13 +818,14 @@ Keep its two-part structure intact:
    test grid with admonitions; both sections are required.
 
 **IMPORTANT:** This page mixes the two path conventions, and they differ here.
-Raw HTML `<img src>` and `data-src` attributes must use `../../img/mascot/`
-(relative to the rendered URL `learning-graph/mascot-test/index.html`, since
-MkDocs passes raw HTML through untouched). The seven Markdown admonition
+The `data-src` attributes use `../../img/mascot/` (relative to the rendered URL
+`learning-graph/mascot-test/index.html`, since no generator rewrites them), and
+the page's script copies them into the swatch `<img>` tags. Don't add a raw
+`src` to those tags: Zensical and MkDocs would resolve it differently. The seven Markdown admonition
 images must use `../img/mascot/` (relative to the source file
-`docs/learning-graph/mascot-test.md`, which MkDocs rewrites to `../../` on
-output). Using `../../` in the Markdown renders fine but emits a
-"target is not found" warning that fails `mkdocs build --strict`.
+`docs/learning-graph/mascot-test.md`, which the generator rewrites to `../../`
+on output). Using `../../` in the Markdown renders fine but emits a
+"target is not found" warning that fails a strict build.
 
 If any trim test reports a margin other than `4/4/4/4`, rerun the trimmer with
 the exact image path and regenerate the page:
@@ -910,13 +912,13 @@ or other instructor-facing content does not use the mascot described in CONTENT-
 
 1. Verify images exist in `docs/img/mascot/`
 2. Check file names match exactly (case-sensitive)
-3. Verify path depth, remembering that Markdown and raw HTML differ:
-   Markdown `![](...)` counts from the **source `.md` file**, raw HTML
-   `<img src>` counts from the **rendered URL**
+3. Verify path depth: Markdown `![](...)` counts from the **source `.md`
+   file**. Raw HTML `<img src>` does too under Zensical, but counts from the
+   **rendered URL** under MkDocs
 4. Markdown in `docs/chapters/01-intro/index.md` → `../../img/mascot/`
 5. Markdown in `docs/learning-graph/mascot-test.md` → `../img/mascot/`
-6. Raw HTML on either of those pages → `../../img/mascot/`
-7. If `mkdocs build` warns "target is not found among documentation files" for
+6. Raw HTML under MkDocs on either of those pages → `../../img/mascot/`
+7. If the build warns "target is not found among documentation files" for
    an image that nonetheless displays correctly, a Markdown image is using the
    rendered-URL depth instead of the source-file depth
 
@@ -926,7 +928,7 @@ or other instructor-facing content does not use the mascot described in CONTENT-
 2. Check browser dev tools for CSS loading errors
 3. Ensure admonition type matches exactly (e.g., `mascot-welcome`, not `mascot_welcome`)
 4. Verify `md_in_html` is in `markdown_extensions` (required for `<img>` tags inside admonitions)
-5. Clear browser cache and rebuild: `mkdocs build --clean`
+5. Clear browser cache and rebuild: `zensical build --clean`
 
 ### Mascot Images Too Large/Small
 

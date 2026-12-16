@@ -34,7 +34,7 @@ add, this guide says *how* to add it safely.
    for wide landscape screens. If you see `navigation.tabs` in
    `theme.features`, tell the user to remove it.
 6. **Verify after editing.** Confirm no nav entry points at a file that does
-   not exist (`mkdocs build --strict` catches this).
+   not exist (`zensical build --strict` or `mkdocs build --strict` catches this).
 
 ## Conventional Placement
 

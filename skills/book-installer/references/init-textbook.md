@@ -6,8 +6,9 @@
 ## Purpose
 
 This skill drops a complete, sensible default scaffold into an empty (or
-nearly empty) project directory so the user can run `mkdocs serve` and see a
-working intelligent textbook within minutes. The scaffold matches the
+nearly empty) project directory so the user can run `zensical serve` and see a
+working intelligent textbook within minutes. The book is built with **Zensical**,
+which reads the same `mkdocs.yml` (MkDocs remains an alternative). The scaffold matches the
 consensus pattern across our recent textbooks (cybersecurity, networking,
 information-systems, ancient-history, statistics-course, token-efficiency,
 quantum-computing, world-history, intelligent-textbooks, book-mascots) so the
@@ -17,7 +18,8 @@ The scaffold is intentionally **minimal-but-complete**: it ships only the
 features that every recent textbook ends up using anyway (search, code copy,
 admonitions, math via arithmatex, side navigation, CC BY-NC-SA license, the
 intelligent-textbook URI scheme, the glightbox image lightbox, **a `cover.png`
-plus the social-override hook that swaps in that cover for the home page**).
+plus a theme override that advertises that cover in the home page's social
+preview tags**, and a GitHub Actions workflow that deploys the site).
 Everything else — mascots, slide viewer, learning graph viewer, custom 404,
 Cairo-based per-page social cards, Google Analytics, comments, kanban, etc. —
 is left commented out or
@@ -39,7 +41,7 @@ Trigger this skill when the user says any of:
 - "create a new textbook"
 - "scaffold a new book"
 - "start a new intelligent textbook"
-- "set up a new mkdocs textbook project"
+- "set up a new zensical textbook project" / "set up a new mkdocs textbook project"
 - "I'm in an empty directory and want to start a book about X"
 
 Do **not** trigger when:
@@ -55,16 +57,20 @@ Relative to the project root the user is in:
 
 ```
 <project-root>/
-├── .gitignore                     # Python, MkDocs, OS, and editor ignores
+├── .github/
+│   └── workflows/
+│       └── docs.yml               # builds with Zensical, deploys to GitHub Pages
+├── .gitignore                     # Python, Zensical/MkDocs, OS, and editor ignores
 ├── {{REPO_NAME}}.code-workspace   # VS Code workspace file
 ├── mkdocs.yml                     # rendered from assets/init-textbook/mkdocs.yml
-├── .gitignore                     # Python / MkDocs / OS / editor ignore patterns
 ├── AGENTS.md                      # agent instructions — the single source of truth
 ├── CLAUDE.md                      # contains only `@AGENTS.md` (one line, no other content)
 ├── CONTENT-GENERATION-GUIDE.md    # read-before-generating rules: CIS-driven word-count
 │                                   # targets, anti-padding, MicroSim, and Markdown rules
-├── plugins/
-│   └── social_override.py         # MkDocs hook: per-page og:image / twitter:image override
+├── overrides/
+│   └── main.html                  # theme override: per-page og:image / twitter:image tags
+├── hooks/
+│   └── mkdocs_serve_warning.py    # MkDocs-only guard: warns on `mkdocs serve`
 └── docs/
     ├── index.md                   # home page
     ├── about.md                   # audience + how to read
@@ -191,12 +197,17 @@ Proceed? (yes/no)
 
 Create the directory tree shown above with `mkdir -p`. Then copy each file
 from `assets/init-textbook/` into the project, performing placeholder
-substitution on the text files.
+substitution on the text files. Include the hidden files (`.gitignore` and
+`.github/workflows/docs.yml`); a `cp assets/init-textbook/*` glob skips them,
+so use `cp -R assets/init-textbook/. <project-root>/`.
 
 For text files, do a simple in-place substitution of every `{{VAR}}` token
 (e.g. `{{SITE_NAME}}`, `{{SITE_DESCRIPTION}}`, etc.) with the value gathered
 in Step 2. Use a small inline `sed` or Python step — do not require any
-external dependencies.
+external dependencies. Leave `overrides/main.html` and
+`.github/workflows/docs.yml` unchanged: their `{{ ... }}`, `{% ... %}` and
+`${{ ... }}` expressions are template and Actions syntax. Replace only the
+tokens listed in the inputs table.
 
 For `docs/img/license.png` and `docs/img/cover.png`, copy the binaries as-is
 (no substitution). Exclude image files from the substitution pass — running a
@@ -231,7 +242,7 @@ the failure is silent — you get a valid-looking `mkdocs.yml` with
 always assert that no tokens remain and no values are blank:
 
 ```bash
-grep -rn '{{[A-Z_]*}}' . --exclude-dir=.git || echo "no placeholders left"
+grep -rn '{{[A-Z_]*}}' . --exclude-dir=.git --exclude-dir=site || echo "no placeholders left"
 grep -nE "^(site_name|site_description|site_url):" mkdocs.yml
 
 # No asset should survive the copy still wearing its .template suffix.
@@ -243,47 +254,63 @@ find . -name '*.template' -not -path './.git/*' | grep . && echo "ERROR: unrenam
 
 ### Step 5 — Verify the result builds
 
-After scaffolding, suggest the user run:
+Zensical goes in its **own** Python environment (conda env `zensical`). Never
+install it into the env that holds `mkdocs-material`: their
+`pymdown-extensions` pins conflict. If the env is missing, suggest:
+
+```bash
+conda create -n zensical python=3
+conda activate zensical
+pip install zensical
+```
+
+Then build:
+
+```bash
+conda activate zensical
+zensical build --strict
+```
+
+`--strict` aborts on warnings, so it catches broken nav links right away. The
+scaffold is designed to pass with no chapter content yet, because every nav
+entry that points at a not-yet-generated file is left commented out. The
+lightbox and search are built into Zensical, so no plugin installs are needed.
+
+Confirm the theme override is wired correctly by checking the built home page's
+social tags:
+
+```bash
+grep -oE '(og|twitter):image" content="[^"]*"' site/index.html
+# expect: both URLs are absolute and end with /img/cover.png
+```
+
+If the tags are missing, check that `mkdocs.yml` has `custom_dir: overrides`
+under `theme:` and that `overrides/main.html` is at the project root, not under
+`docs/`. (The override only acts on pages that declare `image:` in frontmatter;
+the scaffold's `docs/index.md` does, so a clean scaffold passes on the home
+page.)
+
+Do **not** run `zensical serve` (or `mkdocs serve`) yourself — the user runs
+the server in their own terminal and watches it for rebuilds.
+
+**MkDocs alternative.** Only for someone who is staying on MkDocs, in the MkDocs
+env (not the Zensical one):
 
 ```bash
 pip install mkdocs mkdocs-material mkdocs-glightbox
 mkdocs build --strict
 ```
 
-`--strict` will catch broken nav links right away. The scaffold is designed
-to pass `--strict` with no chapter content yet, because every nav entry that
-points at a not-yet-generated file is left commented out.
+### Step 6 — Deployment and GitHub Pages settings
 
-Confirm the social-override hook is wired correctly by checking that the
-built home page's `og:image` and `twitter:image` point at the declared
-cover (not whatever Material's defaults emit):
+**Default route.** Push to `main`; `.github/workflows/docs.yml` runs
+`zensical build --clean` and publishes the site. There is no `gh-deploy` command
+in Zensical and no `gh-pages` branch. The repository's Pages setting must be
+**Settings → Pages → Source: GitHub Actions**. Changing that setting needs the
+user's confirmation, so tell them and ask. Set it before the first push, or
+re-run the workflow afterward.
 
-```bash
-grep -E '(og|twitter):image' site/index.html
-# expect: both URLs are absolute and end with /img/cover.png
-```
-
-If the URLs don't point at `cover.png`, the hook didn't load — re-check
-that `hooks:` is a top-level `mkdocs.yml` key (not nested under
-`plugins:`) and that `plugins/social_override.py` is at the project root,
-not under `docs/`. (The hook only acts on pages that declare `image:` in
-frontmatter; the scaffold's `docs/index.md` template does, so a clean
-scaffold will pass this check on the home page.)
-
-Do **not** run `mkdocs serve` yourself — per project CLAUDE.md, the user runs
-their own `mkdocs serve` in their terminal and watches it for rebuilds.
-
-### Step 6 — Guard against `gh-pages` becoming the default branch
-
-**This has happened twice before.** If `mkdocs gh-deploy` ever pushes the
-`gh-pages` branch to GitHub before `main` has been pushed there, GitHub can
-silently pick `gh-pages` as the repository's default branch — since as far
-as GitHub is concerned it's the only branch that exists yet. A repo whose
-default branch is `gh-pages` shows the built site (not the source) as the
-landing page, breaks the `edit_uri` links in `mkdocs.yml`, and confuses PR
-targeting.
-
-Run this check whenever a GitHub remote exists:
+**Default branch check.** Run this whenever a GitHub remote exists:
 
 ```bash
 gh repo view --json defaultBranchRef -q '.defaultBranchRef.name' 2>/dev/null
@@ -291,27 +318,29 @@ gh repo view --json defaultBranchRef -q '.defaultBranchRef.name' 2>/dev/null
 
 - No `gh` CLI, not authenticated, or no `origin` remote yet (brand-new local
   scaffold that hasn't been pushed) → skip silently, but tell the user this
-  check should be re-run the first time they push and deploy.
+  check should be re-run after the first push.
 - Result is `main` → fine, nothing to do.
-- Result is `gh-pages` (or anything other than `main`) → broken. Report it
-  plainly and **ask before fixing it** — changing a repository setting needs
-  explicit confirmation, the same as any other account-settings change:
+- Anything else → report it plainly and **ask before fixing it** — changing a
+  repository setting needs explicit confirmation:
 
   ```
-  ⚠️  This repo's default branch on GitHub is "gh-pages", not "main". This
-  usually happens when `mkdocs gh-deploy` pushed before `main` was ever
-  pushed. Want me to fix it? I'd run:
+  ⚠️  This repo's default branch on GitHub is "gh-pages", not "main".
+  Want me to fix it? I'd run:
     gh repo edit <owner>/<repo> --default-branch main
   ```
 
-  Only run `gh repo edit --default-branch main` after the user confirms.
   `main` must already exist as a remote branch for this to succeed — if
   `git push -u origin main` hasn't happened yet, do that first.
 
-**Prevention beats detection.** To keep this from recurring, always
-`git push -u origin main` *before* the first `mkdocs gh-deploy`, never
-after. If the user asks to deploy right after scaffolding, push `main` as
-part of that same request before running `gh-deploy`.
+**MkDocs alternative: guard against `gh-pages` becoming the default branch.**
+**This has happened twice before.** If `mkdocs gh-deploy` pushes the `gh-pages`
+branch to GitHub before `main` has been pushed there, GitHub can silently pick
+`gh-pages` as the repository's default branch, since it is the only branch that
+exists yet. Such a repo shows the built site (not the source) as the landing
+page, breaks the `edit_uri` links in `mkdocs.yml`, and confuses PR targeting.
+So always `git push -u origin main` *before* the first `mkdocs gh-deploy`. A
+book deployed this way also needs its Pages source set to the `gh-pages` branch,
+and should delete `.github/workflows/docs.yml` so the two routes don't compete.
 
 ### Step 7 — Print the next-steps menu
 
@@ -350,9 +379,6 @@ Scaffold complete. Next steps via book-installer features:
    36.  About page (richer)             (book-installer 36)
    38.  Reading level analysis          (book-installer 38)
 
-  Zensical transition (only if this book will be built with Zensical)
-   41.  MkDocs-serve warning            (book-installer 41)
-
 Then, when the course-description.md is filled in:
    - course-description-analyzer  (validate completeness)
    - learning-graph-generator     (build 200-concept DAG)
@@ -363,7 +389,8 @@ Then, when the course-description.md is filled in:
 ```
 
 The numbers match the book-installer feature checklist (Step 1 of SKILL.md)
-so the user can paste the number straight back into book-installer.
+so the user can paste the number straight back into book-installer. Feature 41
+(MkDocs-serve warning) is not listed because the scaffold already installs it.
 
 ## Why these defaults and not others
 
@@ -379,6 +406,17 @@ sensibly:
   up needing equations. Inline math is `\( ... \)` only, so prices like `$20`
   never trigger math. The renderer is a book-installer add (feature 5, KaTeX);
   until then LaTeX renders as plain text, which is harmless.
+- **Zensical is the default generator.** It is the successor to MkDocs from the
+  Material for MkDocs team and reads the same `mkdocs.yml`, so the config stays
+  usable with MkDocs. `theme.variant: classic` gives the Material look; MkDocs
+  ignores the key.
+- **Deployment is a GitHub Actions workflow.** Zensical has no `gh-deploy`, so
+  `.github/workflows/docs.yml` builds and publishes on every push to `main`.
+- **The MkDocs serve warning ships from birth.** MkDocs does not rewrite
+  relative `<iframe src>` paths the way Zensical does, so an accidental
+  `mkdocs serve` shows broken MicroSim frames. `hooks/mkdocs_serve_warning.py`
+  says so in the console. Zensical ignores `hooks:` entirely, so never put
+  page-output logic in a hook.
 - **`exclude_docs:` is populated up front.** Without it, every book ends up
   with `image-prompt*.md` and `TODO.md` files leaking into the search index
   and sitemap. The exclude block is small and cheap.
@@ -387,49 +425,31 @@ sensibly:
   is real.
 - **`generator: false` is on by default.** Every recent book sets this;
   no point omitting it from the scaffold.
-- **`watch:` lists `docs` and `mkdocs.yml`.** This makes `mkdocs serve`
-  reload on config edits, which is what the user expects.
-- **No `social` plugin in the default, but the social-override hook IS on.**
-  The `mkdocs-material[imaging]` `social` plugin needs `pip install
-  "mkdocs-material[imaging]"` plus a system-level Cairo install on macOS,
-  so it's left commented out — failing on first build is a worse experience
-  than a comment that says how to enable it. In its place, the scaffold
-  ships `plugins/social_override.py` (loaded via `hooks:`). The hook has
-  one job: when a page declares `image:` in its frontmatter, it overrides
-  that page's `og:image` and `twitter:image` with `site_url + image`.
-  Pages without `image:` are untouched — Material's default meta tags (and
-  the social plugin's generated card image, if enabled) pass through.
+- **No `watch:` block.** Zensical and MkDocs both watch `docs/` and the config
+  file already, and listing `mkdocs.yml` there broke builds on Zensical before
+  0.0.62.
+- **No `social` plugin in the default, but the theme override IS on.**
+  Zensical does not support the `social` plugin yet. Under MkDocs it needs
+  `pip install "mkdocs-material[imaging]"` plus a system-level Cairo install on
+  macOS, so it is left commented out. Instead, the scaffold ships
+  `overrides/main.html`, loaded by `theme.custom_dir`. It has one job: when a
+  page declares `image:` in its frontmatter, it adds `og:*` and `twitter:*`
+  tags for that page, with `site_url + image` as the image (an `image:` that
+  starts with `http` is used as is). Pages without `image:` are untouched.
 
-  This produces a clean two-mode behavior that matches author intent:
+  The scaffold's `docs/index.md` template declares `image: img/cover.png`, so
+  the home page unfurls with the book cover out of the box and verifies clean
+  against `~/.local/bin/bk-check-social-cover`.
 
-  1. **Social plugin enabled, no `image:` frontmatter on a page** →
-     crawlers see the per-page auto-generated `/assets/images/social/<page>.png`
-     card.
-  2. **Page declares `image:` frontmatter** → crawlers always see that
-     image, regardless of whether the social plugin is enabled. The
-     declared image wins over the generated card.
+  **Historical footgun:** earlier scaffolds did this with an MkDocs hook,
+  `plugins/social_override.py`, loaded via `hooks:`. Zensical silently ignores
+  `hooks:`, so those books lose their social tags when built with Zensical.
+  Replace the hook with the template override (see `social-media-preview.md`).
 
-  The scaffold's `docs/index.md` template declares `image: img/cover.png`,
-  so the home page unfurls with the book cover out of the box and verifies
-  clean against `~/.local/bin/bk-check-social-cover`. Chapter pages don't
-  declare `image:` and inherit whichever default is active.
-
-  **Historical footgun:** an earlier version of this template shipped a
-  broken `social_override.py` written as a `BasePlugin` class but loaded via
-  `hooks:`. MkDocs hooks expect top-level functions, not classes, so the
-  module imported with no effect and books had no Open Graph tags at all —
-  silently. The current template uses the top-level-function form
-  (`on_post_page(html, page, config, **kwargs)`). Don't refactor it back
-  into a class without also moving the load mechanism to `plugins:` + an
-  entry-point registration.
-
-  **Second historical footgun:** a later version of this hook tried to be
-  helpful by injecting all nine og:* / twitter:* tags on every page and
-  defaulting every page's image to `img/cover.png` site-wide. That
-  clobbered Material's own meta tags and forced the book cover onto every
-  chapter unfurl regardless of author intent. The current hook is
-  per-page-explicit: no `image:` in frontmatter means the hook is a
-  no-op.
+  **Second historical footgun:** a version of that hook injected tags on every
+  page and defaulted every page's image to `img/cover.png` site-wide, which
+  forced the book cover onto every chapter unfurl regardless of author intent.
+  Keep the override per-page-explicit: no `image:` in frontmatter means no-op.
 - **No mascot logo path baked in.** Several recent books point `theme.logo`
   at `img/mascot/neutral.png` — but only after the mascot exists. Pointing
   at a missing file breaks the build. The scaffold leaves `theme.logo`
@@ -513,7 +533,7 @@ How to use the vocabulary:
 The plumbing is already in place after `init-textbook` runs:
 
 - `mkdocs.yml` has `extra.status` declaring all five names with tooltip text.
-  Material won't render the indicator unless the name is registered here.
+  The theme won't render the indicator unless the name is registered here.
 - `docs/css/extra.css` defines a `--md-status--<name>` CSS custom property for each
   name, holding an inline SVG data URI. Its `:after` rules paint them red, orange,
   blue, teal and green, and its `:hover:after` rules use darker shades of the same
@@ -551,13 +571,13 @@ files in sync — adding only one half is the failure mode.
 - **Do not enable plugins that need extra pip installs by default.**
   Default-enabled `social` plugin would fail-on-first-build for any user
   without Cairo installed. Users hate "fresh project doesn't build."
-  The one exception is `glightbox`: it is a pure-Python package (built into
-  Zensical), so Step 5 installs `mkdocs-glightbox` alongside MkDocs.
+  The one exception is `glightbox`: it is built into Zensical, and for MkDocs
+  it is a pure-Python package (`mkdocs-glightbox`).
 - **The default branch is always `main` — never `master` or `gh-pages`.**
   Two independent paths lead to a wrong default: `git init` still creates
   `master` on any system without `init.defaultBranch` set (caught in
-  Step 2), and a `mkdocs gh-deploy` that runs before `main` has ever been
-  pushed lets GitHub adopt `gh-pages` as the default (caught in Step 6).
+  Step 2), and, on the MkDocs alternative, a `mkdocs gh-deploy` that runs
+  before `main` has ever been pushed lets GitHub adopt `gh-pages` as the default (caught in Step 6).
   Both checks are load-bearing — neither one covers the other case.
   Renaming a local branch and changing a remote's default branch are both
   shared-state edits: report the problem and get confirmation first.
@@ -568,12 +588,15 @@ files in sync — adding only one half is the failure mode.
 book-installer/
 └── assets/
     └── init-textbook/
-        ├── .gitignore                         # Python, MkDocs, OS, editor ignores
+        ├── .github/workflows/docs.yml         # Zensical build + GitHub Pages deploy
+        ├── .gitignore                         # Python, Zensical/MkDocs, OS, editor ignores
         ├── project.code-workspace             # VS Code workspace (renamed to {{REPO_NAME}}.code-workspace)
         ├── mkdocs.yml                         # the main config template
         ├── AGENTS.md.template                 # → AGENTS.md; {{SITE_NAME}}/{{REPO_NAME}} substituted
         ├── CLAUDE.md.template                 # → CLAUDE.md; verbatim one-liner `@AGENTS.md`
         ├── CONTENT-GENERATION-GUIDE.md        # copied to project root, {{SITE_NAME}} substituted
+        ├── overrides/main.html                # og:/twitter: meta-tag theme override
+        ├── hooks/mkdocs_serve_warning.py      # MkDocs-only `mkdocs serve` warning
         └── docs/
             ├── index.md
             ├── about.md
@@ -606,8 +629,9 @@ book-installer/
 4. Ask the user for `SITE_NAME` and `SITE_DESCRIPTION`; offer to default the rest.
 5. Echo the resolved table; wait for confirmation.
 6. Create directories, copy + substitute templates, copy `license.png`.
-7. Suggest `mkdocs build --strict`.
-8. If a GitHub remote exists, check that its default branch isn't `gh-pages`.
+7. Suggest `zensical build --strict` (in the `zensical` env).
+8. If a GitHub remote exists, check that its default branch is `main`, and
+   remind the user to set Pages to Source: GitHub Actions.
 9. Print the next-steps menu pointing at `book-installer`.
 
 ### Example 2: Directory already has content

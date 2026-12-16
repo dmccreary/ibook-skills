@@ -18,7 +18,7 @@ image: img/cover.png
 
 ## Getting Started
 
-This is an intelligent textbook built with MkDocs Material. Use the navigation
+This is an intelligent textbook built with Zensical. Use the navigation
 sidebar on the left to explore chapters, the learning graph, MicroSims, and
 supporting reference content.
 

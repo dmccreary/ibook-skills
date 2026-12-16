@@ -15,7 +15,7 @@ statement log to overflow, and measures the document's content height.
 It measures the state the page is in after load (plus any --eval). A sim whose height
 changes with its state must be measured in its tallest state, or the iframe clips there.
 
-The recommendation is the taller of the 684 px and 746 px measurements (the MkDocs Material
+The recommendation is the taller of the 684 px and 746 px measurements (the Material theme
 content column in a 1440 px and a 1024 px window) rounded up, with a warning when 375 px
 (phone) is much taller. The iframe border is drawn inside the height (border-box), 2px top
 and 2px bottom, so CANVAS_HEIGHT is the recommended iframe height minus 4. A production sim should measure the same as
@@ -35,7 +35,7 @@ import threading
 from pathlib import Path
 from typing import Any
 
-# MkDocs Material's border-box sizing draws the template's 2px iframe border inside the
+# The Material theme's border-box sizing draws the template's 2px iframe border inside the
 # height on top AND bottom, so the sim sees the iframe height minus 4.
 IFRAME_BORDER = 4
 
