@@ -71,7 +71,7 @@ FORCE_ALL=false
 LIST_ONLY=false
 SELECTED=""
 
-usage() { sed -n '2,28p' "$0" | sed 's/^# \{0,1\}//'; exit 0; }
+usage() { sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'; exit 0; }
 
 while [ $# -gt 0 ]; do
     case "$1" in
