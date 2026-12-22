@@ -145,10 +145,11 @@ The resulting layout should resemble:
 └── ...
 ```
 
-The repository's `scripts/bk-install-skills` script currently installs links
-under `~/.claude/skills/`. To use that script for a portable Ollama-backed
-agent, change its `TARGET_DIR` to `~/.agents/skills/`, or extend it to install
-to both locations. Preserve its exclusion of `skills/archived/`.
+The repository's `scripts/bk-install-skills` script installs links under each
+supported agent's skills directory (Claude Code, Codex, Antigravity, and Cursor;
+see `scripts/README.md`). To use that script for a portable Ollama-backed agent,
+extend it to install to `~/.agents/skills/` as well, or symlink there manually.
+Preserve its exclusion of `skills/archived/`.
 
 After installing the links, launch Codex with Ollama:
 

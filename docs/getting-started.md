@@ -70,7 +70,7 @@ bk-install-skills
 ```
 
 This installs every skill into each agent present on your machine — `~/.claude/skills/`,
-`~/.codex/skills/`, and `~/.gemini/antigravity/skills/`.
+`~/.codex/skills/`, `~/.gemini/antigravity/skills/`, and `~/.cursor/skills/`.
 
 ### Step 5 Verify installation
 
@@ -262,7 +262,7 @@ Run the installation script:
 bk-install-skills
 ```
 
-It installs into every agent present on the machine, so the three stay in sync:
+It installs into every agent present on the machine, so they stay in sync:
 
 ```
 ▸ Claude Code -> ~/.claude/skills
@@ -280,8 +280,11 @@ It installs into every agent present on the machine, so the three stay in sync:
 ▸ Google Antigravity -> ~/.gemini/antigravity/skills
     14 linked, 0 already current, 0 pruned
 
-Summary: 42 linked, 0 already current, 0 pruned, 2 extra(s)
-Served: claude codex antigravity
+▸ Cursor -> ~/.cursor/skills
+    14 linked, 0 already current, 0 pruned
+
+Summary: 56 linked, 0 already current, 0 pruned, 2 extra(s)
+Served: claude codex antigravity cursor
 ✓ All selected agents are current.
 ```
 

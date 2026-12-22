@@ -104,9 +104,9 @@ $BK_HOME/scripts/bk-install-skills --list      # show agents and status
 $BK_HOME/scripts/bk-install-skills --dry-run   # preview, change nothing
 ```
 
-The script symlinks every active skill in `skills/` (any directory with a `SKILL.md`, which excludes `skills/archived/`) into the skills directory of each supported agent — Claude Code, OpenAI Codex, and Google Antigravity. Edits to a skill here are picked up immediately by every connected agent.
+The script symlinks every active skill in `skills/` (any directory with a `SKILL.md`, which excludes `skills/archived/`) into the skills directory of each supported agent — Claude Code, OpenAI Codex, Google Antigravity, and Cursor. Edits to a skill here are picked up immediately by every connected agent.
 
-It installs to **all** agents by default rather than detecting the caller: the three are often used together, so a per-agent install silently leaves the others on a stale skill set. Agents that aren't installed on the machine are skipped; `--all` forces their directories to be created.
+It installs to **all** agents by default rather than detecting the caller: the agents are often used together, so a per-agent install silently leaves the others on a stale skill set. Agents that aren't installed on the machine are skipped; `--all` forces their directories to be created.
 
 **List available skills:**
 

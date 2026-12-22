@@ -2,17 +2,17 @@
 # bk-install-skills — one installer for every agent that loads these skills.
 #
 # Symlinks each active skill in $BK_HOME/skills/ into the skills directory of
-# every supported agent: Claude Code, OpenAI Codex, and Google Antigravity.
+# every supported agent: Claude Code, OpenAI Codex, Google Antigravity, and Cursor.
 #
 # WHY INSTALL TO ALL AGENTS BY DEFAULT
 #   These agents are frequently used together against the same repository. An
 #   installer that serves only the agent that happened to invoke it leaves the
-#   other two pointing at a stale skill set the moment a skill is added,
+#   others pointing at a stale skill set the moment a skill is added,
 #   renamed, or archived. The repo is the single source of truth, so every
 #   agent present on the machine is refreshed on every run.
 #
 #   "Present" means the agent's home directory exists (~/.claude, ~/.codex,
-#   ~/.gemini). Absent agents are skipped, not created -- use --all to force.
+#   ~/.gemini, ~/.cursor). Absent agents are skipped, not created -- use --all to force.
 #
 # USAGE
 #   bk-install-skills                      every agent present on this machine
@@ -28,13 +28,14 @@ set -euo pipefail
 
 GREEN='\033[0;32m'; YELLOW='\033[1;33m'; BLUE='\033[0;34m'; RED='\033[0;31m'; NC='\033[0m'
 
-KNOWN_AGENTS="claude codex antigravity"
+KNOWN_AGENTS="claude codex antigravity cursor"
 
 agent_label() {
     case "$1" in
         claude)      printf 'Claude Code' ;;
         codex)       printf 'OpenAI Codex' ;;
         antigravity) printf 'Google Antigravity' ;;
+        cursor)      printf 'Cursor' ;;
     esac
 }
 
@@ -44,6 +45,7 @@ agent_target() {
         claude)      printf '%s' "$HOME/.claude/skills" ;;
         codex)       printf '%s' "$HOME/.codex/skills" ;;
         antigravity) printf '%s' "$HOME/.gemini/antigravity/skills" ;;
+        cursor)      printf '%s' "$HOME/.cursor/skills" ;;
     esac
 }
 
@@ -53,6 +55,7 @@ agent_home() {
         claude)      printf '%s' "$HOME/.claude" ;;
         codex)       printf '%s' "$HOME/.codex" ;;
         antigravity) printf '%s' "$HOME/.gemini" ;;
+        cursor)      printf '%s' "$HOME/.cursor" ;;
     esac
 }
 
@@ -317,6 +320,7 @@ for agent in $SELECTED; do
         claude)      extras_claude ;;
         codex)       extras_codex ;;
         antigravity) : ;;   # no command/plugin surface of its own
+        cursor)      : ;;   # skills only (~/.cursor/skills); slash commands not linked
     esac
     SERVED_AGENTS="$SERVED_AGENTS $agent"
     printf '\n'
