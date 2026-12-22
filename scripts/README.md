@@ -79,7 +79,7 @@ All `bk*` scripts require `$BK_HOME` to be set and provide consistent colored ou
 
 **Skill Management:**
 - `bk-analyze-skill-usage` - Generate skill usage analysis report
-- `bk-install-skills` - Install skills into every agent present (Claude Code, Codex, Antigravity)
+- `bk-install-skills` - Install skills into every agent present (Claude Code, Codex, Antigravity, Grok Bot)
 - `bk-list-skills` - List installed skills with their descriptions
 
 **Script Management:**
@@ -180,8 +180,9 @@ skills directory of each supported agent:
 | Claude Code | `~/.claude/skills/` |
 | OpenAI Codex | `~/.codex/skills/` |
 | Google Antigravity | `~/.gemini/antigravity/skills/` |
+| Grok Bot | `~/agent-data/workflows/` |
 
-All agents present on the machine are installed on every run, because the three
+All agents present on the machine are installed on every run, because several
 are often used together and a per-agent install leaves the others stale.
 
 **Requirements:** `$BK_HOME` must be set (falls back to the script's parent directory)

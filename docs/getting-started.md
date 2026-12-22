@@ -70,7 +70,7 @@ bk-install-skills
 ```
 
 This installs every skill into each agent present on your machine — `~/.claude/skills/`,
-`~/.codex/skills/`, and `~/.gemini/antigravity/skills/`.
+`~/.codex/skills/`, `~/.gemini/antigravity/skills/`, and `~/agent-data/workflows/` (Grok Bot).
 
 ### Step 5 Verify installation
 
@@ -262,7 +262,7 @@ Run the installation script:
 bk-install-skills
 ```
 
-It installs into every agent present on the machine, so the three stay in sync:
+It installs into every agent present on the machine, so they stay in sync:
 
 ```
 ▸ Claude Code -> ~/.claude/skills
