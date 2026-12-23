@@ -3,14 +3,22 @@ name: book-installer
 description: Installs and configures intelligent-textbook infrastructure - scaffold a brand-new Zensical (or MkDocs Material) textbook (init textbook), install any of 41 features (math, mascot, learning graph viewer, Google Analytics GA4, custom 404, kanban board), and generate book metrics. Routes to the appropriate installation guide.
 license: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
 metadata:
-  ibook.version: "1.0.8"
+  ibook.version: "1.0.9"
 ---
 
 # Book Installer
 
-**Version:** 1.0.8
+**Version:** 1.0.9
 
 ### Changelog
+
+- **v1.0.9** — The init-textbook deploy workflow
+  (`.github/workflows/docs.yml`) now waits 10 seconds between uploading the
+  site and deploying it. The deploy step could look for the upload before
+  GitHub listed it and fail with `No artifacts named "github-pages"` (found in
+  animating-mascots, where three pushes had to be re-run). Existing books
+  should add the same `- run: sleep 10` step just before
+  `actions/deploy-pages`.
 
 - **v1.0.8** — `references/learning-graph-viewer.md` Step 5 is now a required
   rule: the "Open Learning Graph Viewer Fullscreen" button and the viewer
