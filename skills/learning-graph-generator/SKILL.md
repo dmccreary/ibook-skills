@@ -2,14 +2,16 @@
 name: learning-graph-generator
 description: Generates a comprehensive learning graph from a course description, including 300-600 concepts with dependencies, taxonomy categorization, and quality validation reports. Use this when the user wants to create a structured knowledge graph for educational content.
 metadata:
-  ibook.version: "1.07"
+  ibook.version: "1.08"
 ---
 
 # Learning Graph Generator
 
-**Version:** 1.07
+**Version:** 1.08
 
 ### Changelog
+
+- **v1.08** — `docs/learning-graph/index.md` must now ALWAYS open with the "Open Learning Graph Viewer Fullscreen" button and the viewer iframe. `index-template.md` includes both, and Step 11 installs the graph viewer so that they never point to a missing file. Before this, the page came out with no viewer, and regenerating it could remove one that was already there.
 
 - **v1.07** — Version is now tracked in the SKILL.md frontmatter as `metadata.ibook.version`. It lives under `metadata:` rather than a bare `version:` key because strict packaging validation rejects any frontmatter key outside the six spec fields. No behavioural change.
 
@@ -475,6 +477,20 @@ Create a new `index.md` file in the learning-graph directory from the file index
 Customize the new index.md file to reflect the name of this intelligent book.  Look for values in all uppercase (TEXTBOOK_NAME)
 and replace them with the appropriate values.
 
+**RULE: the viewer is ALWAYS at the top of the page.** Directly under the level-1 heading, before any
+other text, `docs/learning-graph/index.md` must have these two items in this order:
+
+1. The "Open Learning Graph Viewer Fullscreen" button
+2. The iframe that shows the viewer
+
+The template already has both. Never remove them, move them lower, or put text above them, including
+when an existing index.md is edited or regenerated.
+
+Both items need the viewer files. If `docs/sims/graph-viewer/main.html` does not exist, install the
+viewer now by following `../book-installer/references/learning-graph-viewer.md`. Do not leave the
+button and iframe out because the viewer is missing. The same rule applies to the viewer's own page,
+`docs/sims/graph-viewer/index.md`. Then run the check in Step 5 of that guide, which covers both pages.
+
 ## Step 12: Write session log
 
 Export the session log to logs/learning-graph-generator-VERSION-DATE.md
@@ -491,8 +507,7 @@ This is important for debugging.
 ## Step 13: Completion
 
 Inform the user that the learning graph generation is complete! Congratulate them and wish them success on their textbook or course material.  
-Tell the user if they want to view the learning graph they should run the /book-installer skill with the install learning graph guide which will create a microsim in @docs/sims/graph-viewer.
-Although this step is optional, it is strongly recommended.
+Tell the user that the interactive graph viewer is at the top of the Learning Graph page and in @docs/sims/graph-viewer (Step 11 installed it).
 Tell them that the next logical step is to run the /book-chapter-generator skill, but that it is critical to review the chapter overview and
 the concept lists, the concept taxonomies and the learning graph before they do this next step.
 Generating chapter content takes a lot of tokens and it is best to make sure each

@@ -3,14 +3,22 @@ name: book-installer
 description: Installs and configures intelligent-textbook infrastructure - scaffold a brand-new Zensical (or MkDocs Material) textbook (init textbook), install any of 41 features (math, mascot, learning graph viewer, Google Analytics GA4, custom 404, kanban board), and generate book metrics. Routes to the appropriate installation guide.
 license: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
 metadata:
-  ibook.version: "1.0.7"
+  ibook.version: "1.0.8"
 ---
 
 # Book Installer
 
-**Version:** 1.0.7
+**Version:** 1.0.8
 
 ### Changelog
+
+- **v1.0.8** — `references/learning-graph-viewer.md` Step 5 is now a required
+  rule: the "Open Learning Graph Viewer Fullscreen" button and the viewer
+  iframe must always be directly under the h1 of both
+  `docs/sims/graph-viewer/index.md` and `docs/learning-graph/index.md`. The
+  step includes a check for it. The installed viewer page template had them at
+  the bottom, below the instructions, and wrongly said that foundational
+  concepts are on the left. Existing books should move both items to the top.
 
 - **v1.0.7** — Zensical is now the default site generator. The feature #0
   scaffold builds with Zensical, deploys through

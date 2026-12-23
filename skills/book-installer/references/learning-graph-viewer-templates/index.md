@@ -2,13 +2,14 @@
 title: Learning Graph Viewer
 description: Interactive learning graph viewer that lets users explore all concepts in the course and how they are related. Used by AI to recommend personalized learning paths.
 hide:
-   toc
+  - toc
 ---
+
 # Learning Graph Viewer
 
-[Open Learning Graph Viewer Fullscreen (recommended)](./main.html){ .md-button .md-button--primary }
+[Open Learning Graph Viewer Fullscreen](./main.html){ .md-button .md-button--primary }
 
-<iframe src="./main.html" width="100%" height="700px" scrolling="no"></iframe>
+<iframe src="./main.html" width="100%" height="600px" title="Learning Graph Viewer"></iframe>
 
 This interactive viewer allows you to explore the learning graph for this course.
 
@@ -26,6 +27,7 @@ This interactive viewer allows you to explore the learning graph for this course
 2. **Filter by Category**: Use the category checkboxes in the sidebar to show or hide groups of related concepts. Use "Check All" or "Uncheck All" for bulk operations.
 
 3. **Navigate the Graph**:
+
     - Drag to pan around the graph
     - Scroll to zoom in and out
     - Click on a node to select it and highlight its connections

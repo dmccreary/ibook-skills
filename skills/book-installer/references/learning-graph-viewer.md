@@ -115,14 +115,41 @@ for k in data['groups']:
 cd ../..
 ```
 
-## Step 5: Add Fullscreen Link to Learning Graph Index
+## Step 5: Put the Viewer at the Top of Both Pages (REQUIRED)
 
-Add this markdown to `docs/learning-graph/index.md` right after the level-1 heading:
+**RULE:** on BOTH pages that show the viewer, the "Open Learning Graph Viewer Fullscreen" button and
+the viewer iframe must ALWAYS be directly under the level-1 heading, button first, with no text above
+them. This applies to new pages and to every later edit or regeneration.
+
+| Page | Path to the viewer | What to do |
+|---|---|---|
+| `docs/sims/graph-viewer/index.md` | `./main.html` | Nothing: the Step 2 template already has both at the top |
+| `docs/learning-graph/index.md` | `../sims/graph-viewer/main.html` | Add the markdown below |
 
 ```markdown
 [Open Learning Graph Viewer Fullscreen](../sims/graph-viewer/main.html){ .md-button .md-button--primary }
 
-<iframe src="../sims/graph-viewer/main.html" width="100%" height="600px" frameborder="0"></iframe>
+<iframe src="../sims/graph-viewer/main.html" width="100%" height="600px" title="Learning Graph Viewer"></iframe>
+```
+
+If either page already has the button or the iframe lower down, move it to the top. Do not add a second
+copy. Then run this check from the project root:
+
+```bash
+python3 - <<'PY'
+import re
+bad = 0
+for page, src in (('docs/sims/graph-viewer/index.md', './main.html'),
+                  ('docs/learning-graph/index.md', '../sims/graph-viewer/main.html')):
+    s = re.sub(r'\A---\n.*?\n---\n', '', open(page).read(), flags=re.S)
+    u = re.escape(src)
+    top = (r'\s*# [^\n]+\n\s*\[Open Learning Graph Viewer Fullscreen\]\(' + u +
+           r'\)[^\n]*\n\s*<iframe [^>]*src="' + u + '"')
+    ok = bool(re.match(top, s)) and s.count(src) == 2
+    bad += not ok
+    print('OK' if ok else 'FIX REQUIRED (button and iframe go directly under the h1, once each)', page)
+raise SystemExit(1 if bad else 0)
+PY
 ```
 
 ## Step 6: Update mkdocs.yml Navigation
