@@ -43,6 +43,16 @@ sims that compute `drawHeight` at runtime. Record the **larger** of the two
 heights. Never use a guessed width such as 700 or the bare
 `drawHeight + controlHeight` initial values.
 
+### Which widths to test
+
+Check the project's CSS before trusting 684 / 746. A textbook that puts chapter
+embeds inside a padded frame makes them narrower than on the sim's own page. In
+the circuits book (`.microsim-frame`), chapter embeds are **648px** in a 1440px
+window and **710px** in a 1024px window, and have no border, while the sim's
+own page is 684 / 746 with a 2px border. Labels that fit at 684 were cut off at
+648. To find the real widths, open one chapter page at both window sizes and
+read `iframe.clientWidth` on every embed. Test at the narrowest and the widest.
+
 - **Self-sizing sims are measured, not computed.** If the `.js` sets its height
   at runtime (a `fitDrawHeight()` that measures text, controls that wrap and
   grow `controlHeight`), the initial `let drawHeight = …` values say nothing

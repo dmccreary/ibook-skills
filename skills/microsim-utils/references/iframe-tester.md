@@ -88,7 +88,8 @@ greenhouse-effect           |           500 |            498 | PASS   |         
 
 - **Width:** the viewport is **684px**, the Material theme content column in a
   1440px window with both sidebars. Pass `--width 746` to check a 1024px
-  window too. Width-dependent sims (text wrap, wrapping button rows, Chart.js
+  window too. If the book wraps chapter embeds in a padded frame, also pass that
+  width (648 in the circuits book). Width-dependent sims (text wrap, wrapping button rows, Chart.js
   aspect ratio, p5 sims that size themselves) change height with width.
 - **Height:** the viewport is the iframe height **minus 4px**. Material's
   `border-box` sizing draws the template's 2px iframe border inside the height

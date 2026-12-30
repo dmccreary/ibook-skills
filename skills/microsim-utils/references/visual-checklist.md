@@ -206,6 +206,21 @@ The screenshot height (in pixels) should match the iframe height
 declared in `index.md`. If the screenshot is dramatically taller or
 shorter, the height passed to `bk-capture-screenshot` is wrong.
 
+### 6.4 The other states, not just the first screenshot
+Most defects found in the 2026 audit of the circuits textbook were invisible on
+load. Before passing a sim, look at it:
+
+- with every slider at its minimum and at its maximum
+- in every mode, tab and dropdown choice
+- at the last step of any walkthrough, when logs and tables are longest
+- while running, and again after Reset
+- with the tooltip open near each edge of the plot
+
+### 6.5 The picture is true
+Trace the circuit or diagram and compare it with the equations and numbers on
+screen. Solve one setting independently. Check that the page text describes
+controls that exist and quotes the same default values.
+
 ---
 
 ## How to write the review

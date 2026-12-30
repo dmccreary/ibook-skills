@@ -274,6 +274,449 @@ Check the browser console; pin the library version and re-test.
 
 ---
 
+## Canvas is cut off on the LEFT, and controls drift off their labels
+
+**Likely cause:** a fixed-width canvas (often 700+ px) inside
+`body { display: flex; justify-content: center; }`. When the frame is
+narrower than the canvas, flexbox overflows on *both* sides, and the left
+part cannot be scrolled to. DOM sliders positioned relative to the page
+stay put while the canvas shifts, so every slider also moves off its label.
+
+**Find:** `createCanvas(<number>, ...)` plus `justify-content: center`, and
+a frame narrower than that number.
+
+**Fix:** put the canvas and its controls in one positioned box, and take the
+width from the page:
+
+```css
+main { position: relative; width: fit-content; margin: 0 auto; }
+```
+
+Set the canvas width from `document.documentElement.clientWidth` (clamped to
+the range the layout supports) and reposition every control in
+`windowResized()`. CSS-scaling a canvas (`width: 100%; height: auto`) is only
+safe when the sim has **no** DOM controls, because those do not scale with it.
+
+**Why:** a chapter embed is narrower than the sim's own page. See "Which
+widths to test" in `canvas-height-strategy.md`.
+
+---
+
+## Slider width differs between load and resize *(p5.js)*
+
+**Likely cause:** `setup()` and `windowResized()` use different formulas, for
+example `containerWidth - 140` in one and
+`containerWidth - sliderLeftMargin - 20` in the other. The slider overflows
+on load and looks right only after the window is resized.
+
+**Find:** compare every `.size(` call in `setup()` with its twin in
+`windowResized()`.
+
+**Fix:** `slider.size(containerWidth - sliderLeftMargin - margin)` in both
+places. The left margin must be the same variable that `position()` uses.
+
+---
+
+## Slider value is hidden under the slider *(p5.js)*
+
+**Likely cause:** the value is drawn with `text()` at the right end of the
+track. DOM controls always sit on top of the canvas, so the slider covers it.
+
+**Fix:** put label and value together on the left, right-aligned to a point
+10–12 px before the track: `textAlign(RIGHT, CENTER); text('Speed: ' + v, sliderLeftMargin - 12, rowY)`.
+
+**Why:** nothing drawn on the canvas can appear in front of a DOM control.
+
+---
+
+## Slider row is not level with its label *(p5.js)*
+
+**Likely cause:** the slider's `position()` and the label's `text()` use
+unrelated y offsets, or `<body>` has the default 8 px margin, which moves the
+canvas but not the absolutely positioned sliders.
+
+**Fix:** define one `rowY` per row. Draw the label with
+`textAlign(..., CENTER)` at `rowY` and place the slider at `rowY - 10`
+(a Chrome range input is 16 px tall with a 2 px margin). Set
+`body { margin: 0; }`. Keep rows at least 25 px apart.
+
+---
+
+## Status text never appears
+
+**Likely cause:** it is drawn below the canvas. A block that starts with
+`translate(0, 30)` and then draws at `drawHeight + 95` lands at
+`drawHeight + 125`, outside a 120 px control area. No error is raised.
+
+**Find:** add up every active `translate()` and compare the result with
+`canvasHeight`.
+
+**Fix:** draw at absolute coordinates, and increase `controlHeight` if the
+row does not fit.
+
+---
+
+## Label is there but invisible
+
+**Likely cause:** `fill('white')` left over from text on a dark part, now used
+on the aliceblue background; or yellow / gold text on white.
+
+**Fix:** use black, or a dark version of the color (`darkgoldenrod` or
+`#8A6508` in place of `gold` / `yellow`). Aim for a 4.5:1 contrast ratio.
+
+---
+
+## Text jumps up or down after another element is drawn *(p5.js)*
+
+**Likely cause:** `textAlign(LEFT)` changes only the horizontal alignment.
+The vertical `CENTER` or `TOP` from an earlier call stays active, even into
+the next frame.
+
+**Fix:** always pass both arguments, for example `textAlign(LEFT, BASELINE)`.
+
+---
+
+## Component label sits on its own wire
+
+**Likely cause:** the label of a part in a vertical wire is centered below the
+part, exactly where the wire continues.
+
+**Fix:** for a part in a **vertical** wire, put the label to the left or right
+of the part; for a part in a **horizontal** wire, put it above or below. For a
+switch, use the side the blade does not swing through.
+
+---
+
+## Gap between a wire and its component, or a wire through it
+
+**Likely cause:** the wire ends at the component's nominal bounding box while
+the symbol is drawn smaller, larger or off-center.
+
+**Fix:** compute the wire end from the same constants the symbol uses. Where a
+part sits in the middle of a side, draw the wires first and the part on top.
+Check polarity too: a wire that joins both battery terminals is a short circuit.
+
+---
+
+## Component is missing, or drawn in the wrong orientation
+
+**Likely cause:** an argument is missing or misspelled. Two real cases: a call
+that omitted `lineWidth`, so the orientation landed in the wrong parameter and
+no branch matched; and a call that passed `'HORIZ'` to a function that tests
+`=== HORIZONTAL` (`"horizontal"`), so the vertical branch always ran.
+
+**Find:** compare every call with the function signature. JavaScript reports
+nothing.
+
+**Fix:** pass the shared constants, never string literals.
+
+---
+
+## Two marker labels collide when their values get close
+
+**Likely cause:** both labels are centered on their markers (f1 and f2, or two
+cursors).
+
+**Fix:** right-align the left label and left-align the right one, so they grow
+away from each other. When the markers can be anywhere, clamp both labels to
+the plot and move one to a second row if they still meet.
+
+---
+
+## Label on a sloped line crosses the line at some angles
+
+**Likely cause:** the label is centered on the midpoint with a small
+perpendicular offset, so a wide label still reaches the line.
+
+**Fix:** anchor the label's *end* (LEFT or RIGHT alignment) on the outer side
+of the midpoint. Check it at the flattest and steepest angles.
+
+---
+
+## Curve or bar leaves its plot box
+
+**Likely cause:** the axis maximum follows a slider while the data was recorded
+at an older setting, or a log axis has no floor.
+
+**Fix:** scale to `max(sliderValue, dataMax)` and clip the curve:
+`drawingContext.save(); drawingContext.beginPath(); drawingContext.rect(x, y, w, h); drawingContext.clip(); ... drawingContext.restore();`
+
+---
+
+## Tooltip or readout covers a heading, or is cut off by the frame
+
+**Likely cause:** the tooltip is clamped to the canvas, or to one edge only.
+
+**Fix:** clamp it to the *plot area*, below the heading row and above the tick
+labels. For HTML tooltips clamp against `window.innerWidth` and
+`window.innerHeight`, using `clientX` / `clientY` with `position: fixed`.
+
+---
+
+## The plot is below the fold *(HTML / SVG sims)*
+
+**Likely cause:** page-style header, notes and a one-column control panel come
+first, or the `<svg>` has a fixed pixel size wider than the frame. The iframe
+does not scroll, so the reader never sees the chart.
+
+**Fix:** use compact headings, controls in one grid row
+(`repeat(auto-fit, minmax(140px, 1fr))`), and
+`<svg viewBox="0 0 W H" style="width:100%; height:auto">`. Give the frame the
+measured content height.
+
+---
+
+## Animated value flickers and cannot be read
+
+**Likely cause:** a real 50/60 Hz signal is sampled at the display's frame rate.
+
+**Fix:** slow the animation clock, say so on screen ("shown 100× slower"), and
+print peak or RMS values, not instantaneous ones.
+
+---
+
+## Header bar covers the first row of a panel
+
+**Likely cause:** a filled header bar is drawn at the top of a panel and the
+first text row uses a baseline measured from the panel top, not the bar.
+
+**Fix:** put the first baseline at `barBottom + 12` or more, and derive later
+rows from it.
+
+---
+
+## Slider knob covers its label or value at one end *(canvas-drawn sliders)*
+
+**Likely cause:** the gap was judged with the knob in the middle. The knob
+reaches half its width past the track at the minimum and maximum.
+
+**Fix:** leave at least `knobRadius + 6` px on both ends. Always check a
+slider at both extremes.
+
+---
+
+## Labels pile up where vectors or values meet
+
+**Likely cause:** each label has a fixed offset, so phasor tips, curve-end
+labels or percent markers that come close together print on top of each other.
+
+**Fix:** put the label beside its own point, not on a shared axis. If the
+points move, try several candidate positions (right, left, above, below),
+score each by overlap with labels already placed and by distance outside the
+plot, and use the best one.
+
+---
+
+## Leader or dimension line runs through its own label
+
+**Fix:** stop the line at the edge of the text box, or draw a small
+background-colored patch behind the text after the line. Measure the box with
+`textWidth()` **after** setting the same `textSize()` and `textStyle()` that
+the label uses, otherwise bold text comes out wider than the patch.
+
+---
+
+## Everything drawn after a highlight changes color
+
+**Likely cause:** a highlight sets `fill()` / `stroke()` and the component
+helpers called next inherit it, or a helper resets the color and erases the
+highlight.
+
+**Fix:** draw translucent highlights **before** the circuit. Wrap each
+component helper in `push()` / `pop()` and pass its color as an argument.
+
+---
+
+## Text overflows only in the last step or the tallest mode
+
+**Likely cause:** a log, solution panel or table grows with each step and was
+checked only on load. Related symptom: the sim changes height when the mode
+changes.
+
+**Fix:** budget rows for the **final** step and the longest message, and give
+HTML panels a `min-height` for them. Step through to the end, and try every
+mode, before recording `CANVAS_HEIGHT`.
+
+---
+
+## Numbers are too long, or read "1.00e+3"
+
+**Likely cause:** `toPrecision(3)` switches to scientific notation when
+rounding reaches 1000 (999.6 → `1.00e+3`), and unrounded arithmetic prints
+`0.30000000000000004`.
+
+**Fix:** choose the unit after rounding (switch to the next prefix at 999.5),
+then format with `toFixed()`.
+
+---
+
+## Curve has a false flat top, or a clamped value is printed as real
+
+**Likely cause:** data is limited with `min()` / `max()` to keep it on the
+plot. Readers see a limit that the physics does not have.
+
+**Fix:** plot true values and clip the drawing to the plot box. Chart.js clips
+for you. If a marker must stay visible, label it "off scale" and print the
+true value.
+
+---
+
+## Peak of a resonance curve is missing or changes height
+
+**Likely cause:** the curve is sampled at fixed steps that skip the peak.
+
+**Fix:** add the exact peak frequency to the sample list, and compute the
+printed peak from the formula, not from the samples.
+
+---
+
+## Axis ticks do not match the curve
+
+**Likely causes:** tick positions use a different scale function from the data;
+tick text is fixed while the axis stretches; ticks are rounded (1.05 shown as
+"1.1"); or a Chart.js `min` / `max` is not a multiple of `stepSize`, which
+adds an extra colliding tick (−65 next to −60).
+
+**Fix:** use one `xToPx()` / `yToPx()` for ticks, grid and data. Generate the
+tick text from the tick value. Make the limits multiples of the step.
+
+---
+
+## Clicks land beside the drawn button or node *(canvas-drawn controls)*
+
+**Likely cause:** drawing and hit-testing each have their own coordinates, and
+only one was updated.
+
+**Fix:** keep one table of rectangles, and have both `draw()` and
+`mousePressed()` read it.
+
+---
+
+## Button changes its caption but nothing else
+
+**Likely cause:** the handler toggles a variable that no drawing code reads, or
+Reset restores some of the controls but not all.
+
+**Fix:** press every button and compare the drawing before and after. Store the
+defaults in one object. Reset should write them to the controls and then call
+the same handler that the controls use.
+
+---
+
+## Default value differs from the text ("1 kΩ" shows 977 Ω)
+
+**Likely cause:** a log slider with whole-number steps cannot reach the value.
+
+**Fix:** set `step="any"` and start at the exact position,
+`log10(value / min) / log10(max / min)`.
+
+---
+
+## Schematic does not match its equations
+
+**Likely cause:** the drawing and the calculation were written separately:
+a node marker on a continuous wire, a switch symbol over an unbroken wire
+(an open switch looks closed), a floating resistor, or a "✓ sum = 0" that is
+hard-coded.
+
+**Fix:** trace each loop in the picture and write its equation, then compare it
+with the code. Solve one setting independently and compare the printed
+numbers. Compute every check mark from the displayed values. Current dots must
+follow the same point list as the wires.
+
+---
+
+## Arc, angle or knob jumps at 180° *(p5.js)*
+
+**Likely cause:** p5 `arc()` always draws clockwise from start to stop, so a
+negative angle shows the complement; `atan2()` wraps from +π to −π, so a rotary
+knob jumps to its other end.
+
+**Fix:** for `angle < 0` swap start and stop. For a knob, accumulate the
+wrapped *difference* between two mouse positions, then clamp.
+
+---
+
+## Time-constant animation is over before it can be seen
+
+**Likely cause:** a circuit with τ in µs or ms is animated in real time, so it
+finishes in one frame or strobes.
+
+**Fix:** animate in units of τ (for example, 5τ in 5 seconds) and print the
+real τ beside the axis.
+
+---
+
+## p5 constants or arguments behave strangely *(p5.js)*
+
+**Likely causes:** a local `const TOP = 40` shadows the p5 constant, so
+`textAlign(LEFT, TOP)` fails; or `describe(text, LABEL)` prints a second,
+visible copy of the description under the canvas.
+
+**Fix:** use other names (`plotTop`), and call `describe(text)` with one
+argument.
+
+---
+
+## Extra blank band above the drawing *(p5.js)*
+
+**Likely cause:** `main.html` has a hand-written `<canvas>` as well as the one
+from `createCanvas()`.
+
+**Fix:** delete the hand-written one.
+
+---
+
+## Arrowheads are missing between blocks
+
+**Likely cause:** the tip is drawn inside the next block, which then covers it.
+
+**Fix:** end the arrow 2–4 px before the edge of the block.
+
+---
+
+## Chart is shorter than its box, with a dead band below *(Chart.js)*
+
+**Likely cause:** `maintainAspectRatio: true` inside a fixed-height wrapper.
+
+**Fix:** set `maintainAspectRatio: false`.
+
+---
+
+## Decibel bars hang down, so louder looks shorter *(Chart.js)*
+
+**Likely cause:** bars start at 0 by default, and dB values are negative.
+
+**Fix:** set `base` on the dataset to the axis minimum.
+
+---
+
+## Dashed legend samples look solid or doubled *(Chart.js)*
+
+**Likely cause:** the sample is a stroked rectangle.
+
+**Fix:** set legend `labels: { boxHeight: 0, boxWidth: 28 }` and adjust the
+width until the sample ends in the middle of a dash.
+
+---
+
+## Range slider sticks out of its panel *(HTML controls)*
+
+**Likely cause:** flex and grid items keep a default minimum width.
+
+**Fix:** `min-width: 0` on both the input and its grid or flex item.
+
+---
+
+## Subscript shows the wrong letter
+
+**Likely cause:** Unicode has no subscript "c" (U+2093 is a subscript "x").
+
+**Fix:** use `<sub>` in HTML with `sub { line-height: 0; }`, and plain "fc" on
+a canvas.
+
+---
+
 ## When in doubt
 
 If a defect doesn't match any pattern here, do this:
